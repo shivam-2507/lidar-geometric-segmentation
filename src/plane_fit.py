@@ -56,8 +56,7 @@ def plane_fit(points):
 
 def compute_iterations(probability, sample_size, confidence):
     """
-
-
+    Computes number of iterations for RANSAC needed
     """
 
     iterations = math.log(1 - probability) / \
