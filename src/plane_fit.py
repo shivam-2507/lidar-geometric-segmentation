@@ -8,8 +8,7 @@ import numpy as np
 
 def calc_plane(points1, points2, points3):
     """
-    input of 3d points, output the plane equation, this calculation
-    for 
+    Cross product calculation of plane normal vector from 3 points in 3D space.
     """
 
     # determine the normal vector of the plane
@@ -44,49 +43,114 @@ def plane_fit(points):
 
     cov = np.cov(centered.T)
 
-    eigvals, eigenvec = np.linalg.eigh(cov)
+    _, eigenvec = np.linalg.eigh(cov)
 
-    print("eigenvals:", eigvals)
-    print("eigen vector \n", eigenvec)
+    # print("eigenvals:", _) # eigen value is a dead variable without this
+    # print("eigen vector \n", eigenvec)
 
     normal = eigenvec[:, 0]
     normal = normal/np.linalg.norm(normal)
 
     return centroid, normal
 
-# test case 1
-# points_1 = np.array([
-#     (0, 0, 0),
-#     (1, 0, 0),
-#     (0, 1, 0),
-#     (1, 1, 0),
-#     (0.5, 0.5, 0)
-# ])
-# plane_fit(points_1)
+
+def compute_iterations(probability, sample_size, confidence):
+    """
 
 
-# test case 2
-np.random.seed(0)
-n_points = 300
+    """
 
-x = np.random.uniform(-5, 5, n_points)
-y = np.random.uniform(-5, 5, n_points)
-z = np.random.normal(0, 0.02, n_points)
-points = np.column_stack([x, y, z])
-outliers = np.random.uniform(-100, 100, (10, 3))
-points = np.append(points, outliers, axis=0)
+    iterations = math.log(1 - probability) / \
+        math.log(1 - (1 - confidence) ** sample_size)
+
+    return iterations
 
 
-# # print(points)
+def ransac_plane_fit(points, iterations, distance_threshold):
+    """
+    RANdom SAmple Consensus for plane fitting in 3D space.
+    Function randomly selects 3 points from input then iterates to find 
+    the best fit plane and inlier points
+    """
+    n_points = len(points)
+    best_inlier_count = 0
+    best_inlier_indices = []
+    best_normal = None
 
-centroid, normal = plane_fit(points)
-print("Centroid:\n", centroid)
-print("Normal:\n", normal)
+    for i in range(iterations):
+        sample_index = np.random.choice(n_points, size=3, replace=False)
+        p1, p2, p3 = points[sample_index]
 
-# test case 3
-# z_sloped = 0.2*x + np.random.normal(0, 0.02, n_points)
-# points_sloped = np.column_stack([x, y, z_sloped])
+        normal = calc_plane(p1, p2, p3)
+        if normal is None:
+            continue
 
-# centroid, normal = plane_fit(points_sloped)
+        distance = np.abs(np.dot(points - p1, normal))
+
+        inlier_indices = np.where(distance < distance_threshold)[0]
+        inlier_count = len(inlier_indices)
+
+        if inlier_count > best_inlier_count:
+            best_inlier_count = inlier_count
+            best_inlier_indices = inlier_indices
+            best_normal = normal
+
+    return best_normal, best_inlier_indices
+
+
+def ransac_cov(points, iterations, distance_threshold):
+    """takes inlier points, then uses covariance to find the best fit plane"""
+    normal, inliers_indices = ransac_plane_fit(
+        points, iterations, distance_threshold)
+
+    inlier_points = points[inliers_indices]
+    centroid, refined_normal = plane_fit(inlier_points)
+
+    return centroid, refined_normal, inlier_points
+
+# ------------ TEST CASES ------------
+
+# # test case 1
+# # points_1 = np.array([
+# #     (0, 0, 0),
+# #     (1, 0, 0),
+# #     (0, 1, 0),
+# #     (1, 1, 0),
+# #     (0.5, 0.5, 0)
+# # ])
+# # plane_fit(points_1)
+
+
+# # test case 2
+# np.random.seed(0)
+# n_points = 300
+
+# x = np.random.uniform(-5, 5, n_points)
+# y = np.random.uniform(-5, 5, n_points)
+# z = np.random.normal(0, 0.02, n_points)
+# points = np.column_stack([x, y, z])
+# centroid, normal = plane_fit(points)
+# print("Centroid (w/o outliers):\n", centroid)
+# print("Normal (w/o outliers):\n", normal)
+# outliers = np.random.uniform(-100, 100, (10, 3))
+# points = np.append(points, outliers, axis=0)
+
+
+# # # print(points)
+
+# centroid, normal = plane_fit(points)
 # print("Centroid:\n", centroid)
 # print("Normal:\n", normal)
+
+# centroid, normal, inlier_points = ransac_cov(
+#     points, iterations=100, distance_threshold=0.1)
+# print("RANSAC centroid:", centroid)
+# print("RANSAC normal:", normal)
+# print("Inlier count:", len(inlier_points))
+# # test case 3
+# # z_sloped = 0.2*x + np.random.normal(0, 0.02, n_points)
+# # points_sloped = np.column_stack([x, y, z_sloped])
+
+# # centroid, normal = plane_fit(points_sloped)
+# # print("Centroid:\n", centroid)
+# # print("Normal:\n", normal)
