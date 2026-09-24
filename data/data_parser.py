@@ -45,11 +45,16 @@ def visualize_points(points):
     """Open3D visuals for a generated set of points, mainly a debug tool"""
     pcd = o3d.geometry.PointCloud()
     pcd.points = o3d.utility.Vector3dVector(points)
-    o3d.visualization.draw_geometries([pcd])
+    # Open3D exposes this function dynamically, so use getattr for static analyzers.
+    draw_geometries = getattr(o3d.visualization, "draw_geometries")
+    draw_geometries([pcd])
 
 
-path = "/Users/shivamwalia/Documents/Projects/lidar processor/geometric-segmentation-lidar/data/testing-lidar-17792628511034220885_2360_000_2380_000.parquet"
 
 
-frame_zero = load_frame(path, 0)
-visualize_points(frame_zero)
+
+# path = "/Users/shivamwalia/Documents/Projects/lidar processor/geometric-segmentation-lidar/data/testing-lidar-17792628511034220885_2360_000_2380_000.parquet"
+
+
+# frame_zero = load_frame(path, 0)
+# visualize_points(frame_zero)

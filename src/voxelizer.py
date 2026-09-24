@@ -1,20 +1,63 @@
+"""Voxelization and plane classification for point cloud data."""
 import numpy as np
+from src.plane_fit import ransac_cov
 
-# generate some random data
-np.random.seed(0)
-n_points = 300
 
-x = np.random.uniform(-5, 5, n_points)
-y = np.random.uniform(-5, 5, n_points)
-z = np.random.uniform(0, 0.02, n_points)  # flat z plane,
-points = np.column_stack([x, y, z])
+def voxelize(points, voxel_size):
+    """"figure out the voxel coordinates of the points"""
+    voxel_coords = np.floor(points/voxel_size).astype(int)
+    return voxel_coords
 
-centroid = points.mean(axis=0)
-centered = points - centroid
-cov = np.cov(centered.T)
 
-eigvals, eigvecs = np.linalg.eigh(cov)
-normal = eigvecs[:, 0]  # smallest eigenvalue's eigenvector
+def group_voxel(voxel_coords, points):
+    """place points into voxel"""
+    unique_voxels = np.unique(voxel_coords, axis=0)
 
-print("Eigenvalues (small -> large):", eigvals)
-print("Normal vector:", normal)
+    for voxel in unique_voxels:
+        mask = np.all(voxel_coords == voxel, axis=1)
+        voxel_points = points[mask]
+        print(f"Voxel {voxel} has {len(voxel_points)} points")
+
+
+def plane_classification(voxel_points, iterations, distance_threshold=0.1, angle_threshold=10):
+    """check if the normal is within 15 degrees to see if it is 'ground'"""
+    if len(voxel_points) < 3:
+        return False, None, None, []
+
+    centroid, normal, inlier_points = ransac_cov(
+        voxel_points, iterations, distance_threshold)
+
+    dot = np.abs(normal[2])
+    angle = np.arccos(dot) * 180 / np.pi
+
+    return angle < angle_threshold, centroid, normal, inlier_points
+
+
+def voxel_classification(
+    points,
+    voxel_size,
+    iterations,
+    distance_threshold=0.1,
+    angle_threshold=10,
+):
+    """classify each voxel as ground or non-ground"""
+    voxel_coords = voxelize(points, voxel_size)
+    unique_voxels = np.unique(voxel_coords, axis=0)
+
+    classifications = {}
+
+    for voxel in unique_voxels:
+        mask = np.all(voxel_coords == voxel, axis=1)
+        voxel_points = points[mask]
+
+        is_ground, centroid, normal, inliers = plane_classification(
+            voxel_points, iterations, distance_threshold, angle_threshold)
+
+        classifications[tuple(voxel)] = {
+            'is_ground': is_ground,
+            'centroid': centroid,
+            'normal': normal,
+            'inlier_count': len(inliers)
+        }
+
+    return classifications
