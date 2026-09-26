@@ -1,5 +1,7 @@
 """Voxelization and plane classification for point cloud data."""
 import numpy as np
+# import time
+
 from src.plane_fit import ransac_cov
 
 
@@ -46,6 +48,7 @@ def voxel_classification(
 
     classifications = {}
 
+    # start_time = time.perf_counter()
     for voxel in unique_voxels:
         mask = np.all(voxel_coords == voxel, axis=1)
         voxel_points = points[mask]
@@ -59,5 +62,8 @@ def voxel_classification(
             'normal': normal,
             'inlier_count': len(inliers)
         }
+
+    # end_time = time.perf_counter()
+    # print(f"Voxel classification time: {end_time - start_time:.2f} seconds")
 
     return classifications

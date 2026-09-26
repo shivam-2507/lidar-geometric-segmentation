@@ -41,6 +41,8 @@ def load_frame(parquet_path, frame_index):
     return points_xyz_sensor
 
 
+
+
 def visualize_points(points):
     """Open3D visuals for a generated set of points, mainly a debug tool"""
     pcd = o3d.geometry.PointCloud()

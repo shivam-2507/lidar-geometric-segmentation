@@ -1,40 +1,15 @@
 """Main script for voxelizing and classifying point cloud data."""
-import open3d as o3d
-import numpy as np
+from collections import Counter
 
 from data.data_parser import load_frame
+from data.visuals import visualize_segments_open3d, visualize_voxel
 from src.voxelizer import voxel_classification
+from src.region_growing import VoxelUF
 
 DATA_PATH = "/Users/shivamwalia/Documents/" \
     "Projects/lidar processor/geometric-segmentation-lidar/" \
     "data/" \
     "testing-lidar-17792628511034220885_2360_000_2380_000.parquet"
-
-
-def visualize_voxel(classifications):
-    """visualize with open3d"""
-    ground_voxels = []
-    non_ground_voxels = []
-    for voxel, data in classifications.items():
-        voxel_center = (np.array(voxel) + 0.5) * \
-            0.5  # Assuming voxel size is 0.5
-        if data['is_ground']:
-            ground_voxels.append(voxel_center)
-        else:
-            non_ground_voxels.append(voxel_center)
-
-    ground_voxels = np.array(ground_voxels)
-    ground_pcd = o3d.geometry.PointCloud()
-    ground_pcd.points = o3d.utility.Vector3dVector(ground_voxels)
-    ground_pcd.paint_uniform_color([0, 1, 0])
-
-    non_ground_voxels = np.array(non_ground_voxels)
-    non_ground_pcd = o3d.geometry.PointCloud()
-    non_ground_pcd.points = o3d.utility.Vector3dVector(non_ground_voxels)
-    non_ground_pcd.paint_uniform_color([1, 0, 0])
-
-    draw_geometries = getattr(o3d.visualization, "draw_geometries")
-    draw_geometries([ground_pcd, non_ground_pcd])
 
 
 def main():
@@ -55,7 +30,24 @@ def main():
     print(f"Ground voxels: {ground_count}")
     print(f"Non-ground voxels: {total_count - ground_count}")
 
-    visualize_voxel(classifications)
+    cleaned_classifications = {}
+
+    for voxel, data in classifications.items():
+        if data['inlier_count'] > 5:  # only keep voxels with enough inliers
+            cleaned_classifications[voxel] = data
+
+    uf = VoxelUF()
+    segment_ids = uf.group_voxels(classifications)
+    unique_segments = len(set(segment_ids.values()))
+
+    print(f"Found {unique_segments} ground segments")
+
+    segment_counts = Counter(segment_ids.values())
+    for segment_id, count in segment_counts.most_common(5):
+        print(f"Segment {segment_id}: {count} voxels")
+
+    # visualize_voxel(classifications)
+    visualize_segments_open3d(segment_ids, voxel_size=voxel_size)
 
 
 if __name__ == "__main__":
