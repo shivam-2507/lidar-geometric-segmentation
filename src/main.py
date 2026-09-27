@@ -1,8 +1,8 @@
 """Main script for voxelizing and classifying point cloud data."""
 from collections import Counter
 
-from data.data_parser import load_frame
-from data.visuals import visualize_segments_open3d, visualize_voxel
+from src.data_parser import load_frame
+from src.visuals import visualize_segments_open3d, visualize_voxel
 from src.voxelizer import voxel_classification
 from src.region_growing import VoxelUF
 
@@ -46,7 +46,7 @@ def main():
     for segment_id, count in segment_counts.most_common(5):
         print(f"Segment {segment_id}: {count} voxels")
 
-    # visualize_voxel(classifications)
+    visualize_voxel(classifications)
     visualize_segments_open3d(segment_ids, voxel_size=voxel_size)
 
 
