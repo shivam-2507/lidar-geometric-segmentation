@@ -1,4 +1,5 @@
 """Main script for voxelizing and classifying point cloud data."""
+import os
 from collections import Counter
 
 from src.data_parser import load_frame
@@ -6,10 +7,10 @@ from src.visuals import visualize_segments_open3d, visualize_voxel
 from src.voxelizer import voxel_classification
 from src.region_growing import VoxelUF
 
-DATA_PATH = "/Users/shivamwalia/Documents/" \
-    "Projects/lidar processor/geometric-segmentation-lidar/" \
-    "data/" \
-    "testing-lidar-17792628511034220885_2360_000_2380_000.parquet"
+DATA_PATH = os.environ.get(
+    "LIDAR_PARQUET_PATH",
+    "data/testing-lidar-17792628511034220885_2360_000_2380_000.parquet",
+)
 
 
 def main():
@@ -46,8 +47,9 @@ def main():
     for segment_id, count in segment_counts.most_common(5):
         print(f"Segment {segment_id}: {count} voxels")
 
-    visualize_voxel(classifications)
-    visualize_segments_open3d(segment_ids, voxel_size=voxel_size)
+    if os.environ.get("DISABLE_VISUALIZATION", "0") != "1":
+        visualize_voxel(classifications)
+        visualize_segments_open3d(segment_ids, voxel_size=voxel_size)
 
 
 if __name__ == "__main__":
