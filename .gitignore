@@ -4,3 +4,28 @@ data/testing-lidar-17792628511034220885_2360_000_2380_000.parquet
 .vscode/
 .DS_Store
 __pycache__
+
+# Dataset/cache/checkpoint files stay outside Git.
+*.parquet
+*.tfrecord*
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.onnx
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.cache/
+wandb/
+runs/
+# Share only portable editor settings, not personal workspace state.
+!.vscode/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

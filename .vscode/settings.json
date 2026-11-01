@@ -1,0 +1,10 @@
+{
+  "python.analysis.extraPaths": [
+    "."
+  ],
+  "files.watcherExclude": {
+    "**/data/**": true,
+    "**/models/**": true,
+    "**/.venv/**": true
+  }
+}
