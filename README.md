@@ -10,7 +10,7 @@ The Google Colab, Microsoft Python, and Jupyter extensions are installed/recomme
 1. Choose **Select Kernel → Colab → Auto Connect**, then sign into your Google account. Select a GPU server later when your model needs one; CPU is enough for the setup checks.
 2. Right-click the local **src** folder in Explorer → **Upload to Colab**. The runtime should contain `/content/src/data_parser.py`. Colab's Contents view shows remote files.
 3. Run the notebook top to bottom. It authenticates Google Drive/GCP, installs dependencies, lists official Waymo training/validation segments, reuses your existing Drive sample, and loads one matching labeled training frame.
-4. Edit Python files locally, save, then upload **src** again. The autoreload cell refreshes modules. Notebook cells themselves execute directly on the selected remote kernel.
+4. Edit Python files locally, save, then upload **src** again. Rerun the explicit module-reload cell to refresh modules; recreate model instances after changing their classes. Notebook cells themselves execute directly on the selected remote kernel.
 5. Add your model/training cells. Save checkpoints to `CHECKPOINT_DIR` on Drive; `/content` is temporary.
 
 **The local notebook is the development copy.** The [original Drive notebook](https://colab.research.google.com/drive/1ago0_FB8zGlS_GQTte0eGvXc-6aOZ72k) remains available but does not automatically mirror local edits. Use the Git-tracked notebook consistently to avoid divergent copies.
