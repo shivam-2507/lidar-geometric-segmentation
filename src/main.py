@@ -3,19 +3,18 @@ import os
 from collections import Counter
 
 from src.data_parser import load_frame
-from src.visuals import visualize_segments_open3d, visualize_voxel
 from src.voxelizer import voxel_classification
 from src.region_growing import VoxelUF
 
 DATA_PATH = os.environ.get(
     "LIDAR_PARQUET_PATH",
-    "data/testing-lidar-17792628511034220885_2360_000_2380_000.parquet",
+    "/Users/shivamwarp/Desktop/lidar-geometric-segmentation/data/testing_lidar_17792628511034220885_2360_000_2380_000.parquet",
 )
 
 
 def main():
     """main function to load frame"""
-    points = load_frame(DATA_PATH, 0)
+    points = load_frame(DATA_PATH, 5)
     voxel_size = 0.5
     iterations = 100
     classifications = voxel_classification(
@@ -48,6 +47,8 @@ def main():
         print(f"Segment {segment_id}: {count} voxels")
 
     if os.environ.get("DISABLE_VISUALIZATION", "0") != "1":
+        from src.visuals import visualize_segments_open3d, visualize_voxel
+
         visualize_voxel(classifications)
         visualize_segments_open3d(segment_ids, voxel_size=voxel_size)
 

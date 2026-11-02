@@ -1,0 +1,12 @@
+# Linux x86_64 / Python 3.10, matching Waymo SDK 1.6.7 dependencies.
+waymo-open-dataset-tf-2-12-0==1.6.7
+jaxlib @ https://storage.googleapis.com/jax-releases/nocuda/jaxlib-0.4.13-cp310-cp310-manylinux2014_x86_64.whl
+ml-dtypes==0.2.0
+scipy==1.10.1
+ipykernel==6.29.5
+ipython==8.12.3
+google-cloud-storage==2.10.0
+google-crc32c==1.5.0
+open3d==0.16.0
+dash==2.11.1
+matplotlib-inline==0.1.6

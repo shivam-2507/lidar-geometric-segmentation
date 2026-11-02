@@ -1,7 +1,9 @@
-numpy
+# Open3D 0.18 (available on older Python/macOS environments) requires NumPy 1.x.
+numpy<2
 # tensorflow
 # waymo-open-dataset-tf-2-12-0==1.6.7
 # Pillow==9.2.0
 pandas 
 pyarrow
 open3d
+matplotlib

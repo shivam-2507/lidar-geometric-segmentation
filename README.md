@@ -7,9 +7,9 @@ Geometric ground segmentation with voxelization, RANSAC plane fitting, and conne
 Open this repository folder and `notebooks/ground_segmentation_training.ipynb`.
 The Google Colab, Microsoft Python, and Jupyter extensions are installed/recommended.
 
-1. Run `notebooks/setup_waymo_kernel.ipynb` on the existing Colab server’s default Python 3 kernel (see below). Then select **Python 3.10 (Waymo SDK)** for the training notebook on that same server. CPU is enough for the setup checks.
-2. Right-click the local **src** folder in Explorer → **Upload to Colab**. The runtime should contain `/content/src/data_parser.py`. Colab's Contents view shows remote files.
-3. Run the notebook top to bottom. It reuses the installer’s Drive/GCP authentication, lists official Waymo training/validation segments, reuses your existing Drive sample, and loads one matching labeled training frame.
+1. Right-click the local **src** folder in Explorer → **Upload to Colab** before running any setup cell. Verify `/content/src/colab_setup/install.py` exists. The installer and its requirements now travel with source.
+2. Run **section 1** on the Colab server’s default Python 3 kernel, then switch this notebook to **Python 3.10 (Waymo SDK)** on that same server. Do not use Run All across this initial kernel switch.
+3. Continue with **sections 2–4**: initialize source, list the official bucket, fetch the selected labeled training segment, convert calibrated XYZ, and validate both returns. Existing Drive files and cached components are reused. Section 5 optionally runs the existing geometric classifier without desktop windows; it does not train a model.
 4. Edit Python files locally, save, then upload **src** again. Rerun the explicit module-reload cell to refresh modules; recreate model instances after changing their classes. Notebook cells themselves execute directly on the selected remote kernel.
 5. Review the real-frame validation results for both LiDAR returns before future model work. Save future checkpoints to `CHECKPOINT_DIR` on Drive; `/content` is temporary.
 
@@ -33,7 +33,7 @@ Clear notebook outputs before committing (notebook toolbar → Clear All Outputs
 
 ## Data access and remaining ML work
 
-Data comes from the official Waymo Perception v2.0.1 bucket, `gs://waymo_open_dataset_v_2_0_1`, using your Google credentials. Only requested components download; temporary cache capacity is 4 GB. Existing Drive data is reused, not duplicated.
+Data comes from the official [Waymo Perception v2.0.1 bucket](https://console.cloud.google.com/storage/browser/waymo_open_dataset_v_2_0_1), `gs://waymo_open_dataset_v_2_0_1`, using your Google credentials. Section 3 lists the bucket and pulls components using the Storage client. `SELECTED_SEGMENT` defaults to the previously validated labeled training segment; set it to another training segment or `None` to search up to 20 candidates. Only requested components download; temporary cache capacity is 4 GB. Existing Drive data is reused, not duplicated.
 
 `src.data_parser.convert_waymo_frame()` uses the Waymo SDK for calibrated XYZ and aligned labels. The notebook supplies TOP pixel poses and vehicle pose for motion compensation. `load_frame()` remains a legacy approximate decoder for compatibility, not training geometry. A ground-class mapping is still deliberately undefined; semantic ID 0 means unlabeled and must be excluded from supervised targets. The existing test segment has zero label rows; use training/validation splits. Keep segments separate between training and evaluation.
 
@@ -41,9 +41,9 @@ Official extension documentation: https://github.com/googlecolab/colab-vscode/wi
 
 ## Waymo SDK Python 3.10 kernel
 
-Open `notebooks/setup_waymo_kernel.ipynb` in VS Code and select the existing **Colab server's default Python 3** kernel. Run the installer once per new server. It creates `/content/waymo-py310`, installs `requirements-waymo-py310.txt` (embedded in the notebook for remote bootstrapping), checks dependencies and actual Waymo v2 LiDAR utility imports, then registers **Python 3.10 (Waymo SDK)**.
+Open **section 1** of `notebooks/ground_segmentation_training.ipynb` in VS Code and select the existing **Colab server's default Python 3** kernel. Upload `src` first, then run the installer once per new server. It creates `/content/waymo-py310`, installs `src/colab_setup/requirements.txt` (the root `requirements-waymo-py310.txt` forwards to these same pins), checks dependencies and actual Waymo v2 LiDAR utility imports, then registers **Python 3.10 (Waymo SDK)**.
 
-Switch `notebooks/ground_segmentation_training.ipynb` to **Select Kernel → Select Another Kernel → Colab → existing server → Python 3.10 (Waymo SDK)**. Refresh the list if necessary. This is a Linux venv on the remote server; selecting a local Mac venv will not run Waymo's Linux wheel. Drive mounts and ADC credentials initialized by the installer are reused on the same server.
+Switch `notebooks/ground_segmentation_training.ipynb` to **Select Kernel → Select Another Kernel → Colab → existing server → Python 3.10 (Waymo SDK)**. Refresh the list if necessary. This is a Linux venv on the remote server; selecting a local Mac venv will not run Waymo's Linux wheel. Drive mounts and ADC credentials initialized in section 1 are reused on the same server. Continue at section 2 after switching; its variables are initialized independently of the installer. On an already configured server, skip section 1. The old `model_setup.ipynb` and `setup_waymo_kernel.ipynb` have been consolidated into this notebook.
 
 The SDK's exact JAX 0.4.13 dependency uses the official archived Linux wheel. No `--no-deps` workaround is used. The SDK is available as `v2` and `lidar_utils`; the training notebook explicitly calls `convert_waymo_frame()` after loading matching calibration and pose components.
 
@@ -75,3 +75,15 @@ The result includes `points` (N×3), `intensity`, `elongation`, `pixel_indices` 
 The notebook's validation cell checks both real returns against the SDK Cartesian range image, finite XYZ, features, pixel indices, semantic/instance ordering, and unlabeled masking. It also checks mismatched component keys, incomplete pose pairs and malformed labels. This is a single-frame integration check, not a dataset-wide quality assessment or an ML training run.
 
 SDK conversion reference: [Waymo LiDAR utilities](https://github.com/waymo-research/waymo-open-dataset/blob/master/src/waymo_open_dataset/v2/perception/utils/lidar_utils.py).
+
+## Notebook helpers
+
+The notebook is a short workflow; implementation lives in `src/colab_setup/`:
+
+- `install.py`: SDK installation, Drive/GCP authentication and kernel registration/boot check.
+- `requirements.txt`: canonical pinned Colab dependencies.
+- `runtime.py`: kernel checks, runtime paths and source reloading.
+- `data.py`: bucket listing, bounded cache and calibrated labeled-frame loading.
+- `validation.py`: both-return geometry/label checks and invalid-input rejection checks.
+
+Importing these helpers does not install packages or download data. The notebook calls them explicitly. `runtime` holds paths, `data` exposes component access, and `frame` holds matched rows plus `frame.sample`. The convenient `points`, `semantic_labels`, `labeled_mask` and `CHECKPOINT_DIR` variables remain available. Re-upload source and rerun the reload and downstream cells after edits.

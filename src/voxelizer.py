@@ -22,14 +22,17 @@ def group_voxel(voxel_coords, points):
 
 
 def plane_classification(voxel_points, iterations, distance_threshold=0.1, angle_threshold=10):
-    """check if the normal is within 15 degrees to see if it is 'ground'"""
+    """Classify by normal angle; sparse/degenerate voxels are not ground."""
     if len(voxel_points) < 3:
         return False, None, None, []
 
     centroid, normal, inlier_points = ransac_cov(
         voxel_points, iterations, distance_threshold)
 
-    dot = np.abs(normal[2])
+    if normal is None:
+        return False, None, None, []
+
+    dot = np.clip(np.abs(normal[2]), 0.0, 1.0)
     angle = np.arccos(dot) * 180 / np.pi
 
     return angle < angle_threshold, centroid, normal, inlier_points
