@@ -24,8 +24,3 @@ __pycache__/
 .cache/
 wandb/
 runs/
-# Share only portable editor settings, not personal workspace state.
-!.vscode/
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.json
