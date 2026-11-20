@@ -1,6 +1,14 @@
 # LiDAR ground segmentation
 
-Geometric ground segmentation with voxelization, RANSAC plane fitting, and connected regions. The project does not yet include a learned model or training loop.
+Geometric ground segmentation with voxelization, RANSAC plane fitting, and connected regions, plus a supervised road/non-road CNN pipeline for local RTX 5090 training and dataset replay on an 8 GB Jetson Orin Nano.
+
+## Local ML workflow
+
+Start with [ML setup and deployment commands](docs/ML_QUICKSTART.md). The [detailed system report](docs/ML_SYSTEM_REPORT.md) explains the mathematics, code, design tradeoffs, and validation limits.
+
+The ML stack includes local calibrated Waymo preparation, segment-disjoint manifests, masked training, checkpoint resume, evaluation, ONNX export, TensorRT 10 FP16/FP32 engine building, point-aligned inference, and sustained end-to-end benchmarking. It preserves the existing road policy (positive IDs 18/19; ignored IDs 0/20). No trained weights or measured Jetson performance are included. Colab is not required for this workflow.
+
+The sections below retain the existing geometric/Colab workflow.
 
 ## Work in VS Code
 
@@ -31,7 +39,7 @@ git push
 The existing `origin` is `https://github.com/shivam-2507/lidar-geometric-segmentation.git`.
 Clear notebook outputs before committing (notebook toolbar → Clear All Outputs) so data and transient authentication output do not enter Git. Dataset files, checkpoints, local environments and `.env` files are ignored.
 
-## Data access and remaining ML work
+## Existing Colab data access
 
 Data comes from the official [Waymo Perception v2.0.1 bucket](https://console.cloud.google.com/storage/browser/waymo_open_dataset_v_2_0_1), `gs://waymo_open_dataset_v_2_0_1`, using your Google credentials. Section 3 lists the bucket and pulls components using the Storage client. `SELECTED_SEGMENT` defaults to the previously validated labeled training segment; set it to another training segment or `None` to search up to 20 candidates. Only requested components download; temporary cache capacity is 4 GB. Existing Drive data is reused, not duplicated.
 

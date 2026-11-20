@@ -1,0 +1,6 @@
+# Install the CUDA-enabled PyTorch wheel separately on the RTX 5090 (see docs).
+# Do not install this training environment on Jetson or into the Waymo SDK env.
+torch>=2.7,<3
+numpy>=1.26,<3
+onnx>=1.17,<2
+onnxruntime>=1.20,<2

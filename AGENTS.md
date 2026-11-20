@@ -6,6 +6,17 @@
 - Preserve existing user edits. Keep `notebooks/segmentation_training.ipynb` deleted unless explicitly asked to restore it.
 - Do not build or train an ML model, invent semantic class mappings, or download additional datasets unless requested.
 
+## Deployment goal: fast inference on NVIDIA Jetson Orin Nano
+
+- The eventual ML pipeline should prioritize the lowest practical end-to-end inference latency on an NVIDIA Jetson Orin Nano while meeting an explicitly agreed accuracy requirement. Consider this deployment goal whenever choosing representations, dependencies, model operations, and runtime code.
+- Measure preprocessing, model execution, and postprocessing together, not just model forward time. Benchmark batch size 1 on the target Jetson and report median/p95 latency, peak memory, and sustained performance with the power mode and software versions recorded. Do not promise FPS from desktop measurements or hardware specifications.
+- A compact 2D segmentation CNN over a fixed-size LiDAR range image is the initial candidate to investigate if the deployment sensor supplies organized scans. Prefer a small feature set and standard TensorRT-compatible operations; preserve pixel/point correspondence. This is a proposal to benchmark, not a selected architecture or a proven fastest solution.
+- Plan to train off-device, export through ONNX, and build/benchmark TensorRT on the Jetson using its compatible JetPack/TensorRT versions. Validate export and target-device latency early, before investing in full training. Start with FP16; consider INT8 only after measuring its latency and accuracy with representative data.
+- Minimize CPU/GPU transfers, repeated allocations, and Python per-point/per-voxel work in the inference path. Reuse buffers where practical. Keep the geometric classifier as a comparison baseline and profile it before deciding which stages need replacement or optimization.
+- The deployment LiDAR, Orin Nano memory variant, power budget, required scan rate/latency, and acceptable accuracy are not yet specified. Confirm these before committing to sensor-specific inputs or performance targets. Waymo training data does not establish performance on the deployment sensor.
+- Resolve road versus ground segmentation before training or scoring: the current `src/ml/targets.py` implements a road/non-road policy, which is not automatically a ground or traversability policy. Do not silently change semantic mappings.
+- This goal guides future authorized work; it does not by itself authorize model training, dataset downloads, or replacing the existing geometric pipeline.
+
 ## Running the geometric classifier
 
 Use `notebooks/ground_segmentation_training.ipynb` on the existing Colab server with **Python 3.10 (Waymo SDK)**. Upload the full `src` folder before setup. On a new server, run section 1 on the default Colab kernel to install the SDK and authenticate, then switch this same notebook to the Waymo kernel and run sections 2–4 (source setup, reload, data loading and validation). Do not use Run All across the initial kernel switch. Section 5 contains an optional geometric classifier cell. Then run this in a new code cell:

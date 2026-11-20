@@ -24,3 +24,12 @@ __pycache__/
 .cache/
 wandb/
 runs/
+*.engine
+*.plan
+*.validation.npz
+*.tegrastats.log
+
+.venv-ml/
+.venv-waymo/
+.venv-jetson/
+.pytest_cache/

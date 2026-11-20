@@ -1,7 +1,4 @@
-# Placeholder for constructing supervised targets from original semantic labels.
-# Define an explicit ground-class policy before producing binary targets.
-# Semantic ID 0 is unlabeled, not non-ground; apply the same labeled_mask to
-# supervised inputs and labels. No semantic-to-ground mapping is defined here.
+"""Existing road-v1 policy: positive IDs 18/19, ignored IDs 0/20."""
 import numpy as np
 
 

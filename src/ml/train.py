@@ -1,5 +1,149 @@
-# Placeholder for coordinating configuration, splits, data, and model training.
-# Future responsibilities: loss, optimizer, batches, validation, random seeds,
-# logging, and checkpoint save/resume with model and preprocessing settings.
-# Use training data for updates and validation data for model selection.
-# This file does not implement or launch training.
+"""Local PyTorch training; no Waymo SDK or Colab dependency."""
+import argparse
+from dataclasses import asdict
+import json
+import hashlib
+from pathlib import Path
+import random
+import numpy as np
+import torch
+from torch.nn import functional as F
+from torch.utils.data import DataLoader
+from .config import ModelConfig
+from .dataset import ScanDataset
+from .model import RangeNet
+from .metrics import BinaryMetrics
+
+
+def masked_loss(logits, target):
+    valid = target >= 0
+    # Mask before reduction; clamp avoids treating ignored targets as negatives.
+    losses = F.binary_cross_entropy_with_logits(logits[:, 0].float(),
+                                               target.clamp_min(0).float(), reduction='none')
+    return (losses * valid).sum() / valid.sum().clamp_min(1)
+
+
+@torch.inference_mode()
+def evaluate(model, loader, device, config):
+    model.eval()
+    metrics = BinaryMetrics()
+    cutoff = np.log(config.threshold / (1-config.threshold))
+    for x, target in loader:
+        logits = model(x.to(device, non_blocking=True))[:, 0]
+        metrics.update((logits >= cutoff).cpu().numpy(), target.numpy())
+    return metrics.compute()
+
+
+def load_checkpoint(path, device='cpu'):
+    checkpoint = torch.load(path, map_location=device, weights_only=True)
+    config = ModelConfig(**checkpoint['config'])
+    model = RangeNet(config).to(device)
+    model.load_state_dict(checkpoint['model'])
+    return model.eval(), config, checkpoint
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--manifest', required=True)
+    p.add_argument('--config', required=True)
+    p.add_argument('--output', required=True)
+    p.add_argument('--policy', choices=['road-v1'], required=True)
+    p.add_argument('--device', default='cuda')
+    p.add_argument('--epochs', type=int, default=30)
+    p.add_argument('--batch-size', type=int, default=4)
+    p.add_argument('--workers', type=int, default=4)
+    p.add_argument('--lr', type=float, default=0.001)
+    p.add_argument('--seed', type=int, default=42)
+    p.add_argument('--resume')
+    p.add_argument('--amp', choices=['off', 'fp16', 'bf16'], default='bf16')
+    args = p.parse_args()
+    if args.epochs < 1 or args.batch_size < 1 or args.workers < 0 or args.lr <= 0:
+        p.error('Invalid training hyperparameters')
+    config = ModelConfig.load(args.config)
+    manifest_hash = hashlib.sha256(Path(args.manifest).read_bytes()).hexdigest()
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    device = torch.device(args.device)
+    if device.type != 'cuda' and args.amp != 'off':
+        p.error('Use --amp off on CPU')
+    torch.backends.cudnn.benchmark = device.type == 'cuda'
+    train = ScanDataset(args.manifest, 'train', config)
+    val = ScanDataset(args.manifest, 'val', config)
+    generator = torch.Generator().manual_seed(args.seed)
+    options = dict(batch_size=args.batch_size, num_workers=args.workers,
+                   pin_memory=device.type == 'cuda', persistent_workers=args.workers > 0)
+    train_loader = DataLoader(train, shuffle=True, generator=generator, **options)
+    val_loader = DataLoader(val, **options)
+    model = RangeNet(config).to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
+    scaler = torch.amp.GradScaler('cuda', enabled=args.amp == 'fp16')
+    start, best = 0, -1.0
+    output = Path(args.output)
+    output.mkdir(parents=True, exist_ok=True)
+    if (output / 'last.pt').exists() and not args.resume:
+        raise ValueError('Output already contains a run; use --resume or a new directory')
+    if args.resume:
+        _, saved_config, ckpt = load_checkpoint(args.resume, device)
+        if ckpt.get('manifest_sha256') != manifest_hash:
+            raise ValueError('Resume manifest mismatch')
+        if saved_config != config:
+            raise ValueError('Resume config mismatch')
+        model.load_state_dict(ckpt['model'])
+        optimizer.load_state_dict(ckpt['optimizer'])
+        scaler.load_state_dict(ckpt['scaler'])
+        start, best = ckpt['epoch'] + 1, ckpt['best']
+        torch.set_rng_state(ckpt['rng'].cpu())
+        generator.set_state(ckpt['loader_rng'].cpu())
+        if device.type == 'cuda' and ckpt['cuda_rng']:
+            torch.cuda.set_rng_state_all([state.cpu() for state in ckpt['cuda_rng']])
+    config.save(output / 'config.json')
+    (output / 'run.json').write_text(json.dumps(dict(arguments=vars(args), torch=str(torch.__version__),
+        cuda=torch.version.cuda, device=str(device),
+        gpu=torch.cuda.get_device_name(device) if device.type == 'cuda' else None), indent=2))
+    for epoch in range(start, args.epochs):
+        model.train()
+        total_loss, count = 0.0, 0
+        for x, target in train_loader:
+            # Empty supervision must not update BatchNorm statistics or AdamW weights.
+            n = int((target >= 0).sum())
+            if not n:
+                continue
+            x, target = x.to(device, non_blocking=True), target.to(device, non_blocking=True)
+            optimizer.zero_grad(set_to_none=True)
+            with torch.autocast(device_type=device.type, enabled=args.amp != 'off',
+                                dtype=torch.bfloat16 if args.amp == 'bf16' else torch.float16):
+                loss = masked_loss(model(x), target)
+            if not torch.isfinite(loss):
+                raise FloatingPointError('Nonfinite loss')
+            scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0, error_if_nonfinite=True)
+            scaler.step(optimizer)
+            scaler.update()
+            total_loss += float(loss.detach()) * n
+            count += n
+        if not count:
+            raise ValueError('Training split has no usable supervision')
+        metrics = evaluate(model, val_loader, device, config)
+        if metrics['road_iou'] is None or metrics['tp'] + metrics['fn'] == 0 or metrics['tn'] + metrics['fp'] == 0:
+            raise ValueError('Validation road IoU undefined; provide representative labels')
+        improved = metrics['road_iou'] > best
+        best = max(best, metrics['road_iou'])
+        checkpoint = dict(config=asdict(config), manifest_sha256=manifest_hash, model=model.state_dict(),
+            optimizer=optimizer.state_dict(), scaler=scaler.state_dict(), epoch=epoch, best=best,
+            rng=torch.get_rng_state(), loader_rng=generator.get_state(),
+            cuda_rng=torch.cuda.get_rng_state_all() if device.type == 'cuda' else [])
+        temporary = output / 'last.tmp'
+        torch.save(checkpoint, temporary)
+        temporary.replace(output / 'last.pt')
+        if improved:
+            torch.save(checkpoint, output / 'best.pt')
+        record = dict(epoch=epoch, loss=total_loss/count, validation=metrics)
+        with (output / 'history.jsonl').open('a') as stream:
+            stream.write(json.dumps(record) + '\n')
+        print(json.dumps(record), flush=True)
+
+
+if __name__ == '__main__':
+    main()

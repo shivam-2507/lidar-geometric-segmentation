@@ -1,0 +1,4 @@
+# TensorRT 10.x and CUDA come from JetPack 6, not generic PyPI TensorRT wheels.
+# Use a venv with --system-site-packages to expose JetPack's TensorRT bindings.
+numpy>=1.24,<2
+pycuda>=2024.1
