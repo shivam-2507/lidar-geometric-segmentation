@@ -9,9 +9,15 @@ from .preprocessing import prepare_input, prepare_target
 from .splits import load_manifest
 
 
-def validate(manifest, config):
+def validate(manifest, config, split=None):
+    """Check manifest-wide split assignments, then open only the requested archives."""
+    rows = load_manifest(manifest)
+    if split is not None:
+        rows = [row for row in rows if row['split'] == split]
+        if not rows:
+            raise ValueError(f'No samples in split {split!r}')
     counts, points, labels, identities = Counter(), Counter(), Counter(), set()
-    for row in load_manifest(manifest):
+    for row in rows:
         sample = load_sample(row['path'])
         if str(sample['segment'].item()) != row['segment']:
             raise ValueError('Archive/manifest segment mismatch')
@@ -23,11 +29,11 @@ def validate(manifest, config):
         identities.add(identity)
         prepare_input(sample, config)
         target = prepare_target(sample, config)
-        split = row['split']
-        counts[split + '/return' + str(identity[-1])] += 1
-        points[split] += len(sample['points'])
+        sample_split = row['split']
+        counts[sample_split + '/return' + str(identity[-1])] += 1
+        points[sample_split] += len(sample['points'])
         for label in (-1, 0, 1):
-            labels[split + '/' + str(label)] += int(np.sum(target == label))
+            labels[sample_split + '/' + str(label)] += int(np.sum(target == label))
     return dict(samples=dict(counts), valid_points=dict(points), image_target_counts=dict(labels),
                 note='-1 counts include invalid range pixels; this validates archives, not SDK XYZ numerics')
 
@@ -36,8 +42,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--manifest', required=True)
     p.add_argument('--config', required=True)
+    p.add_argument('--split', choices=['train', 'val', 'test'],
+                   help='Open only this split after checking all manifest assignments (default: all)')
     args = p.parse_args()
-    print(json.dumps(validate(args.manifest, ModelConfig.load(args.config)), indent=2))
+    print(json.dumps(validate(args.manifest, ModelConfig.load(args.config), args.split), indent=2))
 
 
 if __name__ == '__main__':

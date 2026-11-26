@@ -78,6 +78,25 @@ def test_split_leakage(tmp_path):
         load_manifest(path)
 
 
+def test_archive_validation_selected_split(tmp_path):
+    from src.ml.validate_data import validate
+    config = ModelConfig(4, 7)
+    s = dict(sample(), segment='dev', timestamp=1, laser=1,
+             return_index=1, motion_compensated=True)
+    np.savez(tmp_path/'dev.npz', **s)
+    rows = [dict(path='dev.npz', segment='dev', split='val'),
+            dict(path='unavailable.npz', segment='reserved', split='test')]
+    manifest = tmp_path/'manifest.json'
+    manifest.write_text(json.dumps(rows))
+    assert validate(manifest, config, split='val')['valid_points'] == {'val': 3}
+    with pytest.raises(ValueError, match='No samples'):
+        validate(manifest, config, split='train')
+    rows[1]['segment'] = 'dev'
+    manifest.write_text(json.dumps(rows))
+    with pytest.raises(ValueError, match='leakage'):
+        validate(manifest, config, split='val')
+
+
 def test_masked_loss_gradients():
     logits = torch.zeros(1, 1, 1, 3, requires_grad=True)
     target = torch.tensor([[[1, 0, -1]]])
