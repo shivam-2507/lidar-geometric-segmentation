@@ -15,8 +15,8 @@ def validate_sample(sample, config):
         raise ValueError('Expected integer N x 2 pixel indices aligned with XYZ')
     if np.any(pixels < 0) or np.any(pixels[:, 0] >= shape[0]) or np.any(pixels[:, 1] >= shape[1]):
         raise ValueError('Pixel indices out of bounds')
-    flat = pixels[:, 0] * shape[1] + pixels[:, 1]
-    if len(flat) > 1 and np.any(np.diff(flat) <= 0):
+    flat = pixels[:, 0].astype(np.int64) * shape[1] + pixels[:, 1].astype(np.int64)
+    if len(flat) > 1 and np.any(flat[1:] <= flat[:-1]):
         raise ValueError('Pixels must be unique and in row-major order')
     return xyz, pixels
 
