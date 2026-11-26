@@ -35,7 +35,9 @@ Create `jobs.json` outside Git with existing local component paths. Each job spe
 ]
 ```
 
-Also add a `test` job for final evaluation using another **labeled** segment. The official unlabeled test components cannot supply supervised test metrics. The output must be a new directory. Preparation streams labeled TOP rows and writes both returns by default. Use `--returns 1` if you deliberately want a return-1-only experiment; all benchmark sample counts are per return.
+Also add a `test` job for final evaluation using another **labeled** segment. The official unlabeled test components cannot supply supervised test metrics. Each job needs the five local Parquet components for the same segment. Preparation lists missing component paths before creating the output directory. If a previous attempt already created the output directory, choose a new path or remove the old directory if it is empty.
+
+Preparation streams labeled TOP rows and writes both returns by default. Use `--returns 1` if you deliberately want a return-1-only experiment; all benchmark sample counts are per return.
 
 ```sh
 CUDA_VISIBLE_DEVICES="" python -m src.ml.prepare \

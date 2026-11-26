@@ -15,19 +15,31 @@ def main():
     parser.add_argument('--output', required=True)
     parser.add_argument('--returns', type=int, nargs='+', choices=(1, 2), default=[1, 2])
     args = parser.parse_args()
-    import pyarrow.dataset as ds
-    from src.data_parser import matching_component_row, convert_waymo_frame, FRAME_KEYS, SEGMENT_KEY
     jobs_path = Path(args.jobs).resolve()
     jobs = json.loads(jobs_path.read_text())
+    input_jobs = []
+    missing_inputs = []
+    components = ('lidar', 'labels', 'calibration', 'lidar_pose', 'vehicle_pose')
+    for job_number, job in enumerate(jobs, start=1):
+        split = job['split']
+        if split not in ('train', 'val', 'test'):
+            parser.error(f'Job {job_number} has invalid split {split!r}')
+        paths = {key: (jobs_path.parent / job[key]).resolve() for key in components}
+        input_jobs.append((split, paths))
+        for key, path in paths.items():
+            if not path.exists():
+                missing_inputs.append(f'  Job {job_number} ({split}), {key}: {path}')
+    if missing_inputs:
+        parser.error(f'Missing Waymo components in {jobs_path}. '
+                     'Set these entries to existing local Parquet paths.\n'
+                     + '\n'.join(missing_inputs))
+
+    import pyarrow.dataset as ds
+    from src.data_parser import matching_component_row, convert_waymo_frame, FRAME_KEYS, SEGMENT_KEY
     output = Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     manifest, assignments, identities = [], {}, set()
-    for job in jobs:
-        split = job['split']
-        if split not in ('train', 'val', 'test'):
-            raise ValueError('Invalid split')
-        paths = {key: jobs_path.parent / job[key] for key in
-                 ('lidar', 'labels', 'calibration', 'lidar_pose', 'vehicle_pose')}
+    for split, paths in input_jobs:
         # Iterate labeled frames only; don't expand a full segment into RAM.
         scanner = ds.dataset(str(paths['labels']), format='parquet').scanner(
             filter=ds.field('key.laser_name') == 1, batch_size=1)
