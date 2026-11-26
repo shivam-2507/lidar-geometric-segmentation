@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "policy": "road-v1",
+  "checkpoint_sha256": "4b5c5e38a60d40e2212e8d5b5f9b468ea03a46da57a103fe92177e90f773290a",
+  "manifest_sha256": "0462116e8eccdbc307ac3cc8b9318969fbb3c3dc2df0b9f19b44f3e667893a0d",
+  "ledger_sha256": "7cdec6e41e31d284c741e833015bdac9e003e97bb942f6ad589f8bab398305cb",
+  "inference_sources": {
+    "geometry.py": "66c319f12ec05eca69d487bf12909dafa856411e7b6805c37e055b25d6232e67",
+    "fusion.py": "fdec7b7310ac25ef7e280e7165965f1faba0901e9f7728e6c91e39701ec7c7a8",
+    "predict.py": "0229db26e33fb1190696f1a57cdd804c997e8185c8fbb9aef6d42c4cfc41a6ea"
+  },
+  "geometry": {
+    "voxel_size": 0.5,
+    "iterations": 32,
+    "distance_threshold": 0.1,
+    "angle_threshold": 10.0,
+    "seed": 42
+  },
+  "training_counts_nonroad_road": [
+    435278,
+    98847
+  ],
+  "candidates": {
+    "rule": {
+      "weight": 4,
+      "threshold": 0.5
+    },
+    "ml": {
+      "weight": 1.0,
+      "threshold": 0.5
+    }
+  },
+  "selected": "rule"
+}
