@@ -1,0 +1,471 @@
+{
+  "allocated_dataset_bytes": 9186803712,
+  "allocated_dataset_bytes_excluding_summary": 9186791424,
+  "by_split_and_return": {
+    "train": {
+      "anomalies": {
+        "empty": 0,
+        "no_road_points": 0,
+        "no_supervision": 0,
+        "under_1_percent_valid_pixels": 9
+      },
+      "by_distance": {
+        "0-20": {
+          "ignored": 2966807,
+          "negative": 110698597,
+          "positive": 42960410,
+          "road_fraction_labeled": 0.2795827647122567
+        },
+        "20-40": {
+          "ignored": 1468541,
+          "negative": 50734181,
+          "positive": 9340270,
+          "road_fraction_labeled": 0.1554782414907129
+        },
+        "40-60": {
+          "ignored": 444716,
+          "negative": 19490486,
+          "positive": 1430162,
+          "road_fraction_labeled": 0.06836126682118068
+        },
+        "60+": {
+          "ignored": 127697,
+          "negative": 7353311,
+          "positive": 134631,
+          "road_fraction_labeled": 0.0179797065735819
+        }
+      },
+      "invalid_pixels": 295570191,
+      "labels": {
+        "ignored": 5007761,
+        "negative": 188276575,
+        "positive": 53865473,
+        "road_fraction_labeled": 0.222454024176751
+      },
+      "sample_bytes": 8907679332,
+      "samples": 3200,
+      "supervised_points_per_sample": {
+        "max": 162698,
+        "median": 52798.5,
+        "min": 1120
+      },
+      "valid_points": 247149809,
+      "valid_points_per_sample": {
+        "max": 162983,
+        "median": 56104.5,
+        "min": 1133
+      }
+    },
+    "train/return1": {
+      "anomalies": {
+        "empty": 0,
+        "no_road_points": 0,
+        "no_supervision": 0,
+        "under_1_percent_valid_pixels": 0
+      },
+      "by_distance": {
+        "0-20": {
+          "ignored": 2455437,
+          "negative": 105215279,
+          "positive": 42512808,
+          "road_fraction_labeled": 0.2877774217708512
+        },
+        "20-40": {
+          "ignored": 842996,
+          "negative": 43020923,
+          "positive": 8892064,
+          "road_fraction_labeled": 0.17128785134247815
+        },
+        "40-60": {
+          "ignored": 243763,
+          "negative": 15838144,
+          "positive": 1338853,
+          "road_fraction_labeled": 0.07794453244650389
+        },
+        "60+": {
+          "ignored": 75766,
+          "negative": 5911536,
+          "positive": 123717,
+          "road_fraction_labeled": 0.020499057785978485
+        }
+      },
+      "invalid_pixels": 44888714,
+      "labels": {
+        "ignored": 3617962,
+        "negative": 169985882,
+        "positive": 52867442,
+        "road_fraction_labeled": 0.23722976642699753
+      },
+      "sample_bytes": 8158109400,
+      "samples": 1600,
+      "supervised_points_per_sample": {
+        "max": 162698,
+        "median": 142626.5,
+        "min": 63566
+      },
+      "valid_points": 226471286,
+      "valid_points_per_sample": {
+        "max": 162983,
+        "median": 144813.0,
+        "min": 70133
+      }
+    },
+    "train/return2": {
+      "anomalies": {
+        "empty": 0,
+        "no_road_points": 0,
+        "no_supervision": 0,
+        "under_1_percent_valid_pixels": 9
+      },
+      "by_distance": {
+        "0-20": {
+          "ignored": 511370,
+          "negative": 5483318,
+          "positive": 447602,
+          "road_fraction_labeled": 0.07546923580152826
+        },
+        "20-40": {
+          "ignored": 625545,
+          "negative": 7713258,
+          "positive": 448206,
+          "road_fraction_labeled": 0.05491735306312691
+        },
+        "40-60": {
+          "ignored": 200953,
+          "negative": 3652342,
+          "positive": 91309,
+          "road_fraction_labeled": 0.024390361174158597
+        },
+        "60+": {
+          "ignored": 51931,
+          "negative": 1441775,
+          "positive": 10914,
+          "road_fraction_labeled": 0.007512963889724504
+        }
+      },
+      "invalid_pixels": 250681477,
+      "labels": {
+        "ignored": 1389799,
+        "negative": 18290693,
+        "positive": 998031,
+        "road_fraction_labeled": 0.05174168078717908
+      },
+      "sample_bytes": 749569932,
+      "samples": 1600,
+      "supervised_points_per_sample": {
+        "max": 42031,
+        "median": 10313.5,
+        "min": 1120
+      },
+      "valid_points": 20678523,
+      "valid_points_per_sample": {
+        "max": 42076,
+        "median": 11440.0,
+        "min": 1133
+      }
+    },
+    "val": {
+      "anomalies": {
+        "empty": 0,
+        "no_road_points": 0,
+        "no_supervision": 0,
+        "under_1_percent_valid_pixels": 0
+      },
+      "by_distance": {
+        "0-20": {
+          "ignored": 303303,
+          "negative": 3426894,
+          "positive": 1107363,
+          "road_fraction_labeled": 0.24422148987143869
+        },
+        "20-40": {
+          "ignored": 33955,
+          "negative": 1012507,
+          "positive": 267766,
+          "road_fraction_labeled": 0.20914758024265137
+        },
+        "40-60": {
+          "ignored": 8917,
+          "negative": 462661,
+          "positive": 37225,
+          "road_fraction_labeled": 0.0744669784710914
+        },
+        "60+": {
+          "ignored": 3390,
+          "negative": 135453,
+          "positive": 5412,
+          "road_fraction_labeled": 0.03841976360345011
+        }
+      },
+      "invalid_pixels": 9476754,
+      "labels": {
+        "ignored": 349565,
+        "negative": 5037515,
+        "positive": 1417766,
+        "road_fraction_labeled": 0.2196288589141201
+      },
+      "sample_bytes": 245283352,
+      "samples": 96,
+      "supervised_points_per_sample": {
+        "max": 152684,
+        "median": 62002.0,
+        "min": 2390
+      },
+      "valid_points": 6804846,
+      "valid_points_per_sample": {
+        "max": 154310,
+        "median": 66534.5,
+        "min": 2419
+      }
+    },
+    "val/return1": {
+      "anomalies": {
+        "empty": 0,
+        "no_road_points": 0,
+        "no_supervision": 0,
+        "under_1_percent_valid_pixels": 0
+      },
+      "by_distance": {
+        "0-20": {
+          "ignored": 240091,
+          "negative": 3262987,
+          "positive": 1088623,
+          "road_fraction_labeled": 0.25016557090364255
+        },
+        "20-40": {
+          "ignored": 14402,
+          "negative": 866514,
+          "positive": 254116,
+          "road_fraction_labeled": 0.22676173223990076
+        },
+        "40-60": {
+          "ignored": 4460,
+          "negative": 374700,
+          "positive": 33502,
+          "road_fraction_labeled": 0.08207211135663225
+        },
+        "60+": {
+          "ignored": 2012,
+          "negative": 115993,
+          "positive": 4930,
+          "road_fraction_labeled": 0.04076974603673412
+        }
+      },
+      "invalid_pixels": 1878470,
+      "labels": {
+        "ignored": 260965,
+        "negative": 4620194,
+        "positive": 1381171,
+        "road_fraction_labeled": 0.23014280917757876
+      },
+      "sample_bytes": 225598328,
+      "samples": 48,
+      "supervised_points_per_sample": {
+        "max": 152684,
+        "median": 115903.5,
+        "min": 98975
+      },
+      "valid_points": 6262330,
+      "valid_points_per_sample": {
+        "max": 154310,
+        "median": 125626.5,
+        "min": 106755
+      }
+    },
+    "val/return2": {
+      "anomalies": {
+        "empty": 0,
+        "no_road_points": 0,
+        "no_supervision": 0,
+        "under_1_percent_valid_pixels": 0
+      },
+      "by_distance": {
+        "0-20": {
+          "ignored": 63212,
+          "negative": 163907,
+          "positive": 18740,
+          "road_fraction_labeled": 0.10260228747255636
+        },
+        "20-40": {
+          "ignored": 19553,
+          "negative": 145993,
+          "positive": 13650,
+          "road_fraction_labeled": 0.08550327919169648
+        },
+        "40-60": {
+          "ignored": 4457,
+          "negative": 87961,
+          "positive": 3723,
+          "road_fraction_labeled": 0.040606867065136776
+        },
+        "60+": {
+          "ignored": 1378,
+          "negative": 19460,
+          "positive": 482,
+          "road_fraction_labeled": 0.024170093270484406
+        }
+      },
+      "invalid_pixels": 7598284,
+      "labels": {
+        "ignored": 88600,
+        "negative": 417321,
+        "positive": 36595,
+        "road_fraction_labeled": 0.0806206434670732
+      },
+      "sample_bytes": 19685024,
+      "samples": 48,
+      "supervised_points_per_sample": {
+        "max": 25029,
+        "median": 8014.5,
+        "min": 2390
+      },
+      "valid_points": 542516,
+      "valid_points_per_sample": {
+        "max": 26314,
+        "median": 9369.5,
+        "min": 2419
+      }
+    }
+  },
+  "expected_samples": 3296,
+  "flagged_samples": [
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "12179768245749640056_5561_070_5581_070",
+      "timestamp": 1507996705883991
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "12179768245749640056_5561_070_5581_070",
+      "timestamp": 1507996706384008
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "12179768245749640056_5561_070_5581_070",
+      "timestamp": 1507996706884029
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "12179768245749640056_5561_070_5581_070",
+      "timestamp": 1507996707384099
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "12179768245749640056_5561_070_5581_070",
+      "timestamp": 1507996707884272
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "15367782110311024266_2103_310_2123_310",
+      "timestamp": 1516410976970706
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "15367782110311024266_2103_310_2123_310",
+      "timestamp": 1516410977470815
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "15367782110311024266_2103_310_2123_310",
+      "timestamp": 1516410978970845
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "15367782110311024266_2103_310_2123_310",
+      "timestamp": 1516410979470889
+    }
+  ],
+  "historical_archive_parity": {
+    "train": 256,
+    "val": 96
+  },
+  "historical_artifacts": {
+    "baseline_checkpoint_sha256": "b585e9ad7772d22b393772285052bd873ddbe43369024d93c8bd5d85a07c7c73",
+    "expanded_manifest_sha256": "0462116e8eccdbc307ac3cc8b9318969fbb3c3dc2df0b9f19b44f3e667893a0d"
+  },
+  "manifest_sha256": "b81c25cfd0fe3258d5fbea491f59984cd0fec45b74555ddb6fc4bcf9641243e5",
+  "pinned_cohort_sha256": "85a41e85e43bc2075687437e7846c0af117da683cad70e5eda065fc5b361d9c7",
+  "plan_sha256": "51e8b3b24e85c89e0e9e23597f635a8d32a8d70c028a4ce070c7b9b155ccd5a4",
+  "prepared_samples": 3296,
+  "producer_summary_sha256": "1fda4f7195d72d5e4a2488917776dbdc6273d3924b595de6a086894fed3711d8",
+  "real_frame_spot_checks": [
+    {
+      "return_index": 1,
+      "road_points": 25285,
+      "segment": "11139647661584646830_5470_000_5490_000",
+      "split": "train",
+      "timestamp": 1518656957339238,
+      "valid_points": 100614
+    },
+    {
+      "return_index": 2,
+      "road_points": 1041,
+      "segment": "11139647661584646830_5470_000_5490_000",
+      "split": "train",
+      "timestamp": 1518656957339238,
+      "valid_points": 14244
+    },
+    {
+      "return_index": 1,
+      "road_points": 49789,
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "split": "val",
+      "timestamp": 1522688017966696,
+      "valid_points": 108642
+    },
+    {
+      "return_index": 2,
+      "road_points": 531,
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "split": "val",
+      "timestamp": 1522688017966696,
+      "valid_points": 3425
+    }
+  ],
+  "samples_remaining": 0,
+  "schema": 1,
+  "segment_counts": {
+    "train": 100,
+    "val": 3
+  },
+  "selection_replay": {
+    "eligible_training_scenes": 798,
+    "ordered_selected_scenes": 100,
+    "profiled_scenes": 168
+  },
+  "software": {
+    "numpy": "1.23.5",
+    "pyarrow": "16.0.0",
+    "tensorflow": "2.13.0",
+    "waymo-open-dataset-tf-2-12-0": "1.6.7"
+  },
+  "verified_raw_component_files": 515,
+  "verified_timestamp_selections": 103
+}
