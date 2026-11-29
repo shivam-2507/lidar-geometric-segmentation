@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "checkpoint_sha256": "533e0f18eeeff700efd1933d2aabc38f59d824d71b44edf0c67cc76f28bffa7d",
+  "candidate_implementation_sha256": "35b43b1a8ea6b2e63e16893655a640f4162ad88987648c26f0e20178bc4b8efd",
+  "validation_report_sha256": "3e49aeb2694497c567c2cfcd9ff1dba573cbc49b889878de709936f48a99e624",
+  "frozen_results_sha256": "248fa35f3439782674b1737be51e8dec29291c5c28e17d108f4a22e000a35e66",
+  "candidates": {
+    "context_calibrated": {
+      "file": "context_calibrated.json",
+      "sha256": "88193e9d1cdbe4c3f8ef5454d112c8791c8d224ae25ae86b428f8aa893e76a9c"
+    },
+    "tile_suppression": {
+      "file": "tile_suppression.json",
+      "sha256": "ccec8e113ceb1b086d7f99ba8d4abb6a6bacd611117fecb6e5bb292fa0083228"
+    }
+  },
+  "research_candidate": "tile_suppression",
+  "neural_comparator": "context_calibrated",
+  "decision": "Tile suppression improves validation IoU over independent ML on all three scenes, reduces pooled false roads and improves R2. Retain it for research and measure its latency against both independent ML and paired context without tiles. Prefer the neural-only path for a latency-first deployment unless an explicit accuracy requirement justifies additional host work. The development replay is diagnostic only."
+}

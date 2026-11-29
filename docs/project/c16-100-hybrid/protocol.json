@@ -1,0 +1,11 @@
+{
+  "checkpoint_sha256": "533e0f18eeeff700efd1933d2aabc38f59d824d71b44edf0c67cc76f28bffa7d",
+  "export_sha256": "bef6f6c4c76d5953604ebcd1439f7a7bd1e267c1939a340f32d4152a7b53e8cc",
+  "training_manifest_sha256": "b81c25cfd0fe3258d5fbea491f59984cd0fec45b74555ddb6fc4bcf9641243e5",
+  "split_ledger": "runs/road-c16-100/freeze.json",
+  "baseline": "Independent C16 at inclusive probability threshold 0.5 on both returns",
+  "validation": "All 48 locked paired frames. Replay archived parameters first, then use validation disagreement counts to choose deterministic candidates. Examine within-scene and return-specific effects and threshold-only controls.",
+  "selection": "Choose a research operating point using validation IoU, false roads, recall, R2, scene consistency, CPU cost and measured paired latency. No product-specific acceptable change in false roads, latency or IoU has been supplied.",
+  "development": "Score previously inspected development-test once methods are locked, report transfer without re-selection.",
+  "final": "Both 100-segment final scenes are previously scored. All 109 distinct IDs present in local prepared manifests are either training, validation or previously inspected. No independent final evaluation for this study."
+}

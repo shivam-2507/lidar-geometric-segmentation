@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "checkpoint_sha256": "533e0f18eeeff700efd1933d2aabc38f59d824d71b44edf0c67cc76f28bffa7d",
+  "policy": "road-v1",
+  "selected_on": [
+    "10203656353524179475_7625_000_7645_000",
+    "17135518413411879545_1480_000_1500_000",
+    "9579041874842301407_1300_000_1320_000"
+  ],
+  "cohort_index_sha256": "d096b63de06c0ca0c6400228e5a671ce63a0b752b91f6607160b8d1434bb8759",
+  "second_input": "context",
+  "weights": [
+    0,
+    0
+  ],
+  "thresholds": [
+    0.5,
+    0.7
+  ],
+  "geometry": {},
+  "method": "context_calibrated"
+}
