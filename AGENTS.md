@@ -2,15 +2,15 @@
 
 ## Scope and current behavior
 
-- This repository implements geometric LiDAR ground classification using voxelization, RANSAC plane fitting, and connected ground regions. There is no trained ML classifier or training loop.
+- The geometric ground classifier uses voxelization, RANSAC plane fitting and connected ground regions. The road pipeline also includes training, inference and geometric–neural fusion. Independent C16-100 is the latency-first research candidate. See [current results and reproduction guides](docs/README.md).
 - Preserve existing user edits. Keep `notebooks/segmentation_training.ipynb` deleted unless explicitly asked to restore it.
-- Do not build or train an ML model, invent semantic class mappings, or download additional datasets unless requested.
+- The user runs all full neural-network training jobs. Do not launch training, sweeps or background retraining. Keep semantic class mappings fixed and download additional datasets only when explicitly requested.
 
 ## Deployment goal: fast inference on NVIDIA Jetson Orin Nano
 
 - The eventual ML pipeline should prioritize the lowest practical end-to-end inference latency on an NVIDIA Jetson Orin Nano while meeting an explicitly agreed accuracy requirement. Consider this deployment goal whenever choosing representations, dependencies, model operations, and runtime code.
 - Measure preprocessing, model execution, and postprocessing together, not just model forward time. Benchmark batch size 1 on the target Jetson and report median/p95 latency, peak memory, and sustained performance with the power mode and software versions recorded. Do not promise FPS from desktop measurements or hardware specifications.
-- A compact 2D segmentation CNN over a fixed-size LiDAR range image is the initial candidate to investigate if the deployment sensor supplies organized scans. Prefer a small feature set and standard TensorRT-compatible operations; preserve pixel/point correspondence. This is a proposal to benchmark, not a selected architecture or a proven fastest solution.
+- C16-100 uses a compact 2D segmentation CNN over a fixed-size Waymo TOP range image. Investigate whether the deployment sensor supplies compatible organized scans. Prefer a small feature set and standard TensorRT-compatible operations; preserve pixel/point correspondence. Target-device measurements are still required to choose a deployment architecture.
 - Plan to train off-device, export through ONNX, and build/benchmark TensorRT on the Jetson using its compatible JetPack/TensorRT versions. Validate export and target-device latency early, before investing in full training. Start with FP16; consider INT8 only after measuring its latency and accuracy with representative data.
 - Minimize CPU/GPU transfers, repeated allocations, and Python per-point/per-voxel work in the inference path. Reuse buffers where practical. Keep the geometric classifier as a comparison baseline and profile it before deciding which stages need replacement or optimization.
 - The deployment LiDAR, Orin Nano memory variant, power budget, required scan rate/latency, and acceptable accuracy are not yet specified. Confirm these before committing to sensor-specific inputs or performance targets. Waymo training data does not establish performance on the deployment sensor.
@@ -71,14 +71,14 @@ DISABLE_VISUALIZATION=1 python -m src.main
 
 On subsequent terminal sessions, run `cd ~/Desktop/lidar-geometric-segmentation`, `source .venv/bin/activate`, and set `LIDAR_PARQUET_PATH` again before launching. Use `deactivate` when finished.
 
-The local entry point classifies row 0 and prints voxel and region counts. Its legacy `load_frame()` reads the Parquet file into memory and uses approximate sensor angles; this is not the calibrated Waymo path. Use the Colab notebook above for calibrated, motion-compensated XYZ. Avoid desktop visualization on the Colab CPU server.
+The local entry point classifies zero-based row 5 and prints voxel and region counts. Its legacy `load_frame()` reads the Parquet file into memory and uses approximate sensor angles; this is not the calibrated Waymo path. Use the Colab notebook above for calibrated, motion-compensated XYZ. Avoid desktop visualization on the Colab CPU server.
 
 ## Remote development
 
-- Remote venv: `/content/waymo-py310`; Waymo SDK 1.6.7 and TensorFlow 2.13. Use section 1 of `notebooks/ground_segmentation_training.ipynb` to recreate it on a new runtime, then switch the same notebook to the registered Waymo kernel and continue at section 2. Keep the notebook concise: installation, runtime, data-access and validation logic lives in `src/colab_setup/`; the notebook calls those helpers. Canonical SDK pins are `src/colab_setup/requirements.txt`; the root requirements file forwards to them.
+- Remote venv: `/content/waymo-py310`; Waymo SDK 1.6.7 and TensorFlow 2.13. Use section 1 of `notebooks/ground_segmentation_training.ipynb` to recreate it on a new runtime, then switch the same notebook to the registered Waymo kernel and continue at section 2. Keep the notebook concise: installation, runtime, data-access and validation logic lives in `src/colab_setup/`; the notebook calls those helpers. Canonical SDK pins are `src/colab_setup/requirements.txt`; the root `requirements-waymo-py310.txt` forwards to them.
 - Local source edits do not automatically reach Colab. Upload the local `src` folder using VS Code's **Upload to Colab**, verify `/content/src/data_parser.py`, and rerun the notebook's module-reload cell.
 - Keep source in Python files. Do not commit embedded source-sync snippets or `Path(...).write_text(...)` copies of modules in notebooks.
-- The Git-tracked notebook is a separate development copy from the original Drive notebook linked in README. Do not overwrite the Drive notebook as part of ordinary repository edits.
+- The Git-tracked notebook is a separate development copy from the original Drive notebook linked in the [Colab guide](docs/HISTORICAL_OVERVIEW.md#work-in-vs-code). Do not overwrite the Drive notebook as part of ordinary repository edits.
 
 ## Waymo geometry and labels
 

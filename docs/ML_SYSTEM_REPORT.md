@@ -1,6 +1,6 @@
 # Road segmentation: implementation, mathematics, and deployment
 
-This document records the initial ML implementation. The subsequent verification covers the trained checkpoint, road metrics, ONNX agreement and RTX 5090 performance. [Current technical report](project/FINAL_REPORT.md)
+This document records the initial ML implementation. The subsequent verification covers the trained checkpoint, road metrics, ONNX agreement and RTX 5090 performance. [Eight-scene study](project/FINAL_REPORT.md) · [C16-100 results](project/C16_100_HYBRID_RESULTS.md)
 
 ## 1. Scope and status
 

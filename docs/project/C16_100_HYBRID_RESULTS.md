@@ -18,7 +18,7 @@ The 100-segment checkpoint and training manifest matched the saved freeze and ON
 | Previously inspected development-test, 16 paired frames each | `1024360143612057520_3580_000_3600_000`, `9472420603764812147_850_000_870_000` |
 | Final scenes previously scored for the 100-scene training study | `8133434654699693993_1162_020_1182_020`, `5289247502039512990_2640_000_2660_000` |
 
-All 109 distinct segments in local prepared manifests had prior exposure or a training assignment. The original 74.23% final road IoU and 15.71% R2 IoU describe independent ML on the last row. The present study selected candidates on the first row and replayed the middle row after freezing. There is no new independent final result. The main checkout was on `hybrid-road-fusion` at `ee3bffe`, with existing edits, alongside the geometry, baseline and generalization worktrees. Checkpoints and prior run artifacts were used read-only. [Exposure protocol](c16-100-hybrid/protocol.json) · [Earlier final report](../../runs/road-c16-100/final.json)
+All 109 distinct segments in local prepared manifests had prior exposure or a training assignment. The original 74.23% final road IoU and 15.71% R2 IoU describe independent ML on the last row. The present study selected candidates on the first row and replayed the middle row after freezing. There is no new independent final result. The main checkout was on `hybrid-road-fusion` at `ee3bffe`, with existing edits, alongside the geometry, baseline and generalization worktrees. Checkpoints and prior run artifacts were used read-only. [Exposure protocol](c16-100-hybrid/protocol.json) · [Earlier final report](c16-100/final.json)
 
 ## Validation outcomes
 
@@ -92,7 +92,7 @@ Across 6,804,846 valid validation points, CUDA FP32 matched CPU PyTorch's decisi
 
 ## Reproduce the study
 
-Run from the repository root on the workstation that contains the model, prepared archive manifests, the three historical worktrees and the two Python environments. The full replay writes into a new directory, checks input digests, runs evaluation and export parity, creates figures, times the methods serially under each GPU budget, and runs the tests. It expects the existing Patchwork++ 1.4.1 CPython 3.10 package. Set `PATCHWORK_SITE` to its site-packages path if it is installed elsewhere. [Replay script](../../scripts/replay_c16_100_hybrid.sh) · [Individual benchmark commands and timing boundaries](C16_100_PERFORMANCE.md)
+Run from the repository root on the workstation that contains the model, prepared archive manifests, the three historical worktrees and the two Python environments. The full replay writes into a new directory, checks input digests, runs evaluation and export parity, creates figures, times the methods serially under each GPU budget, and runs the tests. The replay script defaults to `.venv-ml/bin/python` and `.venv-waymo/bin/python`. Set `ML_PYTHON` and `WAYMO_PYTHON` to use interpreters at other paths. It expects the existing Patchwork++ 1.4.1 CPython 3.10 package. Set `PATCHWORK_SITE` to its site-packages path if it is installed elsewhere. [Replay script](../../scripts/replay_c16_100_hybrid.sh) · [Individual benchmark commands and timing boundaries](C16_100_PERFORMANCE.md)
 
 ```bash
 bash scripts/replay_c16_100_hybrid.sh runs/c16-100-hybrid-reproduction

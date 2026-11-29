@@ -11,7 +11,7 @@ The primary comparison measures the effect of adding training scenes to the four
 | New final test | 8 | 69.25% | 87.14% | 77.12% | 81.83% | 4.81% | 118,256 | 237,773 |
 | New final test | 100 | 74.23% | 92.39% | 79.07% | 85.21% | 15.71% | 67,737 | 217,551 |
 
-Both models scored the same 64 final-test returns. On those two scenes the larger training set improved pooled road IoU by 4.99 percentage points and second-return road IoU by 10.90 points. The improvement held on each final scene. Second-return performance remains substantially lower than first-return performance. [Development breakdown](../../runs/road-c16-100/development.json) · [Final breakdown](../../runs/road-c16-100/final.json)
+Both models scored the same 64 final-test returns. On those two scenes the larger training set improved pooled road IoU by 4.99 percentage points and second-return road IoU by 10.90 points. The improvement held on each final scene. Second-return performance remains substantially lower than first-return performance. [Development breakdown](c16-100/development.json) · [Final breakdown](c16-100/final.json)
 
 ## Historical reference
 
@@ -70,8 +70,8 @@ Use an idle RTX 5090 for the matched benchmark. Each checkpoint gets a fresh pro
 | 8 | 5.61 | 6.74 | 7.03 | 172.4 | 46.0 | 965 |
 | 100 | 5.60 | 6.70 | 7.00 | 172.8 | 46.0 | 966 |
 
-These timings include warm archive reads, both serial batch-one predictions and both output masks, measured once per checkpoint. Both passed the 8 GiB feasibility check. The report also gives per-return timings and paired timings with archive reads excluded. [Workstation benchmark](../../runs/road-c16-100/benchmark.json)
+These timings include warm archive reads, both serial batch-one predictions and both output masks, measured once per checkpoint. Both passed the 8 GiB feasibility check. The report also gives per-return timings and paired timings with archive reads excluded. [Workstation benchmark](c16-100/benchmark.json)
 
-The parity command compares candidate FP32 CPU PyTorch and CPU ONNX Runtime logits at the same valid pixels across all 96 validation returns. It checks numerical tolerances and counts changed decisions at threshold 0.5. The 100-scene export passed the original real-data logit tolerances (absolute 0.00001, relative 0.0001) across 6,804,846 valid points. The largest absolute logit difference was 0.00001907. Three second-return decisions changed, each within 0.00000113 logit of the zero cutoff. Every first-return decision matched. [Validation parity report](../../runs/road-c16-100/parity.json)
+The parity command compares candidate FP32 CPU PyTorch and CPU ONNX Runtime logits at the same valid pixels across all 96 validation returns. It checks numerical tolerances and counts changed decisions at threshold 0.5. The 100-scene export passed the original real-data logit tolerances (absolute 0.00001, relative 0.0001) across 6,804,846 valid points. The largest absolute logit difference was 0.00001907. Three second-return decisions changed, each within 0.00000113 logit of the zero cutoff. Every first-return decision matched. [Validation parity report](c16-100/parity.json)
 
-For the two synthetic export probes, the exporter allows an absolute FP32 logit floor of 0.00005 with relative tolerance 0.0001, and separately bounds absolute probability error to 0.0000125. Both probes produced identical binary decisions across backends for this checkpoint. Metadata and the deployment probe are published with the graph after the checks pass. [Export metadata](../../runs/road-c16-100/road-c16.onnx.json)
+For the two synthetic export probes, the exporter allows an absolute FP32 logit floor of 0.00005 with relative tolerance 0.0001, and separately bounds absolute probability error to 0.0000125. Both probes produced identical binary decisions across backends for this checkpoint. Metadata and the deployment probe are published with the graph after the checks pass. [Export metadata](c16-100/road-c16.onnx.json)

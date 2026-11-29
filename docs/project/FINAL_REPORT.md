@@ -1,5 +1,7 @@
 # Does geometry help a stronger LiDAR road classifier?
 
+This report uses the earlier eight-training-scene C16. The later 100-scene study has its own checkpoint, final cohort and fusion comparisons. [C16-100 study](C16_100_HYBRID_RESULTS.md)
+
 **The validation-selected hybrid improved road IoU from 60.84% to 64.03% on two previously unused Waymo scenes.** It recovered a net 79,971 road points and introduced a net 56,980 false-road calls. Precision fell from 89.28% to 85.32%. A simpler geometric rule operating on independent returns reached **64.01%**. The clearest benefit of coupling the two returns was on the sparse second echo. The neural-only path had the lowest latency and fewest false-road calls on the final cohort. [Final confusion counts and slices](release/paired-final.json)
 
 ## Instrument and comparison

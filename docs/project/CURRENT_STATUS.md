@@ -1,6 +1,6 @@
 # Checkout audit · 26 November 2026
 
-This audit records the November 26 checkout. The subsequent workstation release includes the retrained checkpoint, fresh final scenes, matched RTX benchmarks and export checks. [Current technical report](FINAL_REPORT.md)
+This audit records the November 26 checkout. The subsequent workstation release includes the retrained checkpoint, fresh final scenes, matched RTX benchmarks and export checks. [Eight-scene study](FINAL_REPORT.md) · [C16-100 results](C16_100_HYBRID_RESULTS.md)
 
 **The saved road checkpoint is usable.** Independent CPU replay of the reconstructed validation segment gave **57.9563% road IoU** on 60 returns. The historical training log reports **57.9585%** at its selected epoch. Those results describe one validation segment. Independent test quality, Patchwork++ and hybrid results, and sustained Jetson performance remain open.
 

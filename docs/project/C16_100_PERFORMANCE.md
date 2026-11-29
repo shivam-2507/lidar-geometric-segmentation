@@ -105,10 +105,10 @@ done
 .venv-ml/bin/python -m src.hybrid.c16_100_profile equivalence --output "$out/equivalence.json"
 ```
 
-For the standalone Patchwork++ timing, use the adapter already present in the ground-estimation worktree and the local pypatchworkpp 1.4.1 installation. The saved calibration origins are the TOP extrinsic translations read from the per-segment calibration Parquets. Each file's SHA-256 must match its validation manifest entry. The adapter uses the origin's z component as nominal mounting height and constructs one estimator per return.
+For the standalone Patchwork++ timing, use the adapter already present in the ground-estimation worktree and the local pypatchworkpp 1.4.1 installation. If the ML interpreter needs an external binding, set `PATCHWORK_SITE` to the matching site-packages directory first. The saved calibration origins are the TOP extrinsic translations read from the per-segment calibration Parquets. Each file's SHA-256 must match its validation manifest entry. The adapter uses the origin's z component as nominal mounting height and constructs one estimator per return.
 
 ```bash
-PYTHONPATH=/tmp/geometry-patchwork-1.4.1/lib/python3.10/site-packages \
+PYTHONPATH="${PATCHWORK_SITE:+$PATCHWORK_SITE:}${PYTHONPATH:-}" \
   .venv-ml/bin/python -m src.hybrid.c16_100_profile patchwork \
   --calibrations docs/project/c16-100-hybrid/top-origins.json --output "$out/patchwork.json"
 .venv-ml/bin/python -m src.hybrid.c16_100_performance_report \
