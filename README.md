@@ -1,14 +1,24 @@
-# LiDAR ground segmentation
+# Hybrid LiDAR road segmentation
 
-Geometric ground segmentation with voxelization, RANSAC plane fitting, and connected regions, plus a supervised road/non-road CNN pipeline for local RTX 5090 training and dataset replay on an 8 GB Jetson Orin Nano.
+A small range-image CNN estimates semantic road membership in Waymo TOP LiDAR scans. Voxel RANSAC, PCA and neighboring surface heights supply geometric evidence for each point. The paired predictor uses the dense first echo as spatial context for sparse second echoes while preserving each echo's coordinates and output order.
 
-## Local ML workflow
+| Frozen method | Fresh-scene road IoU | Fresh-scene precision | Fresh R2 road IoU | RTX 5090 prepared-frame p95 |
+|---|---:|---:|---:|---:|
+| C16 alone | 60.84% | 89.28% | 1.54% | 4.09 ms |
+| C16 + original geometric rule | 61.82% | 88.56% | 1.53% | 271.71 ms |
+| C16 + tuned independent rule | 64.01% | 85.36% | 2.30% | 272.41 ms |
+| **Validation-selected paired hybrid** | **64.03%** | 85.32% | **6.34%** | 270.63 ms |
 
-Start with [ML setup and deployment commands](docs/ML_QUICKSTART.md). The [detailed system report](docs/ML_SYSTEM_REPORT.md) explains the mathematics, code, design tradeoffs, and validation limits.
+The final evaluation covered two previously unused scenes, 32 timestamps, and 5,043,159 eligible points. The selected hybrid recovered a net 79,971 road points while adding 56,980 false-road calls. A simpler tuned rule reached 64.01% pooled IoU. Timing covers two batch-one CNN calls and all host processing from calibrated arrays through point masks, measured on validation under an 8 GiB CUDA allocator cap. Jetson Orin Nano deployment remains unverified. [Final report, comparisons and failure cases](docs/project/FINAL_REPORT.md)
 
-The ML stack includes local calibrated Waymo preparation, segment-disjoint manifests, masked training, checkpoint resume, evaluation, ONNX export, TensorRT 10 FP16/FP32 engine building, point-aligned inference, and sustained end-to-end benchmarking. It preserves the existing road policy (positive IDs 18/19; ignored IDs 0/20). No trained weights or measured Jetson performance are included. Colab is not required for this workflow.
+![Road accuracy versus latency on the three validation scenes](docs/project/release/accuracy-latency.png)
 
-The sections below retain the existing geometric/Colab workflow.
+## Run or study the project
+
+- **Reproduce the results.** Use the expanded four-channel checkpoint and licensed Waymo data to replay the frozen methods, verify ONNX and generate point-cloud figures. The historical one-scene pilot is preserved as a separate comparison. [Reproduction guide](docs/project/REPRODUCE.md)
+- **Understand the algorithms.** Follow an actual point from its beam coordinates through plane estimation, neural scoring and the final decision. [Mathematical walkthrough](docs/project/ALGORITHM_EXPLANATIONS.md) · [Engineering decisions](docs/project/ENGINEERING_DECISIONS.md) · [Interview questions and answers](docs/project/INTERVIEW_PREPARATION.md)
+- **Inspect performance.** Compare indexed and reference connectivity, CPU stages, end-to-end GPU timings, peak host RSS and the allocator-cap experiment. [Workstation benchmarks](docs/project/PERFORMANCE.md)
+- **Use the original geometric classifier.** The Colab notebook below runs the calibrated point-cloud demonstration. The road pipeline and its workstation replay run locally. [ML environment setup](docs/ML_QUICKSTART.md) · [Pilot hybrid study](docs/project/HYBRID_RESULTS.md)
 
 ## Work in VS Code
 
@@ -23,27 +33,11 @@ The Google Colab, Microsoft Python, and Jupyter extensions are installed/recomme
 
 **The local notebook is the development copy.** The [original Drive notebook](https://colab.research.google.com/drive/1ago0_FB8zGlS_GQTte0eGvXc-6aOZ72k) remains available but does not automatically mirror local edits. Use the Git-tracked notebook consistently to avoid divergent copies.
 
-## Commit and push
-
-Use VS Code **Source Control**: review changes → stage the intended files → enter a commit message → Commit → Push (or Sync Changes).
-
-Equivalent terminal commands from this folder:
-
-```sh
-git status
-git add src notebooks/ground_segmentation_training.ipynb README.md
-git commit -m "Describe your change"
-git push
-```
-
-The existing `origin` is `https://github.com/shivam-2507/lidar-geometric-segmentation.git`.
-Clear notebook outputs before committing (notebook toolbar → Clear All Outputs) so data and transient authentication output do not enter Git. Dataset files, checkpoints, local environments and `.env` files are ignored.
-
 ## Existing Colab data access
 
 Data comes from the official [Waymo Perception v2.0.1 bucket](https://console.cloud.google.com/storage/browser/waymo_open_dataset_v_2_0_1), `gs://waymo_open_dataset_v_2_0_1`, using your Google credentials. Section 3 lists the bucket and pulls components using the Storage client. `SELECTED_SEGMENT` defaults to the previously validated labeled training segment; set it to another training segment or `None` to search up to 20 candidates. Only requested components download; temporary cache capacity is 4 GB. Existing Drive data is reused, not duplicated.
 
-`src.data_parser.convert_waymo_frame()` uses the Waymo SDK for calibrated XYZ and aligned labels. The notebook supplies TOP pixel poses and vehicle pose for motion compensation. `load_frame()` remains a legacy approximate decoder for compatibility, not training geometry. A ground-class mapping is still deliberately undefined; semantic ID 0 means unlabeled and must be excluded from supervised targets. The existing test segment has zero label rows; use training/validation splits. Keep segments separate between training and evaluation.
+`src.data_parser.convert_waymo_frame()` uses the Waymo SDK for calibrated XYZ and aligned labels. The notebook supplies TOP pixel poses and vehicle pose for motion compensation. `load_frame()` remains a legacy approximate decoder for compatibility, not training geometry. The parser preserves original semantic IDs. The road and historical ground evaluations apply their own explicit policies downstream. The existing test segment has zero label rows; use training/validation splits. Keep segments separate between training and evaluation.
 
 Official extension documentation: https://github.com/googlecolab/colab-vscode/wiki/User-Guide
 

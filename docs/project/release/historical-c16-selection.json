@@ -1,0 +1,18 @@
+{
+  "checkpoint_sha256": {
+    "base": "b585e9ad7772d22b393772285052bd873ddbe43369024d93c8bd5d85a07c7c73",
+    "features": "ce688b843a74d3280c7c6c050e2eccba78ff5b6e10faaf1741c1fa63a4e743c6",
+    "original": "4b5c5e38a60d40e2212e8d5b5f9b468ea03a46da57a103fe92177e90f773290a",
+    "weighted": "9ae72942182b73758604d5cc067c34dbac7f3351a90fed1d41ca09375709e244"
+  },
+  "manifest_sha256": "0462116e8eccdbc307ac3cc8b9318969fbb3c3dc2df0b9f19b44f3e667893a0d",
+  "train_nonroad_to_road": 4.5636471278304755,
+  "validation_road_iou": {
+    "base": 0.6849748689370955,
+    "features": 0.5147327115188107,
+    "original": 0.5526412460509882,
+    "weighted": 0.6213937474343579
+  },
+  "weighted_parent": "base",
+  "winner": "base"
+}

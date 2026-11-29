@@ -1,0 +1,1354 @@
+{
+  "checkpoint_sha256": "b585e9ad7772d22b393772285052bd873ddbe43369024d93c8bd5d85a07c7c73",
+  "manifest_sha256": "0462116e8eccdbc307ac3cc8b9318969fbb3c3dc2df0b9f19b44f3e667893a0d",
+  "pilot_rule_sha256": "8fbc96c4385c941e199533eca61b470331559434ab1542b57540a5321968f244",
+  "transfer_spec_sha256": "8b78950105fab94385f65a9f0242422174e1af82b14a618e7db8b57f65aa7ae3",
+  "logits_provenance_sha256": "cd0a856c181aa88b6e71bdb7bc80789bb3f22b549b8c886f6abe34a9b8257b77",
+  "policy": "road-v1",
+  "phase": "sidewalk",
+  "candidates": {
+    "neural": [
+      {
+        "weight": 0,
+        "threshold": 0.5
+      },
+      {
+        "weight": 0,
+        "threshold": 0.5
+      }
+    ],
+    "frozen_rule": [
+      {
+        "weight": 4,
+        "threshold": 0.5
+      },
+      {
+        "weight": 4,
+        "threshold": 0.5
+      }
+    ],
+    "suppress_only": [
+      {
+        "weight": 4,
+        "threshold": 0.5,
+        "suppress_only": true
+      },
+      {
+        "weight": 4,
+        "threshold": 0.5,
+        "suppress_only": true
+      }
+    ]
+  },
+  "validation": {
+    "neural": {
+      "metrics": {
+        "tn": 4698491,
+        "fp": 339024,
+        "fn": 214409,
+        "tp": 1203357,
+        "labeled_points": 6455281,
+        "road_iou": 0.6849748689370955,
+        "nonroad_iou": 0.8946228087078183,
+        "mean_iou": 0.7897988388224568,
+        "precision": 0.7801943877680029,
+        "recall": 0.8487698252038771,
+        "accuracy": 0.9142666291366712,
+        "f1": 0.813038676795443,
+        "false_road_rate": 0.06729984923121816
+      },
+      "points": 6804846,
+      "ignored": 349565,
+      "calibration": {
+        "brier": 0.06306609317618224,
+        "road_ece": 0.024477041954250593,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 4057593,
+            "mean_score": 0.01141657957714586,
+            "road_fraction": 0.010622553814539802
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 312735,
+            "mean_score": 0.1445699244369307,
+            "road_fraction": 0.10780373159384143
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 202880,
+            "mean_score": 0.2485487253132661,
+            "road_fraction": 0.15990240536277603
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 181021,
+            "mean_score": 0.3490473960885927,
+            "road_fraction": 0.24220946740985852
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 158671,
+            "mean_score": 0.4492028620647181,
+            "road_fraction": 0.3863781031190325
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 154613,
+            "mean_score": 0.5500718206881375,
+            "road_fraction": 0.48766921280875475
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 158144,
+            "mean_score": 0.6511692235243286,
+            "road_fraction": 0.5968421185754755
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 197579,
+            "mean_score": 0.752125076689364,
+            "road_fraction": 0.6806188916838328
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 301066,
+            "mean_score": 0.8539596569112621,
+            "road_fraction": 0.7485933316947114
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 730979,
+            "mean_score": 0.96530985851988,
+            "road_fraction": 0.9216653282789246
+          }
+        ]
+      },
+      "selective": {
+        "all": {
+          "retained_all": 6804846,
+          "rejected_all": 0,
+          "all_coverage": 1.0,
+          "retained_labeled": 6455281,
+          "rejected_labeled": 0,
+          "labeled_coverage": 1.0,
+          "retained_errors": 553433,
+          "retained_error_rate": 0.0857333708633288,
+          "rejected_errors": 0,
+          "rejected_error_rate": null
+        }
+      },
+      "road_predictions_by_semantic_id": {
+        "1": {
+          "name": "car",
+          "points": 503425,
+          "positives": 5738,
+          "positive_fraction": 0.011397924219099171
+        },
+        "2": {
+          "name": "truck",
+          "points": 33005,
+          "positives": 70,
+          "positive_fraction": 0.0021208907741251328
+        },
+        "4": {
+          "name": "other_vehicle",
+          "points": 62436,
+          "positives": 88,
+          "positive_fraction": 0.0014094432699083862
+        },
+        "6": {
+          "name": "bicyclist",
+          "points": 6,
+          "positives": 0,
+          "positive_fraction": 0.0
+        },
+        "7": {
+          "name": "pedestrian",
+          "points": 67820,
+          "positives": 580,
+          "positive_fraction": 0.008552049542907697
+        },
+        "8": {
+          "name": "sign",
+          "points": 54324,
+          "positives": 1034,
+          "positive_fraction": 0.019033944481260584
+        },
+        "9": {
+          "name": "traffic_light",
+          "points": 4667,
+          "positives": 0,
+          "positive_fraction": 0.0
+        },
+        "10": {
+          "name": "pole",
+          "points": 70947,
+          "positives": 879,
+          "positive_fraction": 0.012389530212693983
+        },
+        "11": {
+          "name": "construction_cone",
+          "points": 25729,
+          "positives": 1413,
+          "positive_fraction": 0.05491857437133196
+        },
+        "12": {
+          "name": "bicycle",
+          "points": 1440,
+          "positives": 0,
+          "positive_fraction": 0.0
+        },
+        "14": {
+          "name": "building",
+          "points": 1321946,
+          "positives": 22776,
+          "positive_fraction": 0.01722914551729042
+        },
+        "15": {
+          "name": "vegetation",
+          "points": 746029,
+          "positives": 25755,
+          "positive_fraction": 0.03452278664770404
+        },
+        "16": {
+          "name": "tree_trunk",
+          "points": 63256,
+          "positives": 257,
+          "positive_fraction": 0.004062855697483243
+        },
+        "17": {
+          "name": "curb",
+          "points": 65183,
+          "positives": 32527,
+          "positive_fraction": 0.49901047819216665
+        },
+        "18": {
+          "name": "road",
+          "points": 1362963,
+          "positives": 1158936,
+          "positive_fraction": 0.8503062812416772
+        },
+        "19": {
+          "name": "lane_marker",
+          "points": 54803,
+          "positives": 44421,
+          "positive_fraction": 0.8105578161779464
+        },
+        "21": {
+          "name": "walkable",
+          "points": 1832711,
+          "positives": 178789,
+          "positive_fraction": 0.09755438800771098
+        },
+        "22": {
+          "name": "sidewalk",
+          "points": 184591,
+          "positives": 69118,
+          "positive_fraction": 0.37443862376822273
+        }
+      },
+      "false_road_on_objects": {
+        "vehicles_and_road_users": {
+          "semantic_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            12,
+            13
+          ],
+          "points": 668132,
+          "positives": 6476,
+          "positive_fraction": 0.009692695455389054
+        },
+        "roadside_objects": {
+          "semantic_ids": [
+            8,
+            9,
+            10,
+            11,
+            14,
+            15,
+            16
+          ],
+          "points": 2286898,
+          "positives": 52114,
+          "positive_fraction": 0.022788073626370742
+        }
+      },
+      "by_segment": {
+        "10203656353524179475_7625_000_7645_000": {
+          "tn": 917835,
+          "fp": 178988,
+          "fn": 115995,
+          "tp": 641530,
+          "labeled_points": 1854348,
+          "road_iou": 0.6850198555706114,
+          "nonroad_iou": 0.7567788406834332,
+          "mean_iou": 0.7208993481270223,
+          "precision": 0.7818597520103154,
+          "recall": 0.8468763407148279,
+          "accuracy": 0.8409236022580443,
+          "f1": 0.8130703662701206,
+          "false_road_rate": 0.16318767932474063
+        },
+        "17135518413411879545_1480_000_1500_000": {
+          "tn": 1549787,
+          "fp": 84329,
+          "fn": 49703,
+          "tp": 258170,
+          "labeled_points": 1941989,
+          "road_iou": 0.658257734534755,
+          "nonroad_iou": 0.9203999954864508,
+          "mean_iou": 0.789328865010603,
+          "precision": 0.7537832227247379,
+          "recall": 0.8385600556073446,
+          "accuracy": 0.9309821013404298,
+          "f1": 0.7939148671837041,
+          "false_road_rate": 0.05160527159638606
+        },
+        "9579041874842301407_1300_000_1320_000": {
+          "tn": 2230869,
+          "fp": 75707,
+          "fn": 48711,
+          "tp": 303657,
+          "labeled_points": 2658944,
+          "road_iou": 0.7093546691584418,
+          "nonroad_iou": 0.9471750151892318,
+          "mean_iou": 0.8282648421738368,
+          "precision": 0.8004370472685863,
+          "recall": 0.8617609998637787,
+          "accuracy": 0.9532077396139219,
+          "f1": 0.829967802419465,
+          "false_road_rate": 0.032822243880106274
+        }
+      },
+      "by_return": {
+        "1": {
+          "tn": 4284588,
+          "fp": 335606,
+          "fn": 183613,
+          "tp": 1197558,
+          "labeled_points": 6001365,
+          "road_iou": 0.6975617683601306,
+          "nonroad_iou": 0.8919150998364422,
+          "mean_iou": 0.7947384340982864,
+          "precision": 0.7811023478244988,
+          "recall": 0.8670599078607935,
+          "accuracy": 0.913483182575964,
+          "f1": 0.8218396306533051,
+          "false_road_rate": 0.07263894113537224
+        },
+        "2": {
+          "tn": 413903,
+          "fp": 3418,
+          "fn": 30796,
+          "tp": 5799,
+          "labeled_points": 453916,
+          "road_iou": 0.14492789843300927,
+          "nonroad_iou": 0.9236494040618857,
+          "mean_iou": 0.5342886512474475,
+          "precision": 0.6291635022241511,
+          "recall": 0.15846427107528352,
+          "accuracy": 0.9246248204513611,
+          "f1": 0.2531651095782764,
+          "false_road_rate": 0.008190337893372248
+        }
+      },
+      "curb_sidewalk_by_segment": {
+        "10203656353524179475_7625_000_7645_000": {
+          "curb_points": 49418,
+          "curb_fp": 24471,
+          "sidewalk_points": 57894,
+          "sidewalk_fp": 10433
+        },
+        "17135518413411879545_1480_000_1500_000": {
+          "curb_points": 3525,
+          "curb_fp": 158,
+          "sidewalk_points": 0,
+          "sidewalk_fp": 0
+        },
+        "9579041874842301407_1300_000_1320_000": {
+          "curb_points": 12240,
+          "curb_fp": 7898,
+          "sidewalk_points": 126697,
+          "sidewalk_fp": 58685
+        }
+      },
+      "slices": {
+        "horizontal_distance_m/0-20": {
+          "tn": 3154493,
+          "fp": 272401,
+          "fn": 94680,
+          "tp": 1012683,
+          "labeled_points": 4534257,
+          "road_iou": 0.7339537776025465,
+          "nonroad_iou": 0.8957622358638495,
+          "mean_iou": 0.8148580067331981,
+          "precision": 0.7880286424856274,
+          "recall": 0.914499581438065,
+          "accuracy": 0.9190427450406979
+        },
+        "horizontal_distance_m/20-40": {
+          "tn": 956148,
+          "fp": 56359,
+          "fn": 92748,
+          "tp": 175018,
+          "labeled_points": 1280273,
+          "road_iou": 0.5399706903200926,
+          "nonroad_iou": 0.8650926709220949,
+          "mean_iou": 0.7025316806210937,
+          "precision": 0.7564191773598932,
+          "recall": 0.6536229394321907,
+          "accuracy": 0.8835349960516233
+        },
+        "horizontal_distance_m/40-60": {
+          "tn": 454054,
+          "fp": 8607,
+          "fn": 22829,
+          "tp": 14396,
+          "labeled_points": 499886,
+          "road_iou": 0.3141036830162332,
+          "nonroad_iou": 0.9352489237677398,
+          "mean_iou": 0.6246763033919865,
+          "precision": 0.6258314132939182,
+          "recall": 0.3867293485560779,
+          "accuracy": 0.9371136619149166
+        },
+        "horizontal_distance_m/60+": {
+          "tn": 133796,
+          "fp": 1657,
+          "fn": 4152,
+          "tp": 1260,
+          "labeled_points": 140865,
+          "road_iou": 0.1782430329608148,
+          "nonroad_iou": 0.9583897424877332,
+          "mean_iou": 0.5683163877242741,
+          "precision": 0.43195063421323276,
+          "recall": 0.2328159645232816,
+          "accuracy": 0.9587619351861711
+        },
+        "fit_valid": {
+          "tn": 4358126,
+          "fp": 323596,
+          "fn": 183245,
+          "tp": 1180062,
+          "labeled_points": 6045029,
+          "road_iou": 0.699543482938853,
+          "nonroad_iou": 0.8958182039055969,
+          "mean_iou": 0.7976808434222249,
+          "precision": 0.7847941486694447,
+          "recall": 0.865587868323129,
+          "accuracy": 0.9161557372181341
+        },
+        "fit_invalid": {
+          "tn": 340365,
+          "fp": 15428,
+          "fn": 31164,
+          "tp": 23295,
+          "labeled_points": 410252,
+          "road_iou": 0.33332379412480145,
+          "nonroad_iou": 0.8795938566817502,
+          "mean_iou": 0.6064588254032758,
+          "precision": 0.6015804560597061,
+          "recall": 0.42775298848675153,
+          "accuracy": 0.8864307791308756
+        }
+      },
+      "changes_vs_base": {
+        "false_roads_removed": 0,
+        "roads_recovered": 0,
+        "false_roads_added": 0,
+        "roads_lost": 0
+      }
+    },
+    "frozen_rule": {
+      "metrics": {
+        "tn": 4733462,
+        "fp": 304053,
+        "fn": 215372,
+        "tp": 1202394,
+        "labeled_points": 6455281,
+        "road_iou": 0.6983277568664302,
+        "nonroad_iou": 0.9011162813896434,
+        "mean_iou": 0.7997220191280368,
+        "precision": 0.7981654847465592,
+        "recall": 0.8480905875863859,
+        "accuracy": 0.9195348738497984,
+        "f1": 0.8223710105932776,
+        "false_road_rate": 0.06035773590748613
+      },
+      "points": 6804846,
+      "ignored": 349565,
+      "calibration": {
+        "brier": 0.05896956505754821,
+        "road_ece": 0.01840553576743015,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 4233383,
+            "mean_score": 0.008440702247996087,
+            "road_fraction": 0.01086884886153698
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 266345,
+            "mean_score": 0.14479807137586448,
+            "road_fraction": 0.13817041806679306
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 169199,
+            "mean_score": 0.24811699921973812,
+            "road_fraction": 0.19941607219900828
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 145371,
+            "mean_score": 0.34908444197583427,
+            "road_fraction": 0.2893286831623914
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 134536,
+            "mean_score": 0.44931116317985154,
+            "road_fraction": 0.4218796455967176
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 131203,
+            "mean_score": 0.5503733129818185,
+            "road_fraction": 0.5142260466605184
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 140675,
+            "mean_score": 0.6513266211045833,
+            "road_fraction": 0.600547360938333
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 176891,
+            "mean_score": 0.7525504611240444,
+            "road_fraction": 0.6846080354568632
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 270452,
+            "mean_score": 0.8542635966994124,
+            "road_fraction": 0.7555499682013814
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 787226,
+            "mean_score": 0.9661167887279364,
+            "road_fraction": 0.9209591654747176
+          }
+        ]
+      },
+      "selective": {
+        "all": {
+          "retained_all": 6804846,
+          "rejected_all": 0,
+          "all_coverage": 1.0,
+          "retained_labeled": 6455281,
+          "rejected_labeled": 0,
+          "labeled_coverage": 1.0,
+          "retained_errors": 519425,
+          "retained_error_rate": 0.08046512615020167,
+          "rejected_errors": 0,
+          "rejected_error_rate": null
+        }
+      },
+      "road_predictions_by_semantic_id": {
+        "1": {
+          "name": "car",
+          "points": 503425,
+          "positives": 2479,
+          "positive_fraction": 0.004924268759000844
+        },
+        "2": {
+          "name": "truck",
+          "points": 33005,
+          "positives": 27,
+          "positive_fraction": 0.000818057870019694
+        },
+        "4": {
+          "name": "other_vehicle",
+          "points": 62436,
+          "positives": 32,
+          "positive_fraction": 0.0005125248254212314
+        },
+        "6": {
+          "name": "bicyclist",
+          "points": 6,
+          "positives": 0,
+          "positive_fraction": 0.0
+        },
+        "7": {
+          "name": "pedestrian",
+          "points": 67820,
+          "positives": 313,
+          "positive_fraction": 0.0046151577705691536
+        },
+        "8": {
+          "name": "sign",
+          "points": 54324,
+          "positives": 536,
+          "positive_fraction": 0.00986672557249098
+        },
+        "9": {
+          "name": "traffic_light",
+          "points": 4667,
+          "positives": 0,
+          "positive_fraction": 0.0
+        },
+        "10": {
+          "name": "pole",
+          "points": 70947,
+          "positives": 605,
+          "positive_fraction": 0.00852749235344694
+        },
+        "11": {
+          "name": "construction_cone",
+          "points": 25729,
+          "positives": 666,
+          "positive_fraction": 0.025885187920245637
+        },
+        "12": {
+          "name": "bicycle",
+          "points": 1440,
+          "positives": 0,
+          "positive_fraction": 0.0
+        },
+        "14": {
+          "name": "building",
+          "points": 1321946,
+          "positives": 11542,
+          "positive_fraction": 0.00873106768355137
+        },
+        "15": {
+          "name": "vegetation",
+          "points": 746029,
+          "positives": 18478,
+          "positive_fraction": 0.024768474147787822
+        },
+        "16": {
+          "name": "tree_trunk",
+          "points": 63256,
+          "positives": 100,
+          "positive_fraction": 0.0015808777033008727
+        },
+        "17": {
+          "name": "curb",
+          "points": 65183,
+          "positives": 28442,
+          "positive_fraction": 0.43634076369605573
+        },
+        "18": {
+          "name": "road",
+          "points": 1362963,
+          "positives": 1157522,
+          "positive_fraction": 0.8492688356176947
+        },
+        "19": {
+          "name": "lane_marker",
+          "points": 54803,
+          "positives": 44872,
+          "positive_fraction": 0.8187872926664599
+        },
+        "21": {
+          "name": "walkable",
+          "points": 1832711,
+          "positives": 167875,
+          "positive_fraction": 0.09159927560864752
+        },
+        "22": {
+          "name": "sidewalk",
+          "points": 184591,
+          "positives": 72958,
+          "positive_fraction": 0.3952413714644809
+        }
+      },
+      "false_road_on_objects": {
+        "vehicles_and_road_users": {
+          "semantic_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            12,
+            13
+          ],
+          "points": 668132,
+          "positives": 2851,
+          "positive_fraction": 0.004267120868331408
+        },
+        "roadside_objects": {
+          "semantic_ids": [
+            8,
+            9,
+            10,
+            11,
+            14,
+            15,
+            16
+          ],
+          "points": 2286898,
+          "positives": 31927,
+          "positive_fraction": 0.013960832533851532
+        }
+      },
+      "by_segment": {
+        "10203656353524179475_7625_000_7645_000": {
+          "tn": 931704,
+          "fp": 165119,
+          "fn": 115801,
+          "tp": 641724,
+          "labeled_points": 1854348,
+          "road_iou": 0.6955272022578589,
+          "nonroad_iou": 0.7683370937735028,
+          "mean_iou": 0.7319321480156809,
+          "precision": 0.7953517598838932,
+          "recall": 0.8471324378733375,
+          "accuracy": 0.8485073999055194,
+          "f1": 0.8204258844466263,
+          "false_road_rate": 0.150542977308098
+        },
+        "17135518413411879545_1480_000_1500_000": {
+          "tn": 1568632,
+          "fp": 65484,
+          "fn": 47972,
+          "tp": 259901,
+          "labeled_points": 1941989,
+          "road_iou": 0.6961192638680941,
+          "nonroad_iou": 0.9325504967635463,
+          "mean_iou": 0.8143348803158201,
+          "precision": 0.7987491740553498,
+          "recall": 0.844182503824629,
+          "accuracy": 0.9415774239709905,
+          "f1": 0.8208376364767599,
+          "false_road_rate": 0.04007304255022287
+        },
+        "9579041874842301407_1300_000_1320_000": {
+          "tn": 2233126,
+          "fp": 73450,
+          "fn": 51599,
+          "tp": 300769,
+          "labeled_points": 2658944,
+          "road_iou": 0.7063322828062694,
+          "nonroad_iou": 0.9469721288708429,
+          "mean_iou": 0.8266522058385561,
+          "precision": 0.8037245570107343,
+          "recall": 0.8535650229305726,
+          "accuracy": 0.9529704273576277,
+          "f1": 0.8278953518298566,
+          "false_road_rate": 0.03184373721047995
+        }
+      },
+      "by_return": {
+        "1": {
+          "tn": 4318861,
+          "fp": 301333,
+          "fn": 184659,
+          "tp": 1196512,
+          "labeled_points": 6001365,
+          "road_iou": 0.7111495723041371,
+          "nonroad_iou": 0.8988539295583028,
+          "mean_iou": 0.80500175093122,
+          "precision": 0.7988223080492307,
+          "recall": 0.8663025794778488,
+          "accuracy": 0.9190197563387663,
+          "f1": 0.8311951027712247,
+          "false_road_rate": 0.06522085436239257
+        },
+        "2": {
+          "tn": 414601,
+          "fp": 2720,
+          "fn": 30713,
+          "tp": 5882,
+          "labeled_points": 453916,
+          "road_iou": 0.1496121073381661,
+          "nonroad_iou": 0.9253784311012111,
+          "mean_iou": 0.5374952692196886,
+          "precision": 0.6837944664031621,
+          "recall": 0.16073234048367263,
+          "accuracy": 0.9263454031142326,
+          "f1": 0.2602827621302299,
+          "false_road_rate": 0.0065177645026250775
+        }
+      },
+      "curb_sidewalk_by_segment": {
+        "10203656353524179475_7625_000_7645_000": {
+          "curb_points": 49418,
+          "curb_fp": 20973,
+          "sidewalk_points": 57894,
+          "sidewalk_fp": 9489
+        },
+        "17135518413411879545_1480_000_1500_000": {
+          "curb_points": 3525,
+          "curb_fp": 155,
+          "sidewalk_points": 0,
+          "sidewalk_fp": 0
+        },
+        "9579041874842301407_1300_000_1320_000": {
+          "curb_points": 12240,
+          "curb_fp": 7314,
+          "sidewalk_points": 126697,
+          "sidewalk_fp": 63469
+        }
+      },
+      "slices": {
+        "horizontal_distance_m/0-20": {
+          "tn": 3181593,
+          "fp": 245301,
+          "fn": 95324,
+          "tp": 1012039,
+          "labeled_points": 4534257,
+          "road_iou": 0.7481821058296813,
+          "nonroad_iou": 0.9032924708237821,
+          "mean_iou": 0.8257372883267317,
+          "precision": 0.8049047990201537,
+          "recall": 0.9139180196557046,
+          "accuracy": 0.9248774385748315
+        },
+        "horizontal_distance_m/20-40": {
+          "tn": 963001,
+          "fp": 49506,
+          "fn": 93025,
+          "tp": 174741,
+          "labeled_points": 1280273,
+          "road_iou": 0.5507608613429487,
+          "nonroad_iou": 0.871074740486933,
+          "mean_iou": 0.7109178009149408,
+          "precision": 0.7792345048094289,
+          "recall": 0.652588454097981,
+          "accuracy": 0.8886714005528509
+        },
+        "horizontal_distance_m/40-60": {
+          "tn": 454975,
+          "fp": 7686,
+          "fn": 22869,
+          "tp": 14356,
+          "labeled_points": 499886,
+          "road_iou": 0.31965442764578833,
+          "nonroad_iou": 0.9370687702098738,
+          "mean_iou": 0.628361598927831,
+          "precision": 0.6513020597042011,
+          "recall": 0.3856548018804567,
+          "accuracy": 0.9388760637425333
+        },
+        "horizontal_distance_m/60+": {
+          "tn": 133893,
+          "fp": 1560,
+          "fn": 4154,
+          "tp": 1258,
+          "labeled_points": 140865,
+          "road_iou": 0.1804360298336202,
+          "nonroad_iou": 0.9590708202310773,
+          "mean_iou": 0.5697534250323487,
+          "precision": 0.4464158977998581,
+          "recall": 0.23244641537324465,
+          "accuracy": 0.9594363397579243
+        },
+        "fit_valid": {
+          "tn": 4393097,
+          "fp": 288625,
+          "fn": 184208,
+          "tp": 1179099,
+          "labeled_points": 6045029,
+          "road_iou": 0.7137696951206224,
+          "nonroad_iou": 0.9028278253078035,
+          "mean_iou": 0.8082987602142129,
+          "precision": 0.8033519926089646,
+          "recall": 0.8648814977110805,
+          "accuracy": 0.921781516680896
+        },
+        "fit_invalid": {
+          "tn": 340365,
+          "fp": 15428,
+          "fn": 31164,
+          "tp": 23295,
+          "labeled_points": 410252,
+          "road_iou": 0.33332379412480145,
+          "nonroad_iou": 0.8795938566817502,
+          "mean_iou": 0.6064588254032758,
+          "precision": 0.6015804560597061,
+          "recall": 0.42775298848675153,
+          "accuracy": 0.8864307791308756
+        }
+      },
+      "changes_vs_base": {
+        "false_roads_removed": 46827,
+        "roads_recovered": 7057,
+        "false_roads_added": 11856,
+        "roads_lost": 8020
+      }
+    },
+    "suppress_only": {
+      "metrics": {
+        "tn": 4745318,
+        "fp": 292197,
+        "fn": 222429,
+        "tp": 1195337,
+        "labeled_points": 6455281,
+        "road_iou": 0.6990426108635099,
+        "nonroad_iou": 0.9021613157858714,
+        "mean_iou": 0.8006019633246907,
+        "precision": 0.8035695318560786,
+        "recall": 0.8431130383998487,
+        "accuracy": 0.9202782961733191,
+        "f1": 0.8228664853887723,
+        "false_road_rate": 0.05800419452845302
+      },
+      "points": 6804846,
+      "ignored": 349565,
+      "calibration": {
+        "brier": 0.058466276641223884,
+        "road_ece": 0.014817118189714372,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 4235639,
+            "mean_score": 0.008446673638352642,
+            "road_fraction": 0.01096009362459832
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 268413,
+            "mean_score": 0.14484074861900453,
+            "road_fraction": 0.1382608144911014
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 172575,
+            "mean_score": 0.2482520537912267,
+            "road_fraction": 0.19873678110966247
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 151951,
+            "mean_score": 0.3490401707927119,
+            "road_fraction": 0.2896591664418135
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 139169,
+            "mean_score": 0.4496120236538471,
+            "road_fraction": 0.4353268328435212
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 139113,
+            "mean_score": 0.5503463950873245,
+            "road_fraction": 0.5353058305118861
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 149115,
+            "mean_score": 0.6514880611731589,
+            "road_fraction": 0.630070750762834
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 189466,
+            "mean_score": 0.7522327799030357,
+            "road_fraction": 0.7090401444058565
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 289616,
+            "mean_score": 0.8540252459799758,
+            "road_fraction": 0.7683656980277332
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 720224,
+            "mean_score": 0.9656003316122939,
+            "road_fraction": 0.9303300084418181
+          }
+        ]
+      },
+      "selective": {
+        "all": {
+          "retained_all": 6804846,
+          "rejected_all": 0,
+          "all_coverage": 1.0,
+          "retained_labeled": 6455281,
+          "rejected_labeled": 0,
+          "labeled_coverage": 1.0,
+          "retained_errors": 514626,
+          "retained_error_rate": 0.07972170382668083,
+          "rejected_errors": 0,
+          "rejected_error_rate": null
+        }
+      },
+      "road_predictions_by_semantic_id": {
+        "1": {
+          "name": "car",
+          "points": 503425,
+          "positives": 2460,
+          "positive_fraction": 0.004886527288076674
+        },
+        "2": {
+          "name": "truck",
+          "points": 33005,
+          "positives": 27,
+          "positive_fraction": 0.000818057870019694
+        },
+        "4": {
+          "name": "other_vehicle",
+          "points": 62436,
+          "positives": 32,
+          "positive_fraction": 0.0005125248254212314
+        },
+        "6": {
+          "name": "bicyclist",
+          "points": 6,
+          "positives": 0,
+          "positive_fraction": 0.0
+        },
+        "7": {
+          "name": "pedestrian",
+          "points": 67820,
+          "positives": 303,
+          "positive_fraction": 0.0044677086405190206
+        },
+        "8": {
+          "name": "sign",
+          "points": 54324,
+          "positives": 536,
+          "positive_fraction": 0.00986672557249098
+        },
+        "9": {
+          "name": "traffic_light",
+          "points": 4667,
+          "positives": 0,
+          "positive_fraction": 0.0
+        },
+        "10": {
+          "name": "pole",
+          "points": 70947,
+          "positives": 605,
+          "positive_fraction": 0.00852749235344694
+        },
+        "11": {
+          "name": "construction_cone",
+          "points": 25729,
+          "positives": 643,
+          "positive_fraction": 0.024991255004080996
+        },
+        "12": {
+          "name": "bicycle",
+          "points": 1440,
+          "positives": 0,
+          "positive_fraction": 0.0
+        },
+        "14": {
+          "name": "building",
+          "points": 1321946,
+          "positives": 11300,
+          "positive_fraction": 0.008548004230127403
+        },
+        "15": {
+          "name": "vegetation",
+          "points": 746029,
+          "positives": 18341,
+          "positive_fraction": 0.024584835173967767
+        },
+        "16": {
+          "name": "tree_trunk",
+          "points": 63256,
+          "positives": 100,
+          "positive_fraction": 0.0015808777033008727
+        },
+        "17": {
+          "name": "curb",
+          "points": 65183,
+          "positives": 28280,
+          "positive_fraction": 0.43385545310893947
+        },
+        "18": {
+          "name": "road",
+          "points": 1362963,
+          "positives": 1151777,
+          "positive_fraction": 0.8450537542104958
+        },
+        "19": {
+          "name": "lane_marker",
+          "points": 54803,
+          "positives": 43560,
+          "positive_fraction": 0.7948469974271481
+        },
+        "21": {
+          "name": "walkable",
+          "points": 1832711,
+          "positives": 162781,
+          "positive_fraction": 0.08881978664393896
+        },
+        "22": {
+          "name": "sidewalk",
+          "points": 184591,
+          "positives": 66789,
+          "positive_fraction": 0.3618215405951536
+        }
+      },
+      "false_road_on_objects": {
+        "vehicles_and_road_users": {
+          "semantic_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            12,
+            13
+          ],
+          "points": 668132,
+          "positives": 2822,
+          "positive_fraction": 0.004223716271634946
+        },
+        "roadside_objects": {
+          "semantic_ids": [
+            8,
+            9,
+            10,
+            11,
+            14,
+            15,
+            16
+          ],
+          "points": 2286898,
+          "positives": 31525,
+          "positive_fraction": 0.01378504856797286
+        }
+      },
+      "by_segment": {
+        "10203656353524179475_7625_000_7645_000": {
+          "tn": 934410,
+          "fp": 162413,
+          "fn": 119358,
+          "tp": 638167,
+          "labeled_points": 1854348,
+          "road_iou": 0.6937065323967485,
+          "nonroad_iou": 0.768314913651833,
+          "mean_iou": 0.7310107230242908,
+          "precision": 0.7971308301481426,
+          "recall": 0.8424368832711792,
+          "accuracy": 0.8480484784948672,
+          "f1": 0.8191578873054126,
+          "false_road_rate": 0.14807585180106544
+        },
+        "17135518413411879545_1480_000_1500_000": {
+          "tn": 1571763,
+          "fp": 62353,
+          "fn": 50711,
+          "tp": 257162,
+          "labeled_points": 1941989,
+          "road_iou": 0.6946081582600898,
+          "nonroad_iou": 0.9328928133274218,
+          "mean_iou": 0.8137504857937559,
+          "precision": 0.8048511024521541,
+          "recall": 0.8352859783092379,
+          "accuracy": 0.9417792788733613,
+          "f1": 0.819786161035914,
+          "false_road_rate": 0.038157021900526035
+        },
+        "9579041874842301407_1300_000_1320_000": {
+          "tn": 2239145,
+          "fp": 67431,
+          "fn": 52360,
+          "tp": 300008,
+          "labeled_points": 2658944,
+          "road_iou": 0.7146467714310897,
+          "nonroad_iou": 0.949218206852581,
+          "mean_iou": 0.8319324891418354,
+          "precision": 0.8164838245259758,
+          "recall": 0.851405348953367,
+          "accuracy": 0.9549479041303616,
+          "f1": 0.8335790010377782,
+          "false_road_rate": 0.029234241577125574
+        }
+      },
+      "by_return": {
+        "1": {
+          "tn": 4330702,
+          "fp": 289492,
+          "fn": 191598,
+          "tp": 1189573,
+          "labeled_points": 6001365,
+          "road_iou": 0.7120364789308197,
+          "nonroad_iou": 0.9000185377921572,
+          "mean_iou": 0.8060275083614885,
+          "precision": 0.804273645850588,
+          "recall": 0.8612785817252172,
+          "accuracy": 0.9198365705135415,
+          "f1": 0.8318005926783664,
+          "false_road_rate": 0.06265797496815069
+        },
+        "2": {
+          "tn": 414616,
+          "fp": 2705,
+          "fn": 30831,
+          "tp": 5764,
+          "labeled_points": 453916,
+          "road_iou": 0.14666666666666667,
+          "nonroad_iou": 0.9251682464877988,
+          "mean_iou": 0.5359174565772328,
+          "precision": 0.6805998346912269,
+          "recall": 0.15750785626451702,
+          "accuracy": 0.9261184888834058,
+          "f1": 0.2558139534883721,
+          "false_road_rate": 0.00648182094838266
+        }
+      },
+      "curb_sidewalk_by_segment": {
+        "10203656353524179475_7625_000_7645_000": {
+          "curb_points": 49418,
+          "curb_fp": 20826,
+          "sidewalk_points": 57894,
+          "sidewalk_fp": 9296
+        },
+        "17135518413411879545_1480_000_1500_000": {
+          "curb_points": 3525,
+          "curb_fp": 155,
+          "sidewalk_points": 0,
+          "sidewalk_fp": 0
+        },
+        "9579041874842301407_1300_000_1320_000": {
+          "curb_points": 12240,
+          "curb_fp": 7299,
+          "sidewalk_points": 126697,
+          "sidewalk_fp": 57493
+        }
+      },
+      "slices": {
+        "horizontal_distance_m/0-20": {
+          "tn": 3193205,
+          "fp": 233689,
+          "fn": 101758,
+          "tp": 1005605,
+          "labeled_points": 4534257,
+          "road_iou": 0.7498627942838906,
+          "nonroad_iou": 0.9049362192701349,
+          "mean_iou": 0.8273995067770128,
+          "precision": 0.811433767935615,
+          "recall": 0.9081078201095756,
+          "accuracy": 0.9260194117801439
+        },
+        "horizontal_distance_m/20-40": {
+          "tn": 963245,
+          "fp": 49262,
+          "fn": 93647,
+          "tp": 174119,
+          "labeled_points": 1280273,
+          "road_iou": 0.549222781583961,
+          "nonroad_iou": 0.8708055117099427,
+          "mean_iou": 0.7100141466469518,
+          "precision": 0.7794709487378068,
+          "recall": 0.6502655303511274,
+          "accuracy": 0.8883761510240394
+        },
+        "horizontal_distance_m/40-60": {
+          "tn": 454975,
+          "fp": 7686,
+          "fn": 22870,
+          "tp": 14355,
+          "labeled_points": 499886,
+          "road_iou": 0.31963216138585204,
+          "nonroad_iou": 0.9370668402223545,
+          "mean_iou": 0.6283495008041033,
+          "precision": 0.6512862392813393,
+          "recall": 0.38562793821356617,
+          "accuracy": 0.9388740632864293
+        },
+        "horizontal_distance_m/60+": {
+          "tn": 133893,
+          "fp": 1560,
+          "fn": 4154,
+          "tp": 1258,
+          "labeled_points": 140865,
+          "road_iou": 0.1804360298336202,
+          "nonroad_iou": 0.9590708202310773,
+          "mean_iou": 0.5697534250323487,
+          "precision": 0.4464158977998581,
+          "recall": 0.23244641537324465,
+          "accuracy": 0.9594363397579243
+        },
+        "fit_valid": {
+          "tn": 4404953,
+          "fp": 276769,
+          "fn": 191265,
+          "tp": 1172042,
+          "labeled_points": 6045029,
+          "road_iou": 0.7146266392533029,
+          "nonroad_iou": 0.903953365769291,
+          "mean_iou": 0.809290002511297,
+          "precision": 0.8089681814950328,
+          "recall": 0.859705114108561,
+          "accuracy": 0.9225753921114357
+        },
+        "fit_invalid": {
+          "tn": 340365,
+          "fp": 15428,
+          "fn": 31164,
+          "tp": 23295,
+          "labeled_points": 410252,
+          "road_iou": 0.33332379412480145,
+          "nonroad_iou": 0.8795938566817502,
+          "mean_iou": 0.6064588254032758,
+          "precision": 0.6015804560597061,
+          "recall": 0.42775298848675153,
+          "accuracy": 0.8864307791308756
+        }
+      },
+      "changes_vs_base": {
+        "false_roads_removed": 46827,
+        "roads_recovered": 0,
+        "false_roads_added": 0,
+        "roads_lost": 8020
+      }
+    }
+  },
+  "validation_returns": 96
+}

@@ -1,0 +1,12 @@
+{
+  "archive": "road-c16-inference.tar.gz",
+  "archive_sha256": "d2e824a5c11491a155e18c6fe94a0a31d648a1ccb7703bcc54f6f91cfd771807",
+  "files": {
+    "best.pt": "b585e9ad7772d22b393772285052bd873ddbe43369024d93c8bd5d85a07c7c73",
+    "paired-c16.json": "fdf6997feb94cdfbe719cf6c017f8d25e26fe1da15c3809b5ff41e4a16a8ec87",
+    "retrained-c16-rule.json": "8b78950105fab94385f65a9f0242422174e1af82b14a618e7db8b57f65aa7ae3",
+    "road.onnx": "8d49fc7bc3bda29c664151999a65e2b8eff0b39bbe41ad9c77a5170c72c5b875",
+    "road.onnx.json": "47a7c8314f729139b8596fc14ac6ac555bf5d5d5315be6f92a5cf7213a403c63",
+    "road.onnx.validation.npz": "69b3243800cc7b8f045dbaf4ff1362decc3cfbaa352b71dcc61ecc8f6f130eef"
+  }
+}

@@ -1,5 +1,7 @@
 # Road segmentation: implementation, mathematics, and deployment
 
+This document records the initial ML implementation. The subsequent verification covers the trained checkpoint, road metrics, ONNX agreement and RTX 5090 performance. [Current technical report](project/FINAL_REPORT.md)
+
 ## 1. Scope and status
 
 This repository now contains a supervised road/non-road pipeline alongside the original geometric classifier. The intended workflow is local dataset preparation and RTX 5090 training, followed by batch-one TensorRT inference on an **8 GB Jetson Orin Nano**, replaying dataset scans. No physical LiDAR integration is required for this workflow. Colab remains available for the older geometric workflow but is not part of ML training or deployment.

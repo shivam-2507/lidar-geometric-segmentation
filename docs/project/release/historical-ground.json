@@ -1,0 +1,104 @@
+{
+  "policy": {
+    "name": "waymo-ground-v1",
+    "ignored": [
+      0
+    ],
+    "non_ground": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "ground": [
+      18,
+      19,
+      20,
+      21,
+      22
+    ]
+  },
+  "manifest_sha256": "04ce01ce8fd98274b567273707fc9dfc5f97a1c32b08fa0dad4273afe5d67172",
+  "frame_count": 30,
+  "segment_count": 1,
+  "fit_options": {
+    "seed": 42,
+    "iterations": 100,
+    "voxel_size": 0.5,
+    "distance_threshold": 0.1,
+    "angle_threshold": 10.0
+  },
+  "timing": "Batch 1, one call per return. Calibrated XYZ through point decisions and region gathering. Shared fitting charged once per method. Excludes archive I/O, validation, checksums, and scoring. Paired frame time sums the two return times for each complete frame. No warm-up.",
+  "environment": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12",
+    "numpy": "2.2.6"
+  },
+  "source_record_sha256": "70fd205279839508e863e162e61f1f887a6d5e28a12cc7afefc412f58e31367d",
+  "implementation_commit": "bec14b0",
+  "methods": {
+    "baseline": {
+      "pooled": {
+        "tn": 826100,
+        "fp": 83695,
+        "fn": 692327,
+        "tp": 1894241,
+        "scored": 3496363,
+        "precision": 0.9576856885157052,
+        "recall": 0.7323375994754439,
+        "f1": 0.8299876613099693,
+        "iou": 0.7093836824312811,
+        "obstacle_false_ground_rate": 0.09199325122692474
+      },
+      "ignored_points": 19792,
+      "per_return_ms": {
+        "count": 60,
+        "median": 2056.482273997972,
+        "p95": 4715.575761371292
+      },
+      "paired_frame_ms": {
+        "count": 30,
+        "median": 4660.493921983289,
+        "p95": 4856.859876352246
+      }
+    },
+    "patchwork": {
+      "pooled": {
+        "tn": 757383,
+        "fp": 152412,
+        "fn": 126693,
+        "tp": 2459875,
+        "scored": 3496363,
+        "precision": 0.9416557215956746,
+        "recall": 0.951018879070645,
+        "f1": 0.9463141403251293,
+        "iou": 0.8980989273379141,
+        "obstacle_false_ground_rate": 0.16752345308558522
+      },
+      "ignored_points": 19792,
+      "per_return_ms": {
+        "count": 60,
+        "median": 5.1237249863334,
+        "p95": 9.677866016863845
+      },
+      "paired_frame_ms": {
+        "count": 30,
+        "median": 9.991377533879131,
+        "p95": 10.854357772041112
+      }
+    }
+  }
+}

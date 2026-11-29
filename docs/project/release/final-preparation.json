@@ -1,0 +1,104 @@
+{
+  "max_frames_per_segment": 16,
+  "preparation_schema": 2,
+  "returns": [
+    1,
+    2
+  ],
+  "seed": 42,
+  "segments": {
+    "3731719923709458059_1540_000_1560_000": {
+      "sources": {
+        "calibration": {
+          "object": "validation/lidar_calibration/3731719923709458059_1540_000_1560_000.parquet",
+          "sha256": "767e0a3af008c1d844d42c684fc251fd2dafff3dd883eff0703b9e83ad758e05"
+        },
+        "labels": {
+          "object": "validation/lidar_segmentation/3731719923709458059_1540_000_1560_000.parquet",
+          "sha256": "06a3c7c1a537e5281dfc26da8c558f5503df0e084ebff9185827cc0d9451bc9b"
+        },
+        "lidar": {
+          "object": "validation/lidar/3731719923709458059_1540_000_1560_000.parquet",
+          "sha256": "2acc41039abfe4a2e5d8c0d17e37dc8968269cea94142b8bfe80d7c258883409"
+        },
+        "lidar_pose": {
+          "object": "validation/lidar_pose/3731719923709458059_1540_000_1560_000.parquet",
+          "sha256": "4d2961b6df2c89c8671bbe718f437e354267def8167661564183fd0e92594d1c"
+        },
+        "vehicle_pose": {
+          "object": "validation/vehicle_pose/3731719923709458059_1540_000_1560_000.parquet",
+          "sha256": "784e909bef64004b3dd8649760c4b0bafc326c249c46cedb6697a05758ff2695"
+        }
+      },
+      "split": "test",
+      "timestamps": [
+        1553532141373341,
+        1553532141873866,
+        1553532143374401,
+        1553532144374440,
+        1553532144874462,
+        1553532145874423,
+        1553532146374346,
+        1553532146874545,
+        1553532147374496,
+        1553532147874237,
+        1553532148374407,
+        1553532150874440,
+        1553532152374349,
+        1553532152874316,
+        1553532153374348,
+        1553532154874329
+      ]
+    },
+    "6324079979569135086_2372_300_2392_300": {
+      "sources": {
+        "calibration": {
+          "object": "validation/lidar_calibration/6324079979569135086_2372_300_2392_300.parquet",
+          "sha256": "dae2a2a9f2b4eed74cae3ccf45a8901c27646c5ff5ec49309bd46c53e74c7e5f"
+        },
+        "labels": {
+          "object": "validation/lidar_segmentation/6324079979569135086_2372_300_2392_300.parquet",
+          "sha256": "91e74d36c65fd3e74da4199c2bc6282efae0dc0a53c4d960263ba578a77b4f9d"
+        },
+        "lidar": {
+          "object": "validation/lidar/6324079979569135086_2372_300_2392_300.parquet",
+          "sha256": "520b911b141c09144438e96e1459b6e50c0851a71af2bde8bccf111cee369729"
+        },
+        "lidar_pose": {
+          "object": "validation/lidar_pose/6324079979569135086_2372_300_2392_300.parquet",
+          "sha256": "ec1ba6684c43a302c49a54a18f0ffeb870470138e1e8c9922274752424d37fb2"
+        },
+        "vehicle_pose": {
+          "object": "validation/vehicle_pose/6324079979569135086_2372_300_2392_300.parquet",
+          "sha256": "e84f630452a873186e27a4e09e341a3d6785229d39952835d239bde80042d801"
+        }
+      },
+      "split": "test",
+      "timestamps": [
+        1506988292159286,
+        1506988293159614,
+        1506988293659491,
+        1506988294659397,
+        1506988295059270,
+        1506988295159204,
+        1506988295559073,
+        1506988295659067,
+        1506988296559288,
+        1506988297559084,
+        1506988303059005,
+        1506988303559159,
+        1506988304059192,
+        1506988304559073,
+        1506988306058758,
+        1506988307558220
+      ]
+    }
+  },
+  "software": {
+    "geometry_parser_sha256": "5c9f69d9cc8ec47fa995f871ab3347a47a117e88197373c4ae7e751eaa803875",
+    "numpy": "1.23.5",
+    "pyarrow": "16.0.0",
+    "tensorflow": "2.13.0",
+    "waymo-open-dataset-tf-2-12-0": "1.6.7"
+  }
+}

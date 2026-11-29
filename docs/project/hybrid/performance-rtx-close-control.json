@@ -1,0 +1,1019 @@
+{
+  "schema": 1,
+  "command": [
+    "--manifest",
+    ".cache/worktrees/road-generalization/.cache/expanded/manifest.json",
+    "--checkpoint",
+    ".cache/worktrees/road-generalization/runs/expanded/base/best.pt",
+    "--frozen",
+    "configs/hybrid/retrained-c16-rule.json",
+    "--paired",
+    "configs/hybrid/close-echo-control.json",
+    "--methods",
+    "paired",
+    "--budgets",
+    "8",
+    "--warmup-frames",
+    "4",
+    "--repeats",
+    "2",
+    "--output",
+    "docs/project/hybrid/performance-rtx-close-control.json"
+  ],
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "gpu_and_power_limit": "name, uuid, driver_version, power.limit [W], persistence_mode\nNVIDIA GeForce RTX 5090, GPU-6a212b01-0541-e353-d257-c0a05567c17b, 580.178.04, 450.00 W, Enabled",
+  "checkpoint_sha256": "b585e9ad7772d22b393772285052bd873ddbe43369024d93c8bd5d85a07c7c73",
+  "manifest_sha256": "0462116e8eccdbc307ac3cc8b9318969fbb3c3dc2df0b9f19b44f3e667893a0d",
+  "freeze_sha256": "8b78950105fab94385f65a9f0242422174e1af82b14a618e7db8b57f65aa7ae3",
+  "archive_ledger_sha256": null,
+  "paired_freeze_sha256": "e87b695b6c619ede0931ef930a1e6f6c38c68e74948c210ef235a41313bf3b0c",
+  "paired_ml_freeze_sha256": null,
+  "source_sha256": {
+    "src/hybrid/performance.py": "9087418295da3516aa6dbe7951e341087d1869bb149366e3ccafcf772bdd335a",
+    "src/hybrid/geometry.py": "66c319f12ec05eca69d487bf12909dafa856411e7b6805c37e055b25d6232e67",
+    "src/hybrid/fusion.py": "fdec7b7310ac25ef7e280e7165965f1faba0901e9f7728e6c91e39701ec7c7a8",
+    "src/hybrid/predict.py": "0229db26e33fb1190696f1a57cdd804c997e8185c8fbb9aef6d42c4cfc41a6ea",
+    "src/hybrid/paired_return.py": "239de1a8bef375193c62942eddc34a38c1991239b56d32534ecccc92fd77a461",
+    "src/optimized_regions.py": "2ace085660d4f5388650da2d21a1cc0192c41d9d918f426568787bdea1a57949",
+    "src/region_growing.py": "ec8906a70d48f8f97296afe8530273bd560e88905b3bd16dfc8d7c59689878ca",
+    "src/ml/preprocessing.py": "033779a0d6f4f0e58cd07c9f216129bb4ba8a2eeed5869adf78ea33cca1e1bc8",
+    "src/ml/model.py": "f809aae89654318afc9257f2bafdb32ac77c444889e469e81971404a539d612c",
+    "src/ml/predict.py": "d9ef19831a010dfd5d86bda9518a7a8270f96664c3284c5ae97563f5986d8a52",
+    "src/ml/config.py": "07997719770dc12bac5b6b1f57f8ac9ace5284a77dd281066c54ccd1e33f81d2",
+    "src/ml/train.py": "32d2836284908819e3118ed48f69b51388ed7c67d75c2a3d9dd2f51ba5fab05b"
+  },
+  "batch_size": 1,
+  "cudnn_allow_tf32": false,
+  "precision": "FP32",
+  "split": "val",
+  "warmup_frames": 4,
+  "samples": [
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688017966696,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "8f659f793b99a5fc95b4a13a708cf98912051e468f0ba5c18098307c44fd4c8e",
+      "valid_points": 108642
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688017966696,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "701b2709b3ed7d72d738d98a08371a71a58bf8535a6cc10d77eef378b7cab211",
+      "valid_points": 3425
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688018965905,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "26de99d23af9d5b0f6f1a81ec5a23e85eff471bfc441a511cab42cdd82caef21",
+      "valid_points": 106755
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688018965905,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "be5ad9e2ab15b312fdc2c6f7b88201aafeeefa382cf78e802c5d1542df5c77e1",
+      "valid_points": 2797
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688019964792,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "989a9c9823adb843609fdc305bc4026f6057d7739b3b9a667dc16f2b7d347d1a",
+      "valid_points": 107461
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688019964792,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "d8d9c9fe990738b7b1a50b8410522e3b2c1696f87f38806c1ed9596737326541",
+      "valid_points": 2906
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688020464344,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "339c6b6b21ee2d9bb33146bf8fa95db3df139c1db7ddda83d70ce3c97d5547ba",
+      "valid_points": 108051
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688020464344,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "bfbc12eefec94bf7d448a806bd2638e9e12b902bc6b194e28b8d59acecb3c141",
+      "valid_points": 2820
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688021962872,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "42168621194ace06a709c8b3a498ec5bcc1ddbed63d4188169a6f1426d558288",
+      "valid_points": 109419
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688021962872,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "04c62173b0485e5c0cc4f46f38864c541be96ea040934006dcc73b3c651cdc85",
+      "valid_points": 2419
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688022462578,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "480ffeb915824f6f94614e3715eb117d3748cac51d33540ff33c90cddfd7d6e6",
+      "valid_points": 113118
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688022462578,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "585972455217d1555d32ed18ab6817b112d0eaa75bc3e87f244b83663fefef90",
+      "valid_points": 2568
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688022962253,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "31d2e824b2435fa72c1e3b0ed30e0c4a8eea45e81cddaf057c4c93dfd1e78b30",
+      "valid_points": 110799
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688022962253,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "2029397831a3d34fc42918b329c0d9ca6e49a4459dae0f735e33ecada819bedc",
+      "valid_points": 2867
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688024461834,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "a011f7b4086283abf9f45139c9ac7665e5ceff70fd939fbbea3d1bf3292ad9ff",
+      "valid_points": 113228
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688024461834,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "5b5db50f6d01e578f51144fc7d95c26ed2fc69df11151a950dd9a5d17ea98663",
+      "valid_points": 3408
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688024961676,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "8745221e28d4f09fa8747367f80648d79cdc91979024075e57af4d3daacb0213",
+      "valid_points": 115603
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688024961676,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "1ef6b2d41d6c0d6ab5368bc8c3786624e17ae3898b0835f1fdaeca6501c5cb65",
+      "valid_points": 3804
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688025461824,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "3afbf25c6649bc632d201bf4b6dccda0990042f357c8df6576e1c4a60383f731",
+      "valid_points": 116174
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688025461824,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "afcb83b322e588000720aa0e7975ad3f31ac0543db7339ee9135cdfc04a2637d",
+      "valid_points": 4182
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688025961974,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "9e394328dcd1f9fd4b26bc69586c8d9a0654ea376d6e8ffee942df783e1a6621",
+      "valid_points": 116617
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688025961974,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "5fd71e94eee2b492f161d95f4b480214cde6c62f782d656a3c3cd12a9fd5740f",
+      "valid_points": 4421
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688026962210,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "6d45994a374a5dddd36aa22b408944d834ab1917b17d1a5246900f4fa21d4d9e",
+      "valid_points": 116819
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688026962210,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "08bdd7f5dbf14827dd4bb44099de8522d600d4d401475a005c0d7b3eb6fd7ed3",
+      "valid_points": 4343
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688027462449,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "f10f0dd9502995457d507259189e0ab1619ac9eb29b1ab88959a33544ef6ee36",
+      "valid_points": 115389
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688027462449,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "7bc8b0c2a6007500b346bfcf037820f88fabddacd8a2a35406cce06b1ef3c5f1",
+      "valid_points": 5069
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688027962675,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "2d461d6c5876558ac359b297b0e196559d7f711e50f3ef09bfa0ed4c3dca5102",
+      "valid_points": 114362
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688027962675,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "6d449789d9ec66adcd2c8656aa9781aec032ccba8724b9993f7225c158f47f5d",
+      "valid_points": 5272
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688030964163,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "9a8722800115655413063b5a96b0372f659148742e612042c7d024733aa8ce75",
+      "valid_points": 118488
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688030964163,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "8e49cf42cb94ebf56ea382495fc19e143eae73ed5ffab988f8fcb0722808f32c",
+      "valid_points": 4617
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688031964153,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "bebdfd9022545bbff9566539b5cdc3de0eb13eb5a110329b02b27f9df71612a3",
+      "valid_points": 114888
+    },
+    {
+      "segment": "10203656353524179475_7625_000_7645_000",
+      "timestamp": 1522688031964153,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "1c719634816ef165490596f13c30b16a599a71a3ee66703e044c48820452c4b1",
+      "valid_points": 3394
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948525224335,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "3937a3afbaea51c071946c94ab235e988fe12995f040579e07a73ea95b4f4dbb",
+      "valid_points": 109990
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948525224335,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "a98c61894c3c1814b1bc0819b8110822638c9843616f29b0231b5dd531aeeb88",
+      "valid_points": 3079
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948528235369,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "5a677326bb8a19d244bb1e5db00acabb22350f21f01413a8e5d5431a91d81013",
+      "valid_points": 126162
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948528235369,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "b0dc644bfe65fce9a762974fbd6962f7f17bfede21e279e898ef60f11a1f1555",
+      "valid_points": 9743
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948528737255,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "fc6b89e69e9a45ccb4bca9c630dc6afa0f57fc71ceb7a46366acc5e06c467e6f",
+      "valid_points": 125897
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948528737255,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "e646af39dc4e55619266ef96f13ac0cc86a430b0bf33470d675a543bfedb78f3",
+      "valid_points": 11655
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948529238788,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "2a2e59cb4ec15ac6c2b4ba29fcfb17122145fdfd38bd0baaf354f3be55d369c8",
+      "valid_points": 127880
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948529238788,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "663c6bf33de2018b70efc427ba362ff395fe1c35bf1aeb73118b0d2f2f51efd9",
+      "valid_points": 12441
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948529740374,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "bcc385a82496ddcc24c919badc2f95ba01231bc3fc514a8c87a2bb874b15622c",
+      "valid_points": 127531
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948529740374,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "72cafb2cc4c7c49feb48ed326d868a8e72601c08cb44921641f0c4af8e0a212f",
+      "valid_points": 13009
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948530242116,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "52a557919f329c8284a9898f2e44f5ce90ce6f044dab3b0273aa3d32e7adb293",
+      "valid_points": 127697
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948530242116,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "ed5ae5b20f40c27e47237cca80f8ddda5ea2be7d7d81ccf71638654c757647c4",
+      "valid_points": 13667
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948531745835,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "96118479f717a75ee008c57b619115f02dedd4f0ba8687501787f0d1c8237859",
+      "valid_points": 124295
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948531745835,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "366815b470c21b9e2f1deacd6470711c741c1b0ec4fc0d52dcbea6e2856c0367",
+      "valid_points": 10436
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948532746175,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "564d21507f39b6a819adce38c9561371053e32f0f155c83226aa3b71e314a65a",
+      "valid_points": 124991
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948532746175,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "76cbf18eb7c9909600b5c00a4c771274be40ada633d1ffa4fb9d89178e3e0a2c",
+      "valid_points": 7530
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948533246142,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "11f9c6caf140a98f7f1954e6f6ca5b5d9a64fc0c8e67f59236d05ba1cfacc21e",
+      "valid_points": 124946
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948533246142,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "3649e72e2200621f0b97cd4091c997cb7abdcef63a5c87060d135b0375b2dbf8",
+      "valid_points": 6061
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948533745810,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "b89df173b6f0e035775247d5ebaa0b52e230d336d02599cb2cd22ccd32b30cb1",
+      "valid_points": 125097
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948533745810,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "524d8e649f0e1455010e1c85507ccb1e4ce49724dd9661d71c56ff6ba3971c5a",
+      "valid_points": 5401
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948534743772,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "bffc5a8a52d07d93efd9495a43a1d80db0c3484e5e2ef39523b8e0a8050d2211",
+      "valid_points": 125356
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948534743772,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "6808076bf5686874d0ff509d911ed7ebcac80b256842a2a6d9cb55ce06608c46",
+      "valid_points": 8293
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948535741062,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "f465924e69da072d3e905c6cc458ec4f694eedead823938a1ecd5dbcdcf2950c",
+      "valid_points": 129246
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948535741062,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "bd2ee09d1f7c70ee165862b12cb045985b2d961af201cb86b7496bbc45766d10",
+      "valid_points": 21036
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948536738525,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "5af364e4a458b78652d738449bac86de7aeecb3bd8ef57c6650bf4e6486c3522",
+      "valid_points": 124302
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948536738525,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "6596c418a4887458a7350ea9fe696d86575fea10ebd9c7905627720d69539a0f",
+      "valid_points": 26314
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948537736278,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "24daff51575384e6fe6a970975fc1ed1c80fbc64f3153b4146dd48638ebcf630",
+      "valid_points": 125168
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948537736278,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "a255d13ba61836860e5522c7b2905faf85e15e4e700de90b7e540770826d0145",
+      "valid_points": 8996
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948538235297,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "466c4cbf9a131fcfe60be5fd1f8799bbd39190f925a2d532d94320a891cad926",
+      "valid_points": 126313
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948538235297,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "6a03a6a5db0413eff30f6fc9f13e0388b33f6916e845b18b238e4eae9482f836",
+      "valid_points": 6631
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948539733553,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "3d243c9d6a754b37536083643ec152314ce5de9dd7aadc9f1d9a6ca1fcc1e859",
+      "valid_points": 130448
+    },
+    {
+      "segment": "17135518413411879545_1480_000_1500_000",
+      "timestamp": 1552948539733553,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "8329280b34bbf30b19cda338e847762f552e85993e442710a9331d6252929330",
+      "valid_points": 8047
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544979297456,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "448c34cc270940449664a73874950f6802149e24aabe85e0860cc2d41b09a7cb",
+      "valid_points": 152765
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544979297456,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "f4f8f7bfeea6843abe2ad3304b69fde2af53085bc6169c5c89acf8798c0d4543",
+      "valid_points": 19267
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544979797376,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "ffa0af0e735a8403341b53f705f8006aa2a300c6a42d3bcab2e49d9df85a579d",
+      "valid_points": 153586
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544979797376,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "443922206f0c4e5053a9065be7a8ae3107be0c17d139d15818cbc41e250b398b",
+      "valid_points": 18710
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544980297361,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "c7376de6703a2bca4978e1aad9b8af06a6351f550efe6bd087a2337a455df10e",
+      "valid_points": 153358
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544980297361,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "a76aa051caf698bf6413d8a826cdbe0aa67dda698afc1a9d03ddf36fdd938568",
+      "valid_points": 18587
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544980797469,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "b57eb4670307f3eabbe382bb667a0dbabb465ae538af716efe1fc10da4c69a66",
+      "valid_points": 152825
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544980797469,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "4c43fdf0353974d93f1ce3d9296ba4af33109ae9acdc8d46968303f5821ac4ad",
+      "valid_points": 18907
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544981297474,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "4482caadeeb7dd6312cf41b763f52f8a6ae4e9cf9273f844e83100c9c08e10d5",
+      "valid_points": 152870
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544981297474,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "7d72c891de5dead66e0b3ec62b02c4c63a479a063b6222012747fa3189b14cd4",
+      "valid_points": 19055
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544981797407,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "e86e388deabd0ad91910f113e897a81bfd4437f4ef87ce15977c8b79406cea49",
+      "valid_points": 154310
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544981797407,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "b74e19281decc71488e0ee917e72a377291d33cb11f2475226bf17512025bb85",
+      "valid_points": 19447
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544982297410,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "bc92eb7a2980551ef91f0a4ed57253578677df9a05f5487fecabc8fb3891c0c5",
+      "valid_points": 153884
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544982297410,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "c7f092fabf8a55d79b105d2f8d8502917af096414fd0fd2b70c83b1744df42f4",
+      "valid_points": 19529
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544982797459,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "b4c173d3962aeb74e4a2bb9ac9671b9424ec39f0852deb0bc9bafdcdc9fee155",
+      "valid_points": 152776
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544982797459,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "6081f80d6ef2c03254bd7deb8e1dc57fe62a496f59ee732c89e0b8df28b8d58f",
+      "valid_points": 19472
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544983297495,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "6b29efc34e1845fd75b4539ac94e805ae5c6385d915871b61e2ba903f459b040",
+      "valid_points": 152870
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544983297495,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "995882cf3b584e65cb568a49d622eb4bbfb315838a6df8d4bb816b79e1abdfcb",
+      "valid_points": 19581
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544989297323,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "ffb948b2c393266e6a07864929102bc9e9c1184d3780dde035c7f48eb8622657",
+      "valid_points": 153287
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544989297323,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "3dc549cbc26d9a14abe3e665a92f4b82a7fc0329556275579662d38b66f58a1f",
+      "valid_points": 20016
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544989797326,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "587d4fedb0da7b2fdcbce1d010e89246efbd34fe55eb7a1d4fa24bd3dbd58f42",
+      "valid_points": 153150
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544989797326,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "fe1cd488701c5d13cd385a5c0d931413508759fe775ffecc228521f34464390a",
+      "valid_points": 19866
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544990297377,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "36679c653a77418e9560af88c35b1230492787f1af570d4d0d24c5fd2fe1efce",
+      "valid_points": 153970
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544990297377,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "3bcf62785f1639f09d30c4a4258def6f151405bb4827865b9d344caca603c763",
+      "valid_points": 19982
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544990797370,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "3117048c85b1e684a9cd5af33db306cfe396694d10e1e036be9e373bcf2b9562",
+      "valid_points": 152620
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544990797370,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "82da342e58c1939873d5e554e5cdf76a19a1f94c7bac0185deaa1bd6c96762e9",
+      "valid_points": 19890
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544991797403,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "23616b24ba6a6937b2df9d3391c389388bc9b6c62c987d6bb40391dc01e3cbf3",
+      "valid_points": 153652
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544991797403,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "159c98ef37ecc94028438efd2b6e5472bc13b4c7446a4a0a15861e2307da6fca",
+      "valid_points": 19887
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544993297357,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "eb89020ae9716caed938e1178154dfcc14b04ab9ddf2538b352201d804eb91fb",
+      "valid_points": 151926
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544993297357,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "99413eff63586d741c592eb1fe67840e57051061d6c87c1a172f8f1f4c3b4cc1",
+      "valid_points": 19733
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544993797361,
+      "laser": 1,
+      "return_index": 1,
+      "sha256": "c6ee461ec547f33f263b3e1938e56d9ddff3e807815cc30e4511b8cf023f4b25",
+      "valid_points": 153349
+    },
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544993797361,
+      "laser": 1,
+      "return_index": 2,
+      "sha256": "5a877df6ff28757e74bdeb702e110d585d60d33a7add697e1887142917a9694c",
+      "valid_points": 19936
+    }
+  ],
+  "boundary": "Wall clock from warm-cache paired NPZ input loading to both dense-to-point masks. Prepared-frame timing starts immediately after loading both archives. Includes synchronous host/device transfers, model execution, CPU geometry, fusion and point reconstruction. Excludes raw Waymo conversion, queues, output serialization, model loading and warmup.",
+  "memory": "Fresh Linux process per replay. Torch allocator cap set before checkpoint loading. Lifetime Torch peaks include load and warmup. Device process usage sampled after warmup and after replay using NVIDIA-SMI. RSS is the host process lifetime high-water mark.",
+  "results": [
+    {
+      "method": "paired",
+      "second_input": "close",
+      "weights": [
+        0,
+        0
+      ],
+      "thresholds": [
+        0.5,
+        0.5
+      ],
+      "frames": 96,
+      "repeats": 2,
+      "min_seconds": 0,
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "gpu_total_bytes": 33668726784,
+      "allocator_cap_bytes": 8589934592,
+      "torch": "2.11.0+cu128",
+      "cuda": "12.8",
+      "cudnn": 91900,
+      "io": {
+        "p50_ms": 2.350999,
+        "p95_ms": 2.9356394999999997,
+        "p99_ms": 4.3770954499999375
+      },
+      "prepared_frame": {
+        "p50_ms": 4.304278,
+        "p95_ms": 6.1459155,
+        "p99_ms": 6.2700125
+      },
+      "archive_to_masks": {
+        "p50_ms": 6.6383315,
+        "p95_ms": 9.060790749999999,
+        "p99_ms": 10.336440799999945
+      },
+      "archive_to_masks_ms": [
+        5.700614,
+        5.467015,
+        5.862444,
+        6.113973,
+        5.511415,
+        5.672594,
+        5.456255,
+        5.801934,
+        5.941644,
+        5.973034,
+        5.880684,
+        5.934224,
+        5.973704,
+        6.023524,
+        5.979144,
+        5.824364,
+        5.629515,
+        6.509342,
+        7.151061,
+        6.642682,
+        6.885191,
+        6.858821,
+        6.491252,
+        6.406483,
+        6.176763,
+        6.186183,
+        6.579312,
+        7.437279,
+        7.66698,
+        6.459932,
+        7.634209,
+        6.653212,
+        8.475357,
+        7.985988,
+        8.885885,
+        7.878548,
+        8.182187,
+        7.919348,
+        8.926815,
+        9.046125,
+        9.350324,
+        9.166525,
+        9.024255,
+        8.434757,
+        8.991095,
+        9.022635,
+        8.903806,
+        8.225667,
+        6.282633,
+        5.693665,
+        5.373855,
+        5.481865,
+        5.735854,
+        5.550765,
+        5.586005,
+        5.868034,
+        5.666724,
+        5.756554,
+        5.935644,
+        5.785274,
+        5.809644,
+        5.912644,
+        5.823104,
+        5.826784,
+        29.07266,
+        6.573522,
+        6.720582,
+        6.770261,
+        6.735552,
+        7.003691,
+        6.331262,
+        6.451613,
+        6.237623,
+        6.327992,
+        6.598012,
+        7.46208,
+        8.602986,
+        7.29401,
+        6.251793,
+        6.633981,
+        8.444398,
+        8.944605,
+        8.807266,
+        8.797026,
+        8.916616,
+        8.869676,
+        8.966225,
+        9.025735,
+        8.956536,
+        9.083845,
+        8.964436,
+        9.053106,
+        8.947526,
+        8.895926,
+        8.934035,
+        9.130655
+      ],
+      "duration_s": 0.723004188,
+      "completed_frames_per_second": 132.7793138592442,
+      "output_sha256_per_frame": [
+        "13cb053b6f7741a21eb845a411d3904abf3304af612e72ca62d45ad01b2c9e1c",
+        "af91468786435feab052e4c39297f22b40f0699f9040a943e3e19bf1b9f20c8a",
+        "0e7bfaac1fea77672ecfa69a538cddff0057304d2fc3f86411a8946ad0d19767",
+        "a594a5855528e66c981ff67d3e4a6fe4eec7535cce3a0fc0f04114287217e440",
+        "6d4f02e1c1092e0955724dd686bdf77c6f07fdfea22e833df36e0fa0fe0a233b",
+        "12ddfbbcd799931ff4505b3e496172ca7eacd24b2204d91ba3e2c47d35c0d51e",
+        "b7bc3703516536ab0366211feda760213f6fafee2dadd9bf7708139b8b7732f0",
+        "bbdf13dbd2c94e030c0d3b794183c5b667c125e376dc4e51ae37f0e0da3ee04d",
+        "9bbef01428b51a666b9854338b9a41310a0910eec307b78947960b4af78c3919",
+        "239ab1284b5d449157b9742b1c2939b5cf428e2c15ef9ce5dc7cd96df3611057",
+        "b3bb2c09385f1f7c4869094e642d5ba1e305c67408c7011b4505d38f434a9875",
+        "29e40f427f6be3ffb4ae9b2164276120083846fb7fdb4bb11109b2bf9bde7a24",
+        "a92b7aa70872b3b1e9d0e413b562d96e7dc7d846ba34e1cf8bd319054f49e3eb",
+        "fe3bc8d19852c18e5355fb2c39029a4eb023472fbba2f77b24ebe86aa46bd2f9",
+        "4ae35ba2fdec5d86f5a86e7a7ef20960b50e3a6cbbeaff3d3e595a03d09ee6f6",
+        "a102d6036f1e59e4ca0b568dc39a0f48487b75ab75e26d02b0c0bc32fb3efc4c",
+        "6eae63a7af4f3b46086f5d1a32d9a07da1952e85ece4419c9e50b7de2d08b0a3",
+        "2bad11d304285bb70867231c6fe4e5f4ce7d26f92d119e3051f7f0f4279bd080",
+        "317e3d91b702eacd1c0388bee18ced852319c7b2f6f1313478ab13fb830be8f8",
+        "c344410d17c019993639cf59621abc04184291cece4b1738b62ee317fced629e",
+        "196ca8be3fa98a634f96329d3c7fc943ea597fdf73291d3ed0388887c4a52686",
+        "2a315f25e7d806a79cd679017a0b7c6a6ebad418bfe709eee788ecaee8b99357",
+        "4340baa42dff8ea451004c98effec552c4dcc0c23ea0b05deb84b69a158e383b",
+        "719209aad44b4de52f64567aa6d8c31ca7660b427a4f7fda0c047ed79f28f99f",
+        "f4bc55ce3d8f88cc9c0283e6f22c62d9410137debfa020f78e2e2b7067debf01",
+        "273ec6cefe9f50d56f2be02a467f63bcf638353548a511874254404c934a9fd3",
+        "4d71d7376683f68a9254f69493526782878c5814e00ac5211f935318c0f56dec",
+        "71b846f8a6a4e0650f55410d059111d2ce2e99382b80cdb1d02aa1a3ae32b9bb",
+        "a07edec6145a0f05cd3a29b4b27f7f6b821dacec2755a4071cb3c3d5bf8b601e",
+        "83be06236b41ce6614dde12cefdab1238d8a349e0349256d92d2bd0c88467b96",
+        "f63ee462fb20d60e96a7ebe66e5e8cc5919b96e42ee92ddcd0025e7fd4244c7f",
+        "2510386b6ed54173bb0c0816187472ebfccd16eedf81c862c1c237f656c78dd3",
+        "40191e3f7f0d8cab6d98a3af9b8d8ce480af37bfda07320f261641461c966cd7",
+        "1735fa2311c5b3c286e4bd1928e65a86602c6bde2998242a9a77154d1ff466a3",
+        "75862b321a652e18e1589ef48035a2174a0d638ed990a1be0895b5c7ea00481d",
+        "70257d2987d1ee3cd47cf1b3ed6300cd1f6ece8a03488a7e50c022edfe45289d",
+        "b57a6bb5cbf5ae563be99adbb4c3bd847bea09eeebceea9e4aec221b87780764",
+        "f4f6f90c8605688fbeea63731624b407031b496bdc9b024193773cce2168eea5",
+        "da4143856b8b8528ce70ba287f3382b9a0bd48442d1ab538727b82f95afe96e3",
+        "46c9e0a27bda13baca7f2721a238856ae8ecccc51159266c22ff5ab5f5988ddd",
+        "b9429dc6a6362d706e09ecf1a55d83e46f171762cfaf61d1e1d281defd09db3e",
+        "d7b262dbdd0fa73c2e0e7e4a42815777aec35301f030899ff3b52612ae484c7f",
+        "cc231b00d7d7037e83d252afb49a93495150f7236c347ae6de12fd3c3a2e49d2",
+        "2ece4183d25791008eb5b3841006831e68da783a3f11312ceb299a68c025abd6",
+        "9b0e7b076899d07000f25aa774a17dd2c278db96117275836fe4382a2a484f19",
+        "9cbb8b9a40c4f1a4bcc88bfc704bf7c642e37704b7a159b296afa971a21d880e",
+        "5bf23103f8874554e42c8a1e2fd96bbe5f9d7c9284cb9f357f59cd75e58a159c",
+        "f4fcefc268413e0bf4f77c2760853a5e71e044381e8771adc03262290b15ff08"
+      ],
+      "process_lifetime_peak_rss_bytes": 1014870016,
+      "torch_peak_allocated_bytes": 27443712,
+      "torch_peak_reserved_bytes": 48234496,
+      "process_gpu_mib_after_warmup": 636,
+      "process_gpu_mib_after_replay": 636,
+      "observed_within_budget": true
+    }
+  ]
+}

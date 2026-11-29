@@ -1,0 +1,53 @@
+{
+  "onnxruntime": "1.23.2",
+  "torch": "2.11.0+cu128",
+  "onnx_sha256": "8d49fc7bc3bda29c664151999a65e2b8eff0b39bbe41ad9c77a5170c72c5b875",
+  "checkpoint_sha256": "b585e9ad7772d22b393772285052bd873ddbe43369024d93c8bd5d85a07c7c73",
+  "frozen_sha256": "fdf6997feb94cdfbe719cf6c017f8d25e26fe1da15c3809b5ff41e4a16a8ec87",
+  "precision": "CPU FP32",
+  "returns": 96,
+  "points": 6804846,
+  "max_abs_fused_logit_error": 1.71661376953125e-05,
+  "changed_decisions": 1,
+  "flip_examples": [
+    {
+      "segment": "9579041874842301407_1300_000_1320_000",
+      "timestamp": 1557544983297495,
+      "return_index": 1,
+      "pixel": [
+        43,
+        965
+      ],
+      "semantic_id": 22,
+      "cutoff": -0.4054651081081643,
+      "pytorch_logit": -0.4054632782936096,
+      "onnx_logit": -0.4054655134677887
+    }
+  ],
+  "public_predictor": {
+    "tn": 4647769,
+    "fp": 389746,
+    "fn": 151005,
+    "tp": 1266761,
+    "labeled_points": 6455281,
+    "road_iou": 0.700831308450511,
+    "nonroad_iou": 0.8957793359185279,
+    "mean_iou": 0.7983053221845194,
+    "precision": 0.7647181690146797,
+    "recall": 0.8934908863662974,
+    "accuracy": 0.9162312221574862
+  },
+  "matched_thresholds_context_without_geometry": {
+    "tn": 4593271,
+    "fp": 444244,
+    "fn": 145403,
+    "tp": 1272363,
+    "labeled_points": 6455281,
+    "road_iou": 0.6833276942658739,
+    "nonroad_iou": 0.8862326203115697,
+    "mean_iou": 0.7847801572887219,
+    "precision": 0.7412080924754472,
+    "recall": 0.8974421731089616,
+    "accuracy": 0.9086566487190875
+  }
+}

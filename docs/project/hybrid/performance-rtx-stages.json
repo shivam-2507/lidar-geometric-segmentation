@@ -1,0 +1,68 @@
+{
+  "scope": "Diagnostic two-return stages with additional CUDA barriers. All validation frames.",
+  "checkpoint_sha256": "b585e9ad7772d22b393772285052bd873ddbe43369024d93c8bd5d85a07c7c73",
+  "spec_sha256": "fdf6997feb94cdfbe719cf6c017f8d25e26fe1da15c3809b5ff41e4a16a8ec87",
+  "manifest_sha256": "0462116e8eccdbc307ac3cc8b9318969fbb3c3dc2df0b9f19b44f3e667893a0d",
+  "profiler_sha256": "b44a4ad5f8c62e47fcbad4a897cb90879c90d05d5d55cbc42a9dbcd0950e92c6",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "stage_ms": {
+    "input_io": {
+      "p50_ms": 2.3401715000000003,
+      "p95_ms": 2.7490165,
+      "p99_ms": 2.8466481
+    },
+    "make_image": {
+      "p50_ms": 3.1501390000000002,
+      "p95_ms": 3.812131,
+      "p99_ms": 3.9759799
+    },
+    "host_to_device": {
+      "p50_ms": 0.41500349999999997,
+      "p95_ms": 0.5275387,
+      "p99_ms": 0.55036957
+    },
+    "cnn": {
+      "p50_ms": 0.8561875000000001,
+      "p95_ms": 1.0368955,
+      "p99_ms": 1.05687363
+    },
+    "device_to_host": {
+      "p50_ms": 0.143799,
+      "p95_ms": 0.17599335,
+      "p99_ms": 0.19595360000000003
+    },
+    "check_echo": {
+      "p50_ms": 0.030330000000000003,
+      "p95_ms": 0.04379585,
+      "p99_ms": 0.048297900000000005
+    },
+    "geometry": {
+      "p50_ms": 211.72133100000002,
+      "p95_ms": 262.82136555,
+      "p99_ms": 280.30712494000005
+    },
+    "geometry_rule": {
+      "p50_ms": 1.0175865000000002,
+      "p95_ms": 1.2167305,
+      "p99_ms": 1.28979857
+    },
+    "threshold": {
+      "p50_ms": 0.051144999999999996,
+      "p95_ms": 0.06634899999999999,
+      "p99_ms": 0.0707358
+    },
+    "gather_overlay_and_other": {
+      "p50_ms": 0.9191675,
+      "p95_ms": 1.238345,
+      "p99_ms": 1.4365500700000002
+    },
+    "archive_to_masks": {
+      "p50_ms": 220.89737350000001,
+      "p95_ms": 273.15079705,
+      "p99_ms": 290.90269805
+    }
+  },
+  "frames": 48
+}

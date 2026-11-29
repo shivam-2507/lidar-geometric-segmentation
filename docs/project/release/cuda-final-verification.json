@@ -1,0 +1,56 @@
+{
+  "torch": "2.11.0+cu128",
+  "backend": "cuda",
+  "device": "NVIDIA GeForce RTX 5090",
+  "precision": "FP32, cuDNN TF32 disabled",
+  "frames": 32,
+  "checkpoint_sha256": "b585e9ad7772d22b393772285052bd873ddbe43369024d93c8bd5d85a07c7c73",
+  "freeze_sha256": "fdf6997feb94cdfbe719cf6c017f8d25e26fe1da15c3809b5ff41e4a16a8ec87",
+  "matching_archives": 64,
+  "cpu_report_sha256": "16469f07bfbca1ca79bc80f74bc457013e5f392e15be1d5d17323bc6aeb0206e",
+  "cuda_report_sha256": "5c817bee1ca0f05472d53ee3122feca33a8da46dcca9a553454860c4263223d6",
+  "cuda_counts": {
+    "neural": {
+      "tn": 3676425,
+      "fp": 99884,
+      "fn": 435275,
+      "tp": 831575,
+      "road_iou": 0.6084395354180111
+    },
+    "frozen_rule": {
+      "tn": 3666417,
+      "fp": 109892,
+      "fn": 415747,
+      "tp": 851103,
+      "road_iou": 0.6182007957918041
+    },
+    "tuned_rule": {
+      "tn": 3620120,
+      "fp": 156189,
+      "fn": 356015,
+      "tp": 910835,
+      "road_iou": 0.6400632730374923
+    },
+    "context_only": {
+      "tn": 3673498,
+      "fp": 102811,
+      "fn": 433595,
+      "tp": 833255,
+      "road_iou": 0.6083658657142169
+    },
+    "selected": {
+      "tn": 3619445,
+      "fp": 156864,
+      "fn": 355304,
+      "tp": 911546,
+      "road_iou": 0.6402592093636784
+    }
+  },
+  "counts_equal": {
+    "neural": true,
+    "frozen_rule": false,
+    "tuned_rule": true,
+    "context_only": true,
+    "selected": true
+  }
+}
