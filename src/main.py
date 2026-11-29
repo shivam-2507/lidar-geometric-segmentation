@@ -1,6 +1,7 @@
 """Main script for voxelizing and classifying point cloud data."""
 import os
 from collections import Counter
+from pathlib import Path
 
 from src.data_parser import load_frame
 from src.voxelizer import voxel_classification
@@ -8,7 +9,11 @@ from src.region_growing import VoxelUF
 
 DATA_PATH = os.environ.get(
     "LIDAR_PARQUET_PATH",
-    "/Users/shivamwarp/Desktop/lidar-geometric-segmentation/data/testing_lidar_17792628511034220885_2360_000_2380_000.parquet",
+    str(
+        Path(__file__).resolve().parents[1]
+        / "data"
+        / "testing_lidar_17792628511034220885_2360_000_2380_000.parquet"
+    ),
 )
 
 
@@ -29,12 +34,6 @@ def main():
     print(f"Total voxels: {total_count}")
     print(f"Ground voxels: {ground_count}")
     print(f"Non-ground voxels: {total_count - ground_count}")
-
-    cleaned_classifications = {}
-
-    for voxel, data in classifications.items():
-        if data['inlier_count'] > 5:  # only keep voxels with enough inliers
-            cleaned_classifications[voxel] = data
 
     uf = VoxelUF()
     segment_ids = uf.group_voxels(classifications)

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Run from the repository root with the prepared workstation data and environments present.
+# ML_PYTHON and WAYMO_PYTHON can select alternative interpreters for the same environments.
 set -euo pipefail
 
 if [[ $# -ne 1 ]]; then
@@ -9,7 +10,8 @@ fi
 out=$1
 mkdir -p -- "$(dirname -- "$out")"
 mkdir -- "$out"
-ml=.venv-ml/bin/python
+ml=${ML_PYTHON:-.venv-ml/bin/python}
+waymo=${WAYMO_PYTHON:-.venv-waymo/bin/python}
 lock=configs/hybrid/c16-100/selection.json
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 
@@ -27,7 +29,7 @@ for backend in onnx cuda; do
   "$ml" -m src.hybrid.c16_100_parity --backend "$backend" --lock "$lock" \
     --evidence "$out/frozen" --output "$out/parity/$backend.json"
 done
-MPLCONFIGDIR="$out/matplotlib" .venv-waymo/bin/python -m src.hybrid.c16_100_figures \
+MPLCONFIGDIR="$out/matplotlib" "$waymo" -m src.hybrid.c16_100_figures \
   --frozen "$out/frozen" --candidates "$out/diagnostics/candidates.json" --out "$out/figures"
 
 perf="$out/performance"
@@ -52,7 +54,8 @@ done
 "$ml" -m src.hybrid.c16_100_context tile-profile --spec "$out/diagnostics/tile_suppression.json" \
   --output "$perf/tile-profile.json"
 "$ml" -m src.hybrid.c16_100_profile equivalence --output "$perf/equivalence.json"
-PYTHONPATH="${PATCHWORK_SITE:-/tmp/geometry-patchwork-1.4.1/lib/python3.10/site-packages}" \
+patchwork_site=${PATCHWORK_SITE:-/tmp/geometry-patchwork-1.4.1/lib/python3.10/site-packages}
+PYTHONPATH="$patchwork_site${PYTHONPATH:+:$PYTHONPATH}" \
   "$ml" -m src.hybrid.c16_100_profile patchwork --calibrations docs/project/c16-100-hybrid/top-origins.json \
   --output "$perf/patchwork.json"
 "$ml" -m src.hybrid.c16_100_performance_report --raw "$perf" --output "$perf/summary.json"
