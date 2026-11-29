@@ -4,11 +4,72 @@ from dataclasses import asdict
 import hashlib
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
 import numpy as np
 import torch
+
 from .config import ModelConfig
 from .model import RangeNet
 from .train import load_checkpoint
+
+
+# Fused FP32 convolutions can accumulate differently near a zero logit.
+# Bound logit drift and absolute road-probability drift separately on both probes.
+LOGIT_RTOL = 1e-4
+LOGIT_ATOL = 5e-5
+# Cap probability drift at the absolute logit floor times the maximum sigmoid slope.
+PROBABILITY_ATOL = 0.25 * LOGIT_ATOL
+
+
+def check_probe(actual, expected, threshold):
+    if actual.shape != expected.shape or actual.dtype != np.float32 or expected.dtype != np.float32:
+        raise ValueError('Expected matching FP32 logit tensors')
+    if not np.isfinite(actual).all() or not np.isfinite(expected).all():
+        raise ValueError('Nonfinite export probe logits')
+    np.testing.assert_allclose(actual, expected, rtol=LOGIT_RTOL, atol=LOGIT_ATOL)
+    actual_prob = torch.from_numpy(actual).double().sigmoid().numpy()
+    expected_prob = torch.from_numpy(expected).double().sigmoid().numpy()
+    np.testing.assert_allclose(actual_prob, expected_prob, rtol=0, atol=PROBABILITY_ATOL)
+    return dict(max_abs_logit_error=float(np.max(np.abs(actual - expected))),
+                max_abs_probability_error=float(np.max(np.abs(actual_prob - expected_prob))),
+                changed_decisions=int(np.count_nonzero((actual_prob >= threshold) != (expected_prob >= threshold))))
+
+
+def export_bundle(model, config, checkpoint, out):
+    import onnx
+    import onnxruntime as ort
+
+    x = torch.randn(1, 4, config.height, config.width)
+    x[:, 3] = (x[:, 3] > 0).float()
+    x[:, :3] *= x[:, 3:4]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=out.parent) as tmp:
+        graph = Path(tmp) / out.name
+        torch.onnx.export(model, x, str(graph), input_names=['features'], output_names=['logits'],
+                          opset_version=17, dynamo=False, external_data=False)
+        onnx.checker.check_model(onnx.load(str(graph)))
+        session = ort.InferenceSession(str(graph), providers=['CPUExecutionProvider'])
+        probes = {}
+        for name, features in [('masked', x), ('empty', torch.zeros_like(x))]:
+            with torch.inference_mode():
+                expected = model(features).numpy()
+            actual = session.run(['logits'], {'features': features.numpy()})[0]
+            probes[name] = check_probe(actual, expected, config.threshold)
+            if name == 'masked':
+                np.savez(str(graph) + '.validation.npz', features=features.numpy(), logits=expected)
+
+        metadata = dict(config=asdict(config), trained=bool(checkpoint),
+            checkpoint_sha256=hashlib.sha256(Path(checkpoint).read_bytes()).hexdigest() if checkpoint else None,
+            onnx_sha256=hashlib.sha256(graph.read_bytes()).hexdigest(),
+            torch=str(torch.__version__), onnx=str(onnx.__version__), onnxruntime=ort.__version__, opset=17,
+            max_abs_error=probes['masked']['max_abs_logit_error'], probes=probes,
+            probe_tolerances=dict(logit_rtol=LOGIT_RTOL, logit_atol=LOGIT_ATOL, probability_atol=PROBABILITY_ATOL))
+        Path(str(graph) + '.json').write_text(json.dumps(metadata, indent=2) + '\n')
+        # Publish only validated artifacts. The metadata commits the graph digest last.
+        for suffix in ('', '.validation.npz', '.json'):
+            Path(str(graph) + suffix).replace(str(out) + suffix)
+    return metadata
 
 
 def main():
@@ -24,32 +85,7 @@ def main():
     else:
         config = ModelConfig.load(args.config)
         model = RangeNet(config).eval()
-    out = Path(args.output)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    x = torch.randn(1, 4, config.height, config.width)
-    x[:, 3] = (x[:, 3] > 0).float()
-    x[:, :3] *= x[:, 3:4]
-    torch.onnx.export(model, x, str(out), input_names=['features'], output_names=['logits'],
-                      opset_version=17, dynamo=False, external_data=False)
-    import onnx
-    import onnxruntime as ort
-    onnx.checker.check_model(onnx.load(str(out)))
-    session = ort.InferenceSession(str(out), providers=['CPUExecutionProvider'])
-    with torch.inference_mode():
-        expected = model(x).numpy()
-    actual = session.run(['logits'], {'features': x.numpy()})[0]
-    np.testing.assert_allclose(actual, expected, rtol=1e-4, atol=1e-5)
-    # Separate deterministic zero-input case catches masked/empty-frame export issues.
-    with torch.inference_mode():
-        zero_expected = model(torch.zeros_like(x)).numpy()
-    np.testing.assert_allclose(session.run(None, {'features': np.zeros_like(x.numpy())})[0],
-                               zero_expected, rtol=1e-4, atol=1e-5)
-    metadata = dict(config=asdict(config), trained=bool(args.checkpoint),
-        onnx_sha256=hashlib.sha256(out.read_bytes()).hexdigest(),
-        torch=str(torch.__version__), onnx=str(onnx.__version__), opset=17,
-        max_abs_error=float(np.max(np.abs(actual-expected))))
-    Path(str(out) + '.json').write_text(json.dumps(metadata, indent=2) + '\n')
-    np.savez(str(out) + '.validation.npz', features=x.numpy(), logits=expected)
+    metadata = export_bundle(model, config, args.checkpoint, Path(args.output))
     print(json.dumps(metadata, indent=2))
 
 

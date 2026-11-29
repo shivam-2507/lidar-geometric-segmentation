@@ -29,8 +29,17 @@ class ModelConfig:
         Path(path).write_text(json.dumps(asdict(self), indent=2) + '\n')
 
     @classmethod
+    def from_dict(cls, values):
+        # The expanded-cohort trainer serialized these optional feature settings
+        # even for the original four-channel input contract.
+        values = dict(values)
+        if values.pop('extra_features', []) not in ([], ()) or values.pop('z_scale', None) is not None:
+            raise ValueError('This runtime requires the four-channel XYZ/valid checkpoint')
+        return cls(**values)
+
+    @classmethod
     def load(cls, path):
-        return cls(**json.loads(Path(path).read_text()))
+        return cls.from_dict(json.loads(Path(path).read_text()))
 
 
 def main():

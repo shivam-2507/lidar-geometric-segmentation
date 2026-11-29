@@ -31,7 +31,7 @@ class TensorRTRunner:
             raise ValueError('Engine checksum differs from metadata')
         if not allow_unvalidated and self.metadata.get('probe_passed') is not True:
             raise ValueError('Engine has not passed its numerical probe; rebuild and validate it')
-        self.config = ModelConfig(**self.metadata['config'])
+        self.config = ModelConfig.from_dict(self.metadata['config'])
         cuda.init()
         self.context = cuda.Device(0).retain_primary_context()
         self.context.push()

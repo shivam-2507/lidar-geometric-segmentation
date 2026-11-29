@@ -134,6 +134,35 @@ def test_onnx_export_parity(tmp_path):
     assert metadata['trained'] is False and metadata['max_abs_error'] < 1e-5
 
 
+def test_export_probe_roundoff_and_invalid_outputs():
+    from src.ml.export import check_probe
+    ref = np.array([0.0100], dtype=np.float32)
+    stats = check_probe(ref + np.float32(3e-5), ref, 0.5)
+    assert stats['changed_decisions'] == 0
+    # At logit 1 the relative logit tolerance permits this drift, but the
+    # probability change exceeds the independent absolute probability budget.
+    with pytest.raises(AssertionError):
+        check_probe(np.array([1.0001], dtype=np.float32), np.ones_like(ref), 0.5)
+    with pytest.raises(ValueError, match='Nonfinite'):
+        check_probe(ref * np.nan, ref, 0.5)
+
+
+def test_failed_export_preserves_existing_bundle(tmp_path, monkeypatch):
+    from src.ml import export
+
+    out = tmp_path / 'model.onnx'
+    files = [out, tmp_path / 'model.onnx.validation.npz', tmp_path / 'model.onnx.json']
+    for path in files:
+        path.write_bytes(b'existing')
+    def reject(*args):
+        raise AssertionError('probe mismatch')
+    monkeypatch.setattr(export, 'check_probe', reject)
+    config = ModelConfig(8, 14, channels=4)
+    with pytest.raises(AssertionError, match='probe mismatch'):
+        export.export_bundle(RangeNet(config).eval(), config, None, out)
+    assert all(path.read_bytes() == b'existing' for path in files)
+
+
 def test_archive_validation_and_cli_replay(tmp_path):
     """Exercise artifact plumbing with untrained weights; no training or accuracy claim."""
     from dataclasses import asdict
