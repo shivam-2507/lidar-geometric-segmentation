@@ -1,0 +1,9 @@
+{
+  "height": 64,
+  "width": 2650,
+  "channels": 16,
+  "xyz_scale": 75.0,
+  "threshold": 0.5,
+  "policy": "road-v1",
+  "schema": 1
+}

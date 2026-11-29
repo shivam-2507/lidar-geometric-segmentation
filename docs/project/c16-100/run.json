@@ -1,0 +1,26 @@
+{
+  "arguments": {
+    "manifest": "/home/cosmona1/shivam/lidar-geometric-segmentation/.cache/road-100/prepared/manifest.json",
+    "config": "/home/cosmona1/shivam/lidar-geometric-segmentation/configs/waymo-road-small.json",
+    "output": "/home/cosmona1/shivam/lidar-geometric-segmentation/runs/road-c16-100",
+    "policy": "road-v1",
+    "device": "cuda",
+    "epochs": 18,
+    "batch_size": 4,
+    "workers": 4,
+    "lr": 0.001,
+    "seed": 42,
+    "resume": null,
+    "amp": "bf16",
+    "scheduler": "plateau",
+    "patience": 6,
+    "deterministic": true
+  },
+  "torch": "2.11.0+cu128",
+  "manifest_sha256": "b81c25cfd0fe3258d5fbea491f59984cd0fec45b74555ddb6fc4bcf9641243e5",
+  "cudnn": 91900,
+  "deterministic_algorithms": true,
+  "cuda": "12.8",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5090"
+}
