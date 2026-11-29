@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "checkpoint_sha256": "b585e9ad7772d22b393772285052bd873ddbe43369024d93c8bd5d85a07c7c73",
+  "policy": "road-v1",
+  "manifest_sha256": "0462116e8eccdbc307ac3cc8b9318969fbb3c3dc2df0b9f19b44f3e667893a0d",
+  "geometry": {
+    "voxel_size": 0.5,
+    "iterations": 32,
+    "distance_threshold": 0.1,
+    "angle_threshold": 10.0,
+    "seed": 42
+  },
+  "second_input": "close",
+  "weights": [
+    0,
+    0
+  ],
+  "thresholds": [
+    0.5,
+    0.5
+  ],
+  "selected_on": [
+    "10203656353524179475_7625_000_7645_000",
+    "17135518413411879545_1480_000_1500_000",
+    "9579041874842301407_1300_000_1320_000"
+  ],
+  "criterion": "Predefined 1 m same-beam borrowing control at the checkpoint threshold"
+}

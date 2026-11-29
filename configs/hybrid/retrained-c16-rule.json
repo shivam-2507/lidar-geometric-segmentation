@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "policy": "road-v1",
+  "checkpoint_sha256": "b585e9ad7772d22b393772285052bd873ddbe43369024d93c8bd5d85a07c7c73",
+  "manifest_sha256": "0462116e8eccdbc307ac3cc8b9318969fbb3c3dc2df0b9f19b44f3e667893a0d",
+  "inference_sources": {
+    "geometry.py": "66c319f12ec05eca69d487bf12909dafa856411e7b6805c37e055b25d6232e67",
+    "fusion.py": "fdec7b7310ac25ef7e280e7165965f1faba0901e9f7728e6c91e39701ec7c7a8",
+    "predict.py": "0229db26e33fb1190696f1a57cdd804c997e8185c8fbb9aef6d42c4cfc41a6ea"
+  },
+  "geometry": {
+    "voxel_size": 0.5,
+    "iterations": 32,
+    "distance_threshold": 0.1,
+    "angle_threshold": 10.0,
+    "seed": 42
+  },
+  "candidates": {
+    "rule": {
+      "weight": 4,
+      "threshold": 0.5
+    },
+    "ml": {
+      "weight": 1.0,
+      "threshold": 0.5
+    }
+  },
+  "selected": "rule",
+  "pilot_rule_sha256": "8fbc96c4385c941e199533eca61b470331559434ab1542b57540a5321968f244",
+  "exposure": "Retrained C16 used all training segments and selected on all validation segments. Both test segments are development-test."
+}

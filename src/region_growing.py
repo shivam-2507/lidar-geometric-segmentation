@@ -24,6 +24,19 @@ class VoxelUF:
             self.parent[root2] = root1
 
     def group_voxels(self, classifications):
+        """Group ground voxels, preserving the original representative IDs."""
+        from src.optimized_regions import indexed_regions
+
+        # Incremental callers can have existing unions outside this input.
+        if not self.parent and len(classifications) >= 64:
+            cells = [key for key, value in classifications.items() if value['is_ground']]
+            result = indexed_regions(cells)
+            if result is not None:
+                self.parent.update(result)
+                return result
+        return self.group_voxels_reference(classifications)
+
+    def group_voxels_reference(self, classifications):
         """group voxels based on connectivity with larger search radius"""
 
         ground_voxels = [v for v, data in classifications.items()
