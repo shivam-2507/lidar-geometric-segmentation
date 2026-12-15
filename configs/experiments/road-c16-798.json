@@ -1,0 +1,12 @@
+{
+  "epochs": 18,
+  "batch_size": 729,
+  "transfer_size": 27,
+  "workers": 4,
+  "lr": 0.001,
+  "seed": 42,
+  "amp": "bf16",
+  "scheduler": "plateau",
+  "patience": 6,
+  "deterministic": true
+}

@@ -215,11 +215,11 @@ def select(bucket, catalog, prior, roots, raw):
                 profiled_count=len(profiles))
 
 
-def validate(ledger, prior):
+def validate(ledger, prior, *, train_count=100):
     train, val, final = map(set, (ledger['train'], ledger['val'], ledger['final']))
     seen = set(prior['previous_exposures'] + prior['final'])
     if (ledger['bucket'] != BUCKET or ledger['seed'] != SEED or
-            len(ledger['train']) != len(train) or len(train) != 100 or not set(prior['train']) <= train or
+            len(ledger['train']) != len(train) or len(train) != train_count or not set(prior['train']) <= train or
             train & (seen - set(prior['train'])) or ledger['val'] != prior['val'] or
             ledger['development_test'] != prior['test'] or set(ledger['previously_inspected']) != seen or
             len(ledger['final']) != 2 or len(final) != 2 or final & (seen | train | val) or

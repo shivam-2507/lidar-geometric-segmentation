@@ -1,0 +1,27 @@
+{
+  "arguments": {
+    "manifest": ".cache/road-798/prepared/manifest.json",
+    "config": "configs/waymo-road-small.json",
+    "output": "runs/road-c16-798",
+    "policy": "road-v1",
+    "device": "cuda",
+    "epochs": 18,
+    "batch_size": 729,
+    "transfer_size": 27,
+    "workers": 4,
+    "lr": 0.001,
+    "seed": 42,
+    "resume": null,
+    "amp": "bf16",
+    "scheduler": "plateau",
+    "patience": 6,
+    "deterministic": true
+  },
+  "torch": "2.11.0+cu128",
+  "manifest_sha256": "6386ee924c3dd7f06bbd8d96ae14c8c86e67f59d5beacd5ab50daf61df316203",
+  "cudnn": 91900,
+  "deterministic_algorithms": true,
+  "cuda": "12.8",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5090"
+}

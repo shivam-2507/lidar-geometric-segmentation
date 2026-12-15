@@ -2,6 +2,8 @@
 
 **C16-100 is the preferred low-latency road model.** It evaluates each Waymo TOP return independently. The paired tile-height rule is a research alternative that reduced false-road predictions on validation and development-test. Its second-return IoU gain on validation reversed on development-test. Jetson Orin Nano performance remains unmeasured. [C16-100 results and limitations](project/C16_100_HYBRID_RESULTS.md)
 
+[C16-798 training, benchmark and private checkpoint](project/TRAINING_798_SEGMENTS.md) covers all 798 training segments. With batch 729, it scored 73.21% held-out road IoU compared with 74.23% for C16-100.
+
 ## C16-100 results and reproduction
 
 | Question | Record |

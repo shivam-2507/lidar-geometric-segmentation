@@ -1,4 +1,4 @@
-"""Manually launch, resume or preflight the fixed 100-segment C16 experiment."""
+"""Manually launch, resume or preflight the fixed 100- or 798-segment C16 experiment."""
 import argparse
 from collections import Counter
 import fcntl
@@ -8,7 +8,7 @@ from pathlib import Path
 from . import train
 from .config import ModelConfig
 from .model import RangeNet
-from .prepare_100 import FROZEN, LEDGER, validate_plan, verify_frozen_plan
+from .prepare_100 import FROZEN, LEDGER, cohort_path, validate_plan, verify_frozen_plan
 from .prepare_cohort import file_sha256
 from .splits import load_manifest
 
@@ -21,10 +21,11 @@ PLAN = ROOT / '.cache/road-100/plan.json'
 PREPARED = ROOT / '.cache/road-100/prepared'
 
 
-def check_dataset(plan: Path, prepared: Path):
+def check_dataset(plan: Path, prepared: Path, *, train_count=100):
     """Check the readiness receipt, exact planned identities, exposure and archive bytes."""
     plan = Path(plan)
     prepared = Path(prepared)
+    frozen = cohort_path(train_count)
     manifest = prepared / 'manifest.json'
     receipt = prepared / 'dataset-summary.json'
     if not plan.is_file() or not manifest.is_file() or not receipt.is_file():
@@ -32,14 +33,14 @@ def check_dataset(plan: Path, prepared: Path):
                          'and prepared/dataset-summary.json. Finish discovery and preparation first.')
     summary = json.loads(receipt.read_text())
     fingerprints = dict(manifest_sha256=file_sha256(manifest), plan_sha256=file_sha256(plan),
-                        cohort_sha256=file_sha256(FROZEN))
+                        cohort_sha256=file_sha256(frozen))
     if summary.get('complete') is not True or any(summary.get(k) != v for k, v in fingerprints.items()):
         raise ValueError('Incomplete dataset or preparation digest mismatch')
     cohort = json.loads(plan.read_text())
     ledger = json.loads(LEDGER.read_text())
-    if not validate_plan(cohort, ledger):
+    if not validate_plan(cohort, ledger, train_count=train_count):
         raise ValueError('Plan is incomplete or missing the frozen final reservation')
-    verify_frozen_plan(cohort, json.loads(FROZEN.read_text()))
+    verify_frozen_plan(cohort, json.loads(frozen.read_text()))
     expected = set()
     for segment, entry in cohort['segments'].items():
         expected.update((entry['split'], segment, t, ret) for t in entry['timestamps'] for ret in (1, 2))
@@ -66,8 +67,9 @@ def check_dataset(plan: Path, prepared: Path):
             'final_segments': len(cohort['final'])}
 
 
-def training_args(phase, prepared, output):
-    settings = json.loads(EXPERIMENT.read_text())
+def training_args(phase, prepared, output, *, train_count=100):
+    experiment = EXPERIMENT.with_name(f'road-c16-{train_count}.json')
+    settings = json.loads(experiment.read_text())
     args = ['--manifest', str(prepared / 'manifest.json'), '--config', str(MODEL),
             '--output', str(output), '--policy', 'road-v1', '--device', 'cuda']
     deterministic = settings.pop('deterministic')
@@ -83,23 +85,28 @@ def training_args(phase, prepared, output):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('phase', choices=['check', 'launch', 'resume'])
-    parser.add_argument('--plan', type=Path, default=PLAN)
-    parser.add_argument('--prepared', type=Path, default=PREPARED)
+    parser.add_argument('--segments', type=int, choices=(100, 798), default=100)
+    parser.add_argument('--plan', type=Path)
+    parser.add_argument('--prepared', type=Path)
     args = parser.parse_args(argv)
+    cache = ROOT / f'.cache/road-{args.segments}'
+    args.plan = args.plan or cache / 'plan.json'
+    args.prepared = args.prepared or cache / 'prepared'
+    output = ROOT / f'runs/road-c16-{args.segments}'
     config = ModelConfig.load(MODEL)
     if config != ModelConfig(height=64, width=2650) or sum(p.numel() for p in RangeNet(config).parameters()) != 72225:
         parser.error('Expected the historical four-channel 72,225-parameter C16 model')
-    arguments = training_args(args.phase, args.prepared.resolve(), OUTPUT)
+    arguments = training_args(args.phase, args.prepared.resolve(), output, train_count=args.segments)
     train.parse_args(arguments)
     try:
-        result = check_dataset(args.plan, args.prepared)
+        result = check_dataset(args.plan, args.prepared, train_count=args.segments)
     except (ValueError, KeyError, OSError) as exc:
         parser.exit(1, f'{exc}\n')
     print(json.dumps(result, indent=2), flush=True)
     if args.phase == 'check':
         return
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    with (OUTPUT / '.training.lock').open('a') as lock:
+    output.mkdir(parents=True, exist_ok=True)
+    with (output / '.training.lock').open('a') as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:

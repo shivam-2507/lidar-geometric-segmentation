@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "policy": "road-v1",
+  "model_config": {
+    "height": 64,
+    "width": 2650,
+    "channels": 16,
+    "xyz_scale": 75.0,
+    "threshold": 0.5,
+    "policy": "road-v1",
+    "schema": 1
+  },
+  "parameters": 72225,
+  "second_input": "independent",
+  "thresholds": [
+    0.5,
+    0.5
+  ],
+  "baseline_sha256": "533e0f18eeeff700efd1933d2aabc38f59d824d71b44edf0c67cc76f28bffa7d",
+  "candidate_sha256": "ddfc19868acc0e7f0e639e62cdf3fc3955476f0a24972f46351a5172d7c1c03d",
+  "history_sha256": "0296194a94e5fa1215caa08f8c158543b9c9e695d064e42d765d9da70ccdfb7d",
+  "best_epoch": 16,
+  "training_manifest_sha256": "6386ee924c3dd7f06bbd8d96ae14c8c86e67f59d5beacd5ab50daf61df316203",
+  "plan_sha256": "452cf83b140f05747961900092503c3dcc4d98a94eb52c9f2e1031887a171105",
+  "cohort_sha256": "46cf42a125065de83ca0ff354665165f3625abd1a661d65dfa4848e4c7acac92",
+  "train_segments": 798,
+  "samples": {
+    "train": 25536,
+    "val": 96
+  }
+}

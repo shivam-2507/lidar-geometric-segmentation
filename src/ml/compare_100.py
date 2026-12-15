@@ -126,7 +126,7 @@ def evaluate_pair(args, rows):
                 torch=str(torch.__version__), precision='FP32', threshold=0.5)
 
 
-def parity(args, rows):
+def parity(args, rows, *, report_mismatches=False):
     """Compare the candidate's real validation point logits with its CPU ONNX export."""
     import torch
     from src.hybrid.verify_pair import OnnxRunner
@@ -143,6 +143,7 @@ def parity(args, rows):
     runner = TorchRunner(args.candidate, 'cpu')
     onnx = OnnxRunner(str(args.onnx), runner)
     flips, total, max_error = 0, 0, 0.
+    mismatches = 0
     changed_by_return = {1: 0, 2: 0}
     furthest_flipped_logit_from_zero = 0.0
     for row in rows:
@@ -151,7 +152,12 @@ def parity(args, rows):
         sample = load_inputs(row['path'])
         check_archive(row, sample)
         a, b = (point_logits(backend, sample) for backend in (runner, onnx))
-        np.testing.assert_allclose(a, b, rtol=1e-4, atol=1e-5)
+        if report_mismatches:
+            if a.shape != b.shape or not np.isfinite(a).all() or not np.isfinite(b).all():
+                raise ValueError('Invalid point logits during parity comparison')
+            mismatches += int(np.count_nonzero(~np.isclose(a, b, rtol=1e-4, atol=1e-5)))
+        else:
+            np.testing.assert_allclose(a, b, rtol=1e-4, atol=1e-5)
         max_error = max(max_error, float(np.max(np.abs(a-b), initial=0)))
         changed = decisions(a) != decisions(b)
         count = int(np.count_nonzero(changed))
@@ -165,7 +171,8 @@ def parity(args, rows):
     return dict(onnx_sha256=meta['onnx_sha256'], device='cpu', valid_points=total,
                 max_abs_point_logit_error=max_error, changed_decisions=flips,
                 changed_by_return=changed_by_return, max_abs_logit_at_changed_decision=furthest_flipped_logit_from_zero,
-                logit_rtol=1e-4, logit_atol=1e-5, returns=len(rows))
+                logit_rtol=1e-4, logit_atol=1e-5, returns=len(rows),
+                **(dict(logit_mismatches=mismatches, passed=mismatches == 0) if report_mismatches else {}))
 
 
 def benchmark(args, rows):

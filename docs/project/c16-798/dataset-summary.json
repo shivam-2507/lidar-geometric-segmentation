@@ -1,0 +1,482 @@
+{
+  "allocated_dataset_bytes_excluding_summary": 73258926080,
+  "anomalies": [
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "10153695247769592104_787_000_807_000",
+      "timestamp": 1518652279319942
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "12179768245749640056_5561_070_5581_070",
+      "timestamp": 1507996705883991
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "12179768245749640056_5561_070_5581_070",
+      "timestamp": 1507996706384008
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "12179768245749640056_5561_070_5581_070",
+      "timestamp": 1507996706884029
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "12179768245749640056_5561_070_5581_070",
+      "timestamp": 1507996707384099
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "12179768245749640056_5561_070_5581_070",
+      "timestamp": 1507996707884272
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "12844373518178303651_2140_000_2160_000",
+      "timestamp": 1553700624918135
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "12844373518178303651_2140_000_2160_000",
+      "timestamp": 1553700625418165
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "12844373518178303651_2140_000_2160_000",
+      "timestamp": 1553700625918234
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels",
+        "no_road_points"
+      ],
+      "return_index": 2,
+      "segment": "12844373518178303651_2140_000_2160_000",
+      "timestamp": 1553700626917790
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "12844373518178303651_2140_000_2160_000",
+      "timestamp": 1553700627417096
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "12844373518178303651_2140_000_2160_000",
+      "timestamp": 1553700627916233
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "15367782110311024266_2103_310_2123_310",
+      "timestamp": 1516410976970706
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "15367782110311024266_2103_310_2123_310",
+      "timestamp": 1516410977470815
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "15367782110311024266_2103_310_2123_310",
+      "timestamp": 1516410978970845
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "15367782110311024266_2103_310_2123_310",
+      "timestamp": 1516410979470889
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "16511546224219511043_6226_000_6246_000",
+      "timestamp": 1518657715839216
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "16511546224219511043_6226_000_6246_000",
+      "timestamp": 1518657716338760
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "16511546224219511043_6226_000_6246_000",
+      "timestamp": 1518657716838230
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "2075681641472425669_2635_000_2655_000",
+      "timestamp": 1518665029456811
+    },
+    {
+      "flags": [
+        "no_road_points"
+      ],
+      "return_index": 2,
+      "segment": "4898453812993984151_199_000_219_000",
+      "timestamp": 1521819966053264
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "6935841224766931310_2770_310_2790_310",
+      "timestamp": 1520905097688136
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "6935841224766931310_2770_310_2790_310",
+      "timestamp": 1520905098688139
+    },
+    {
+      "flags": [
+        "under_1_percent_valid_pixels"
+      ],
+      "return_index": 2,
+      "segment": "6935841224766931310_2770_310_2790_310",
+      "timestamp": 1520905099688082
+    },
+    {
+      "flags": [
+        "no_road_points"
+      ],
+      "return_index": 2,
+      "segment": "8120716761799622510_862_120_882_120",
+      "timestamp": 1507911064115149
+    },
+    {
+      "flags": [
+        "no_road_points"
+      ],
+      "return_index": 2,
+      "segment": "8120716761799622510_862_120_882_120",
+      "timestamp": 1507911064614963
+    },
+    {
+      "flags": [
+        "no_road_points"
+      ],
+      "return_index": 2,
+      "segment": "8120716761799622510_862_120_882_120",
+      "timestamp": 1507911065615132
+    }
+  ],
+  "cohort_sha256": "46cf42a125065de83ca0ff354665165f3625abd1a661d65dfa4848e4c7acac92",
+  "complete": true,
+  "groups": {
+    "train": {
+      "by_distance": {
+        "0-20": {
+          "ignored": 22483620,
+          "negative": 923051222,
+          "positive": 326820836,
+          "road_fraction_labeled": 0.261483432570664
+        },
+        "20-40": {
+          "ignored": 10890728,
+          "negative": 429132503,
+          "positive": 70896290,
+          "road_fraction_labeled": 0.14178441520266613
+        },
+        "40-60": {
+          "ignored": 3599823,
+          "negative": 160390950,
+          "positive": 11164996,
+          "road_fraction_labeled": 0.06508078711535886
+        },
+        "60+": {
+          "ignored": 1130952,
+          "negative": 59147288,
+          "positive": 1053830,
+          "road_fraction_labeled": 0.01750515663180873
+        }
+      },
+      "labels": {
+        "ignored": 38105123,
+        "negative": 1571721963,
+        "positive": 409935952,
+        "road_fraction_labeled": 0.2068651450369021
+      },
+      "segments": 798,
+      "timestamps": 12768,
+      "totals": {
+        "archive_bytes": 72793558776,
+        "invalid_pixels": 2311142562,
+        "samples": 25536,
+        "valid_points": 2019763038
+      }
+    },
+    "train/return1": {
+      "by_distance": {
+        "0-20": {
+          "ignored": 18804755,
+          "negative": 876300035,
+          "positive": 323464274,
+          "road_fraction_labeled": 0.26960651485757775
+        },
+        "20-40": {
+          "ignored": 6497775,
+          "negative": 363245885,
+          "positive": 67762311,
+          "road_fraction_labeled": 0.15721814951286914
+        },
+        "40-60": {
+          "ignored": 2025761,
+          "negative": 128178921,
+          "positive": 10441035,
+          "road_fraction_labeled": 0.07532129789451095
+        },
+        "60+": {
+          "ignored": 673338,
+          "negative": 46712350,
+          "positive": 965857,
+          "road_fraction_labeled": 0.02025782974598856
+        }
+      },
+      "labels": {
+        "ignored": 28001629,
+        "negative": 1414437191,
+        "positive": 402633477,
+        "road_fraction_labeled": 0.22158382945181085
+      },
+      "segments": 798,
+      "timestamps": 12768,
+      "totals": {
+        "archive_bytes": 66463647396,
+        "invalid_pixels": 320380503,
+        "samples": 12768,
+        "valid_points": 1845072297
+      }
+    },
+    "train/return2": {
+      "by_distance": {
+        "0-20": {
+          "ignored": 3678865,
+          "negative": 46751187,
+          "positive": 3356562,
+          "road_fraction_labeled": 0.06698688460341733
+        },
+        "20-40": {
+          "ignored": 4392953,
+          "negative": 65886618,
+          "positive": 3133979,
+          "road_fraction_labeled": 0.045406431358453764
+        },
+        "40-60": {
+          "ignored": 1574062,
+          "negative": 32212029,
+          "positive": 723961,
+          "road_fraction_labeled": 0.02198084830606276
+        },
+        "60+": {
+          "ignored": 457614,
+          "negative": 12434938,
+          "positive": 87973,
+          "road_fraction_labeled": 0.00702496408383003
+        }
+      },
+      "labels": {
+        "ignored": 10103494,
+        "negative": 157284772,
+        "positive": 7302475,
+        "road_fraction_labeled": 0.04436841330725946
+      },
+      "segments": 798,
+      "timestamps": 12768,
+      "totals": {
+        "archive_bytes": 6329911380,
+        "invalid_pixels": 1990762059,
+        "samples": 12768,
+        "valid_points": 174690741
+      }
+    },
+    "val": {
+      "by_distance": {
+        "0-20": {
+          "ignored": 303303,
+          "negative": 3426894,
+          "positive": 1107363,
+          "road_fraction_labeled": 0.24422148987143869
+        },
+        "20-40": {
+          "ignored": 33955,
+          "negative": 1012507,
+          "positive": 267766,
+          "road_fraction_labeled": 0.20914758024265137
+        },
+        "40-60": {
+          "ignored": 8917,
+          "negative": 462661,
+          "positive": 37225,
+          "road_fraction_labeled": 0.0744669784710914
+        },
+        "60+": {
+          "ignored": 3390,
+          "negative": 135453,
+          "positive": 5412,
+          "road_fraction_labeled": 0.03841976360345011
+        }
+      },
+      "labels": {
+        "ignored": 349565,
+        "negative": 5037515,
+        "positive": 1417766,
+        "road_fraction_labeled": 0.2196288589141201
+      },
+      "segments": 3,
+      "timestamps": 48,
+      "totals": {
+        "archive_bytes": 245283352,
+        "invalid_pixels": 9476754,
+        "samples": 96,
+        "valid_points": 6804846
+      }
+    },
+    "val/return1": {
+      "by_distance": {
+        "0-20": {
+          "ignored": 240091,
+          "negative": 3262987,
+          "positive": 1088623,
+          "road_fraction_labeled": 0.25016557090364255
+        },
+        "20-40": {
+          "ignored": 14402,
+          "negative": 866514,
+          "positive": 254116,
+          "road_fraction_labeled": 0.22676173223990076
+        },
+        "40-60": {
+          "ignored": 4460,
+          "negative": 374700,
+          "positive": 33502,
+          "road_fraction_labeled": 0.08207211135663225
+        },
+        "60+": {
+          "ignored": 2012,
+          "negative": 115993,
+          "positive": 4930,
+          "road_fraction_labeled": 0.04076974603673412
+        }
+      },
+      "labels": {
+        "ignored": 260965,
+        "negative": 4620194,
+        "positive": 1381171,
+        "road_fraction_labeled": 0.23014280917757876
+      },
+      "segments": 3,
+      "timestamps": 48,
+      "totals": {
+        "archive_bytes": 225598328,
+        "invalid_pixels": 1878470,
+        "samples": 48,
+        "valid_points": 6262330
+      }
+    },
+    "val/return2": {
+      "by_distance": {
+        "0-20": {
+          "ignored": 63212,
+          "negative": 163907,
+          "positive": 18740,
+          "road_fraction_labeled": 0.10260228747255636
+        },
+        "20-40": {
+          "ignored": 19553,
+          "negative": 145993,
+          "positive": 13650,
+          "road_fraction_labeled": 0.08550327919169648
+        },
+        "40-60": {
+          "ignored": 4457,
+          "negative": 87961,
+          "positive": 3723,
+          "road_fraction_labeled": 0.040606867065136776
+        },
+        "60+": {
+          "ignored": 1378,
+          "negative": 19460,
+          "positive": 482,
+          "road_fraction_labeled": 0.024170093270484406
+        }
+      },
+      "labels": {
+        "ignored": 88600,
+        "negative": 417321,
+        "positive": 36595,
+        "road_fraction_labeled": 0.0806206434670732
+      },
+      "segments": 3,
+      "timestamps": 48,
+      "totals": {
+        "archive_bytes": 19685024,
+        "invalid_pixels": 7598284,
+        "samples": 48,
+        "valid_points": 542516
+      }
+    }
+  },
+  "manifest": "manifest.json",
+  "manifest_sha256": "6386ee924c3dd7f06bbd8d96ae14c8c86e67f59d5beacd5ab50daf61df316203",
+  "plan_sha256": "452cf83b140f05747961900092503c3dcc4d98a94eb52c9f2e1031887a171105",
+  "sample_bytes": 73038842128
+}

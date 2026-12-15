@@ -28,7 +28,7 @@ LEDGER = ROOT / 'configs/hybrid/release-scenes.json'
 FROZEN = ROOT / 'configs/experiments/road-100-cohort.json'
 
 
-def validate_plan(plan, ledger):
+def validate_plan(plan, ledger, *, train_count=100):
     """Check role integrity before touching any source component."""
     jobs = plan['segments']
     if plan['seed'] != 42 or not jobs:
@@ -38,8 +38,8 @@ def validate_plan(plan, ledger):
     dev, final = set(plan['development_test']), set(plan['final'])
     if len(dev) != len(plan['development_test']) or len(final) != len(plan['final']):
         raise ValueError('Duplicate held-out segment')
-    if set(jobs) != train | val or len(train) > 100 or not train:
-        raise ValueError('Expected train and validation jobs with 1 to 100 training segments')
+    if set(jobs) != train | val or len(train) > train_count or not train:
+        raise ValueError(f'Expected train and validation jobs with 1 to {train_count} training segments')
     if not val <= set(ledger['val']) or dev != set(ledger['test']):
         raise ValueError('Validation or development-test assignments differ from the historical ledger')
     historical = set(ledger['previous_exposures']) | set(ledger['final']) | set(plan['previously_inspected'])
@@ -51,7 +51,7 @@ def validate_plan(plan, ledger):
         if (set(job['sources']) != set(COMPONENTS) or len(times) != 16 or
                 any(type(t) is not int for t in times) or times != sorted(set(times))):
             raise ValueError(f'Expected five components and sixteen distinct ordered timestamps for {segment}')
-    return (len(train) == 100 and val == set(ledger['val']) and len(final) == 2
+    return (len(train) == train_count and val == set(ledger['val']) and len(final) == 2
             and set(plan.get('final_timestamps', {})) == final)
 
 
@@ -212,13 +212,21 @@ def _identity(plan):
                                for m in (data_parser, prepare_cohort, preprocessing, targets)})
 
 
-def prepare(plan_path, output, workers):
+def cohort_path(train_count):
+    if train_count == 798:
+        return ROOT / 'configs/experiments/road-798-cohort.json'
+    if train_count != 100:
+        raise ValueError('Unsupported cohort')
+    return FROZEN
+
+
+def prepare(plan_path, output, workers, *, train_count=100):
     plan_path, output = Path(plan_path).resolve(), Path(output).resolve()
     frozen_bytes = plan_path.read_bytes()
     plan = json.loads(frozen_bytes)
     prior = json.loads(LEDGER.read_text())
-    complete = validate_plan(plan, prior)
-    ledger_bytes = FROZEN.read_bytes()
+    complete = validate_plan(plan, prior, train_count=train_count)
+    ledger_bytes = cohort_path(train_count).read_bytes()
     frozen = json.loads(ledger_bytes)
     initial_local_subset = set(plan['segments']) <= set(prior['train'] + prior['val'])
     verify_frozen_plan(plan, frozen, allow_unreserved=initial_local_subset)
@@ -267,7 +275,7 @@ def prepare(plan_path, output, workers):
         disk = shutil.disk_usage(output).free
         write_json(output / 'pilot.json', dict(samples=[{k: r[k] for k in ('segment', 'timestamp', 'return_index', 'sha256')}
                                                        for r, _ in pilot_pairs], **pilot_stats,
-                                                planned_samples=n_planned, estimated_3200_training_bytes=int(3200*mean_bytes),
+                                                planned_samples=n_planned, estimated_training_bytes=int(train_count*32*mean_bytes),
                                                 estimated_remaining_bytes_with_25pct_margin=estimate, free_bytes=disk))
         print(f'Validated {len(pilot_pairs)} pilot samples. Estimated remaining space with 25% margin '
               f'{estimate/2**30:.2f} GiB; free {disk/2**30:.2f} GiB.', flush=True)
@@ -298,15 +306,18 @@ def prepare(plan_path, output, workers):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--plan', type=Path, default=Path('.cache/road-100/plan.json'))
-    parser.add_argument('--output', type=Path, default=Path('.cache/road-100/prepared'))
+    parser.add_argument('--segments', type=int, choices=(100, 798), default=100)
+    parser.add_argument('--plan', type=Path)
+    parser.add_argument('--output', type=Path)
     parser.add_argument('--workers', type=int, default=1, help='CPU-only segment workers (default 1)')
     args = parser.parse_args()
     os.environ['CUDA_VISIBLE_DEVICES'] = ''
     for name in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS',
                  'TF_NUM_INTRAOP_THREADS', 'TF_NUM_INTEROP_THREADS'):
         os.environ[name] = '1'
-    result = prepare(args.plan, args.output, args.workers)
+    cache = Path(f'.cache/road-{args.segments}')
+    args.output = args.output or cache / 'prepared'
+    result = prepare(args.plan or cache / 'plan.json', args.output, args.workers, train_count=args.segments)
     print(f'Published {result["manifest"]} and dataset-summary.json in {args.output}')
 
 

@@ -1,0 +1,36 @@
+{
+  "config": {
+    "height": 64,
+    "width": 2650,
+    "channels": 16,
+    "xyz_scale": 75.0,
+    "threshold": 0.5,
+    "policy": "road-v1",
+    "schema": 1
+  },
+  "trained": true,
+  "checkpoint_sha256": "ddfc19868acc0e7f0e639e62cdf3fc3955476f0a24972f46351a5172d7c1c03d",
+  "onnx_sha256": "95338dc294cc3bc6b9966fd4ce6eed2b09a850d027d9ffb2b0490ecb9154785d",
+  "torch": "2.11.0+cu128",
+  "onnx": "1.23.2",
+  "onnxruntime": "1.23.2",
+  "opset": 17,
+  "max_abs_error": 3.4332275390625e-05,
+  "probes": {
+    "masked": {
+      "max_abs_logit_error": 3.4332275390625e-05,
+      "max_abs_probability_error": 4.0150034216202e-06,
+      "changed_decisions": 0
+    },
+    "empty": {
+      "max_abs_logit_error": 1.0728836059570312e-06,
+      "max_abs_probability_error": 1.680980273865984e-07,
+      "changed_decisions": 0
+    }
+  },
+  "probe_tolerances": {
+    "logit_rtol": 0.0001,
+    "logit_atol": 5e-05,
+    "probability_atol": 1.25e-05
+  }
+}

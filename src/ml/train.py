@@ -6,6 +6,8 @@ import hashlib
 import os
 from pathlib import Path
 import random
+from datetime import datetime, timezone
+from time import perf_counter
 import numpy as np
 import torch
 from torch.nn import functional as F
@@ -66,6 +68,7 @@ def parse_args(argv=None):
     p.add_argument('--device', default='cuda')
     p.add_argument('--epochs', type=int, default=30)
     p.add_argument('--batch-size', type=int, default=4)
+    p.add_argument('--transfer-size', type=int, help='Load this many samples at once into a reusable full batch')
     p.add_argument('--workers', type=int, default=4)
     p.add_argument('--lr', type=float, default=0.001)
     p.add_argument('--seed', type=int, default=42)
@@ -78,12 +81,38 @@ def parse_args(argv=None):
     args = p.parse_args(argv)
     if args.epochs < 1 or args.batch_size < 1 or args.workers < 0 or args.lr <= 0 or args.patience < 0:
         p.error('Invalid training hyperparameters')
+    if args.transfer_size is not None and (args.transfer_size < 1 or args.batch_size % args.transfer_size):
+        p.error('Transfer size must be a positive divisor of batch size')
     if torch.device(args.device).type != 'cuda' and args.amp != 'off':
         p.error('Use --amp off on CPU')
     return args
 
 
+def device_batches(loader, batch_size, device):
+    """Assemble full batches without prefetching multiple full batches in host RAM.
+
+    The buffers are reused on the same stream after each training step completes.
+    """
+    offset = 0
+    features = targets = None
+    for x, target in loader:
+        if features is None:
+            features = x.new_empty((batch_size, *x.shape[1:]), device=device)
+            targets = target.new_empty((batch_size, *target.shape[1:]), device=device)
+        end = offset + len(x)
+        features[offset:end].copy_(x, non_blocking=True)
+        targets[offset:end].copy_(target, non_blocking=True)
+        offset = end
+        if offset == batch_size:
+            yield features, targets
+            offset = 0
+    if offset:
+        yield features[:offset], targets[:offset]
+
+
 def main(argv=None):
+    started = datetime.now(timezone.utc).isoformat()
+    wall_start = perf_counter()
     args = parse_args(argv)
     config = ModelConfig.load(args.config)
     manifest_hash = hashlib.sha256(Path(args.manifest).read_bytes()).hexdigest()
@@ -99,7 +128,7 @@ def main(argv=None):
     train = ScanDataset(args.manifest, 'train', config)
     val = ScanDataset(args.manifest, 'val', config)
     generator = torch.Generator().manual_seed(args.seed)
-    options = dict(batch_size=args.batch_size, num_workers=args.workers,
+    options = dict(batch_size=args.transfer_size or args.batch_size, num_workers=args.workers,
                    pin_memory=device.type == 'cuda', persistent_workers=args.workers > 0 and not args.deterministic)
     train_loader = DataLoader(train, shuffle=True, generator=generator, **options)
     val_generator = torch.Generator().manual_seed(args.seed) if args.deterministic else None
@@ -113,6 +142,8 @@ def main(argv=None):
     start, best, best_epoch, history = 0, -1.0, -1, []
     train_options = {k: getattr(args, k) for k in
                      ('batch_size', 'lr', 'seed', 'amp', 'device', 'scheduler', 'patience', 'deterministic')}
+    if args.transfer_size is not None:
+        train_options['transfer_size'] = args.transfer_size
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
     if not args.resume and any((output / name).exists() for name in
@@ -164,10 +195,13 @@ def main(argv=None):
             break
         if args.deterministic:
             generator.manual_seed(args.seed + epoch)
+        epoch_start = perf_counter()
         learning_rate = optimizer.param_groups[0]['lr']
         model.train()
         total_loss, count = 0.0, 0
-        for x, target in train_loader:
+        batches = (device_batches(train_loader, args.batch_size, device)
+                   if args.transfer_size else train_loader)
+        for x, target in batches:
             # Empty supervision must not update BatchNorm statistics or AdamW weights.
             n = int((target >= 0).sum())
             if not n:
@@ -188,7 +222,14 @@ def main(argv=None):
             count += n
         if not count:
             raise ValueError('Training split has no usable supervision')
+        del x, target
+        if device.type == 'cuda':
+            torch.cuda.synchronize(device)
+        validation_start = perf_counter()
         metrics = evaluate(model, val_loader, device, config)
+        if device.type == 'cuda':
+            torch.cuda.synchronize(device)
+        validation_end = perf_counter()
         if metrics['road_iou'] is None or metrics['tp'] + metrics['fn'] == 0 or metrics['tn'] + metrics['fp'] == 0:
             raise ValueError('Validation road IoU undefined; provide representative labels')
         improved = metrics['road_iou'] > best
@@ -198,6 +239,11 @@ def main(argv=None):
         if scheduler is not None:
             scheduler.step(metrics['road_iou'])
         record = dict(epoch=epoch, loss=total_loss/count, lr=learning_rate, validation=metrics)
+        record.update(train_seconds=validation_start - epoch_start,
+                      validation_seconds=validation_end - validation_start)
+        if args.transfer_size and device.type == 'cuda':
+            record.update(peak_allocated_bytes=torch.cuda.max_memory_allocated(device),
+                          peak_reserved_bytes=torch.cuda.max_memory_reserved(device))
         history.append(record)
         checkpoint = dict(config=asdict(config), manifest_sha256=manifest_hash, model=model.state_dict(),
             optimizer=optimizer.state_dict(), scaler=scaler.state_dict(), epoch=epoch, best=best,
@@ -210,6 +256,14 @@ def main(argv=None):
             save_checkpoint(checkpoint, output / 'best.pt')
         save_history(history, output)
         print(json.dumps(record), flush=True)
+    timing = dict(started_utc=started, finished_utc=datetime.now(timezone.utc).isoformat(),
+                  wall_seconds=perf_counter() - wall_start, first_epoch_index=start,
+                  epochs_completed=len(history) - start,
+                  training_seconds=sum(row['train_seconds'] for row in history[start:]),
+                  validation_seconds=sum(row['validation_seconds'] for row in history[start:]))
+    with (output / 'timing.jsonl').open('a') as stream:
+        print(json.dumps(timing), file=stream)
+    print(json.dumps(timing), flush=True)
 
 
 if __name__ == '__main__':
