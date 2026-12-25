@@ -1,0 +1,8 @@
+[12/25/2026-15:21:14] [I] Throughput: 333.572 qps
+[12/25/2026-15:21:14] [I] Latency: min = 3.13281 ms, max = 3.30859 ms, mean = 3.16754 ms, median = 3.1665 ms, percentile(95%) = 3.17969 ms, percentile(99%) = 3.18359 ms
+[12/25/2026-15:21:14] [I] H2D Latency: min = 0.125 ms, max = 0.277344 ms, mean = 0.138464 ms, median = 0.140625 ms, percentile(95%) = 0.141602 ms, percentile(99%) = 0.148438 ms
+[12/25/2026-15:21:14] [I] GPU Compute Time: min = 2.96094 ms, max = 3.02344 ms, mean = 2.99512 ms, median = 2.99219 ms, percentile(95%) = 3 ms, percentile(99%) = 3.00391 ms
+[12/25/2026-15:21:14] [I] D2H Latency: min = 0.03125 ms, max = 0.0390625 ms, mean = 0.0340992 ms, median = 0.0336914 ms, percentile(95%) = 0.0390625 ms, percentile(99%) = 0.0390625 ms
+[12/25/2026-15:21:14] [I] Total Host Walltime: 120.007 s
+[12/25/2026-15:21:14] [I] Total GPU Compute Time: 119.898 s
+&&&& PASSED TensorRT.trtexec [TensorRT v100300] # /usr/src/tensorrt/bin/trtexec --loadEngine=.cache/jetson/road-25W-fp32.engine --warmUp=5000 --duration=120 --iterations=1000 --percentile=95,99 --exportTimes=.cache/jetson/25W_20261225T221607Z_fp32_transfers.json

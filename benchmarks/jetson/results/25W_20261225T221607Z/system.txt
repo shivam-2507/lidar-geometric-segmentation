@@ -1,0 +1,28 @@
+Fri Dec 25 10:16:07 PM UTC 2026
+NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super
+# R36 (release), REVISION: 4.7, GCID: 42132812, BOARD: generic, EABI: aarch64, DATE: Thu Sep 18 22:54:44 UTC 2025
+# KERNEL_VARIANT: oot
+TARGET_USERSPACE_LIB_DIR=nvidia
+TARGET_USERSPACE_LIB_DIR_PATH=usr/lib/aarch64-linux-gnu/nvidia
+NV Power Mode: 25W
+1
+SOC family:tegra234  Machine:NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super
+Online CPUs: 0-5
+cpu0:  Online=1 Governor=schedutil MinFreq=1344000 MaxFreq=1344000 CurrentFreq=1344000 IdleStates: WFI=0 c7=0 
+cpu1:  Online=1 Governor=schedutil MinFreq=1344000 MaxFreq=1344000 CurrentFreq=1344000 IdleStates: WFI=0 c7=0 
+cpu2:  Online=1 Governor=schedutil MinFreq=1344000 MaxFreq=1344000 CurrentFreq=1344000 IdleStates: WFI=0 c7=0 
+cpu3:  Online=1 Governor=schedutil MinFreq=1344000 MaxFreq=1344000 CurrentFreq=1344000 IdleStates: WFI=0 c7=0 
+cpu4:  Online=1 Governor=schedutil MinFreq=1344000 MaxFreq=1344000 CurrentFreq=1344000 IdleStates: WFI=0 c7=0 
+cpu5:  Online=1 Governor=schedutil MinFreq=1344000 MaxFreq=1344000 CurrentFreq=1344000 IdleStates: WFI=0 c7=0 
+GPU MinFreq=918000000 MaxFreq=918000000 CurrentFreq=918000000
+Active GPU TPCs: 4
+EMC MinFreq=204000000 MaxFreq=3199000000 CurrentFreq=3199000000 FreqOverride=1
+FAN Dynamic Speed Control=nvfancontrol hwmon0_pwm1=57
+NV Power Mode: 25W
+               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       1.0Gi       4.9Gi        21Mi       1.5Gi       6.2Gi
+Swap:          3.7Gi          0B       3.7Gi
+Python 3.10.12
+TensorRT: 10.3.0
+6a422ce38889b16966ad8d55175e699fd0c26bfa
+bef6f6c4c76d5953604ebcd1439f7a7bd1e267c1939a340f32d4152a7b53e8cc  models/c16-100/road-c16.onnx
