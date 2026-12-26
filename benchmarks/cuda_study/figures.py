@@ -32,6 +32,7 @@ plt.rcParams.update(
         "axes.titleweight": "bold",
         "axes.titlepad": 13,
         "svg.fonttype": "none",
+        "svg.hashsalt": "cuda-replay",
         "text.color": "#163344",
     }
 )
@@ -48,8 +49,16 @@ def panels(y="y", size=(11, 4.5)):
 def save(fig, name):
     for ext in ("svg", "png"):
         fig.savefig(
-            d / (name + "." + ext), dpi=320, bbox_inches="tight", facecolor="white"
+            d / (name + "." + ext),
+            dpi=320,
+            bbox_inches="tight",
+            facecolor="white",
+            metadata={"Date": None} if ext == "svg" else None,
         )
+    svg = d / (name + ".svg")
+    svg.write_text(
+        "\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n"
+    )
     plt.close(fig)
 
 
