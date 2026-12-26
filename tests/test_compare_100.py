@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from src.ml.compare_100 import cohort_rows
+from learned.compare_100 import cohort_rows
 
 
 def final_manifest(tmp_path):
@@ -34,8 +34,8 @@ def test_final_requires_complete_pairs(tmp_path):
 
 def test_final_materializer_checks_decision_policy_before_resolving_objects(tmp_path, monkeypatch):
     import sys
-    from src.ml import prepare_final_100 as final
-    from src.ml.compare_100 import BASELINE_SHA
+    from learned import prepare_final_100 as final
+    from learned.compare_100 import BASELINE_SHA
 
     plan_file = tmp_path / 'plan.json'
     plan_file.write_text(json.dumps({'segments': {}, 'final': ['scene1', 'scene2']}))

@@ -1,0 +1,960 @@
+{
+  "excluded": [
+    "10203656353524179475_7625_000_7645_000",
+    "1024360143612057520_3580_000_3600_000",
+    "17135518413411879545_1480_000_1500_000",
+    "3731719923709458059_1540_000_1560_000",
+    "5289247502039512990_2640_000_2660_000",
+    "6324079979569135086_2372_300_2392_300",
+    "8133434654699693993_1162_020_1182_020",
+    "9472420603764812147_850_000_870_000",
+    "9579041874842301407_1300_000_1320_000"
+  ],
+  "selected": {
+    "1071392229495085036_1844_790_1864_790": {
+      "context": {
+        "location": [
+          "location_phx"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "OwPszg==",
+          "generation": 1709078411285279,
+          "name": "validation/lidar_calibration/1071392229495085036_1844_790_1864_790.parquet",
+          "size": 4774
+        },
+        "labels": {
+          "crc32c": "WstSVA==",
+          "generation": 1709075765729315,
+          "name": "validation/lidar_segmentation/1071392229495085036_1844_790_1864_790.parquet",
+          "size": 951241
+        },
+        "lidar": {
+          "crc32c": "QYwAng==",
+          "generation": 1709078512350188,
+          "name": "validation/lidar/1071392229495085036_1844_790_1864_790.parquet",
+          "size": 180370534
+        },
+        "lidar_pose": {
+          "crc32c": "HUzIsg==",
+          "generation": 1709078589724575,
+          "name": "validation/lidar_pose/1071392229495085036_1844_790_1864_790.parquet",
+          "size": 27353960
+        },
+        "vehicle_pose": {
+          "crc32c": "814yhg==",
+          "generation": 1709078421745057,
+          "name": "validation/vehicle_pose/1071392229495085036_1844_790_1864_790.parquet",
+          "size": 37560
+        }
+      }
+    },
+    "10837554759555844344_6525_000_6545_000": {
+      "context": {
+        "location": [
+          "location_phx"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "SnS22A==",
+          "generation": 1709078410459264,
+          "name": "validation/lidar_calibration/10837554759555844344_6525_000_6545_000.parquet",
+          "size": 4778
+        },
+        "labels": {
+          "crc32c": "iFGrxw==",
+          "generation": 1709075765872666,
+          "name": "validation/lidar_segmentation/10837554759555844344_6525_000_6545_000.parquet",
+          "size": 1088620
+        },
+        "lidar": {
+          "crc32c": "38mEqg==",
+          "generation": 1709078494462009,
+          "name": "validation/lidar/10837554759555844344_6525_000_6545_000.parquet",
+          "size": 160810622
+        },
+        "lidar_pose": {
+          "crc32c": "rDVnmw==",
+          "generation": 1709078589331162,
+          "name": "validation/lidar_pose/10837554759555844344_6525_000_6545_000.parquet",
+          "size": 26360230
+        },
+        "vehicle_pose": {
+          "crc32c": "IGiUIw==",
+          "generation": 1709078421718314,
+          "name": "validation/vehicle_pose/10837554759555844344_6525_000_6545_000.parquet",
+          "size": 36380
+        }
+      }
+    },
+    "1105338229944737854_1280_000_1300_000": {
+      "context": {
+        "location": [
+          "location_phx"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "K2HRiQ==",
+          "generation": 1709078410368539,
+          "name": "validation/lidar_calibration/1105338229944737854_1280_000_1300_000.parquet",
+          "size": 4778
+        },
+        "labels": {
+          "crc32c": "7fuDdQ==",
+          "generation": 1709075766023068,
+          "name": "validation/lidar_segmentation/1105338229944737854_1280_000_1300_000.parquet",
+          "size": 1158228
+        },
+        "lidar": {
+          "crc32c": "/Z8mDg==",
+          "generation": 1709078496742353,
+          "name": "validation/lidar/1105338229944737854_1280_000_1300_000.parquet",
+          "size": 157559558
+        },
+        "lidar_pose": {
+          "crc32c": "AuxRlw==",
+          "generation": 1709078591162102,
+          "name": "validation/lidar_pose/1105338229944737854_1280_000_1300_000.parquet",
+          "size": 24256096
+        },
+        "vehicle_pose": {
+          "crc32c": "tngAyQ==",
+          "generation": 1709078421751710,
+          "name": "validation/vehicle_pose/1105338229944737854_1280_000_1300_000.parquet",
+          "size": 33951
+        }
+      }
+    },
+    "11406166561185637285_1753_750_1773_750": {
+      "context": {
+        "location": [
+          "location_other"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "X7Nd/w==",
+          "generation": 1709078410458406,
+          "name": "validation/lidar_calibration/11406166561185637285_1753_750_1773_750.parquet",
+          "size": 4775
+        },
+        "labels": {
+          "crc32c": "kxPf9A==",
+          "generation": 1709075766109622,
+          "name": "validation/lidar_segmentation/11406166561185637285_1753_750_1773_750.parquet",
+          "size": 1098873
+        },
+        "lidar": {
+          "crc32c": "nrlRzQ==",
+          "generation": 1709078515098107,
+          "name": "validation/lidar/11406166561185637285_1753_750_1773_750.parquet",
+          "size": 198989766
+        },
+        "lidar_pose": {
+          "crc32c": "RZxrhg==",
+          "generation": 1709078591550344,
+          "name": "validation/lidar_pose/11406166561185637285_1753_750_1773_750.parquet",
+          "size": 23602077
+        },
+        "vehicle_pose": {
+          "crc32c": "rHSpHg==",
+          "generation": 1709078421761677,
+          "name": "validation/vehicle_pose/11406166561185637285_1753_750_1773_750.parquet",
+          "size": 34786
+        }
+      }
+    },
+    "12831741023324393102_2673_230_2693_230": {
+      "context": {
+        "location": [
+          "location_phx"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "L28RGA==",
+          "generation": 1709078410832288,
+          "name": "validation/lidar_calibration/12831741023324393102_2673_230_2693_230.parquet",
+          "size": 4782
+        },
+        "labels": {
+          "crc32c": "Cvq9BQ==",
+          "generation": 1709075766277000,
+          "name": "validation/lidar_segmentation/12831741023324393102_2673_230_2693_230.parquet",
+          "size": 906062
+        },
+        "lidar": {
+          "crc32c": "zain5w==",
+          "generation": 1709078504094902,
+          "name": "validation/lidar/12831741023324393102_2673_230_2693_230.parquet",
+          "size": 181693433
+        },
+        "lidar_pose": {
+          "crc32c": "/BEHxw==",
+          "generation": 1709078587047765,
+          "name": "validation/lidar_pose/12831741023324393102_2673_230_2693_230.parquet",
+          "size": 22276697
+        },
+        "vehicle_pose": {
+          "crc32c": "blZ6eA==",
+          "generation": 1709078421786088,
+          "name": "validation/vehicle_pose/12831741023324393102_2673_230_2693_230.parquet",
+          "size": 36123
+        }
+      }
+    },
+    "13941626351027979229_3363_930_3383_930": {
+      "context": {
+        "location": [
+          "location_phx"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "DCOKKg==",
+          "generation": 1709078410995354,
+          "name": "validation/lidar_calibration/13941626351027979229_3363_930_3383_930.parquet",
+          "size": 4780
+        },
+        "labels": {
+          "crc32c": "C5MaMw==",
+          "generation": 1709075766894464,
+          "name": "validation/lidar_segmentation/13941626351027979229_3363_930_3383_930.parquet",
+          "size": 1333397
+        },
+        "lidar": {
+          "crc32c": "Mak3YQ==",
+          "generation": 1709078500656397,
+          "name": "validation/lidar/13941626351027979229_3363_930_3383_930.parquet",
+          "size": 171347891
+        },
+        "lidar_pose": {
+          "crc32c": "DhwaDg==",
+          "generation": 1709078591534799,
+          "name": "validation/lidar_pose/13941626351027979229_3363_930_3383_930.parquet",
+          "size": 23063129
+        },
+        "vehicle_pose": {
+          "crc32c": "dZBjDg==",
+          "generation": 1709078421911628,
+          "name": "validation/vehicle_pose/13941626351027979229_3363_930_3383_930.parquet",
+          "size": 33615
+        }
+      }
+    },
+    "14811410906788672189_373_113_393_113": {
+      "context": {
+        "location": [
+          "location_phx"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "+EJ8Vw==",
+          "generation": 1709078411455005,
+          "name": "validation/lidar_calibration/14811410906788672189_373_113_393_113.parquet",
+          "size": 4770
+        },
+        "labels": {
+          "crc32c": "OJnJmw==",
+          "generation": 1709075767002363,
+          "name": "validation/lidar_segmentation/14811410906788672189_373_113_393_113.parquet",
+          "size": 1009488
+        },
+        "lidar": {
+          "crc32c": "aSPN7A==",
+          "generation": 1709078504291636,
+          "name": "validation/lidar/14811410906788672189_373_113_393_113.parquet",
+          "size": 181167224
+        },
+        "lidar_pose": {
+          "crc32c": "n+1t4w==",
+          "generation": 1709078598952423,
+          "name": "validation/lidar_pose/14811410906788672189_373_113_393_113.parquet",
+          "size": 27067969
+        },
+        "vehicle_pose": {
+          "crc32c": "JpQTNg==",
+          "generation": 1709078422005270,
+          "name": "validation/vehicle_pose/14811410906788672189_373_113_393_113.parquet",
+          "size": 35903
+        }
+      }
+    },
+    "1505698981571943321_1186_773_1206_773": {
+      "context": {
+        "location": [
+          "location_phx"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "oe/bBA==",
+          "generation": 1709078411744295,
+          "name": "validation/lidar_calibration/1505698981571943321_1186_773_1206_773.parquet",
+          "size": 4777
+        },
+        "labels": {
+          "crc32c": "/AiadQ==",
+          "generation": 1709075766942822,
+          "name": "validation/lidar_segmentation/1505698981571943321_1186_773_1206_773.parquet",
+          "size": 635851
+        },
+        "lidar": {
+          "crc32c": "YIWoSA==",
+          "generation": 1709078495765493,
+          "name": "validation/lidar/1505698981571943321_1186_773_1206_773.parquet",
+          "size": 133747901
+        },
+        "lidar_pose": {
+          "crc32c": "qLG2JA==",
+          "generation": 1709078597619391,
+          "name": "validation/lidar_pose/1505698981571943321_1186_773_1206_773.parquet",
+          "size": 24250244
+        },
+        "vehicle_pose": {
+          "crc32c": "oYW1cA==",
+          "generation": 1709078422049586,
+          "name": "validation/vehicle_pose/1505698981571943321_1186_773_1206_773.parquet",
+          "size": 37335
+        }
+      }
+    },
+    "1906113358876584689_1359_560_1379_560": {
+      "context": {
+        "location": [
+          "location_other"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "KxSAFA==",
+          "generation": 1709078412271352,
+          "name": "validation/lidar_calibration/1906113358876584689_1359_560_1379_560.parquet",
+          "size": 4775
+        },
+        "labels": {
+          "crc32c": "/IcmnQ==",
+          "generation": 1709075769840274,
+          "name": "validation/lidar_segmentation/1906113358876584689_1359_560_1379_560.parquet",
+          "size": 1253865
+        },
+        "lidar": {
+          "crc32c": "QCpE+g==",
+          "generation": 1709078559291805,
+          "name": "validation/lidar/1906113358876584689_1359_560_1379_560.parquet",
+          "size": 179519411
+        },
+        "lidar_pose": {
+          "crc32c": "Jce1dA==",
+          "generation": 1709078602717938,
+          "name": "validation/lidar_pose/1906113358876584689_1359_560_1379_560.parquet",
+          "size": 23167659
+        },
+        "vehicle_pose": {
+          "crc32c": "B7Un4w==",
+          "generation": 1709078422327579,
+          "name": "validation/vehicle_pose/1906113358876584689_1359_560_1379_560.parquet",
+          "size": 33944
+        }
+      }
+    },
+    "2308204418431899833_3575_000_3595_000": {
+      "context": {
+        "location": [
+          "location_other"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "lxIRvQ==",
+          "generation": 1709078412154553,
+          "name": "validation/lidar_calibration/2308204418431899833_3575_000_3595_000.parquet",
+          "size": 4775
+        },
+        "labels": {
+          "crc32c": "2HtVlA==",
+          "generation": 1709075767918820,
+          "name": "validation/lidar_segmentation/2308204418431899833_3575_000_3595_000.parquet",
+          "size": 1485888
+        },
+        "lidar": {
+          "crc32c": "G+lfUA==",
+          "generation": 1709078564378373,
+          "name": "validation/lidar/2308204418431899833_3575_000_3595_000.parquet",
+          "size": 174062821
+        },
+        "lidar_pose": {
+          "crc32c": "wf3WrQ==",
+          "generation": 1709078608668375,
+          "name": "validation/lidar_pose/2308204418431899833_3575_000_3595_000.parquet",
+          "size": 33846064
+        },
+        "vehicle_pose": {
+          "crc32c": "tCPfvQ==",
+          "generation": 1709078422508853,
+          "name": "validation/vehicle_pose/2308204418431899833_3575_000_3595_000.parquet",
+          "size": 37877
+        }
+      }
+    },
+    "2335854536382166371_2709_426_2729_426": {
+      "context": {
+        "location": [
+          "location_other"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "H+TEtw==",
+          "generation": 1709078412265737,
+          "name": "validation/lidar_calibration/2335854536382166371_2709_426_2729_426.parquet",
+          "size": 4782
+        },
+        "labels": {
+          "crc32c": "+qmq2A==",
+          "generation": 1709075768474069,
+          "name": "validation/lidar_segmentation/2335854536382166371_2709_426_2729_426.parquet",
+          "size": 1057047
+        },
+        "lidar": {
+          "crc32c": "3hNJtw==",
+          "generation": 1709078574937439,
+          "name": "validation/lidar/2335854536382166371_2709_426_2729_426.parquet",
+          "size": 199785330
+        },
+        "lidar_pose": {
+          "crc32c": "G0ka8g==",
+          "generation": 1709078604952690,
+          "name": "validation/lidar_pose/2335854536382166371_2709_426_2729_426.parquet",
+          "size": 24515394
+        },
+        "vehicle_pose": {
+          "crc32c": "48wTuQ==",
+          "generation": 1709078422335210,
+          "name": "validation/vehicle_pose/2335854536382166371_2709_426_2729_426.parquet",
+          "size": 37215
+        }
+      }
+    },
+    "260994483494315994_2797_545_2817_545": {
+      "context": {
+        "location": [
+          "location_phx"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "MYAX5g==",
+          "generation": 1709078412199563,
+          "name": "validation/lidar_calibration/260994483494315994_2797_545_2817_545.parquet",
+          "size": 4774
+        },
+        "labels": {
+          "crc32c": "8TcI3Q==",
+          "generation": 1709075767950736,
+          "name": "validation/lidar_segmentation/260994483494315994_2797_545_2817_545.parquet",
+          "size": 718889
+        },
+        "lidar": {
+          "crc32c": "3TI+lA==",
+          "generation": 1709078547786332,
+          "name": "validation/lidar/260994483494315994_2797_545_2817_545.parquet",
+          "size": 125165661
+        },
+        "lidar_pose": {
+          "crc32c": "847Xtw==",
+          "generation": 1709078604228680,
+          "name": "validation/lidar_pose/260994483494315994_2797_545_2817_545.parquet",
+          "size": 21640594
+        },
+        "vehicle_pose": {
+          "crc32c": "nczOcQ==",
+          "generation": 1709078422371250,
+          "name": "validation/vehicle_pose/260994483494315994_2797_545_2817_545.parquet",
+          "size": 38088
+        }
+      }
+    },
+    "3915587593663172342_10_000_30_000": {
+      "context": {
+        "location": [
+          "location_other"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "+buwjw==",
+          "generation": 1709078412495025,
+          "name": "validation/lidar_calibration/3915587593663172342_10_000_30_000.parquet",
+          "size": 4752
+        },
+        "labels": {
+          "crc32c": "AOicoQ==",
+          "generation": 1709075768984349,
+          "name": "validation/lidar_segmentation/3915587593663172342_10_000_30_000.parquet",
+          "size": 1398361
+        },
+        "lidar": {
+          "crc32c": "5mHgSQ==",
+          "generation": 1709078576978511,
+          "name": "validation/lidar/3915587593663172342_10_000_30_000.parquet",
+          "size": 185776290
+        },
+        "lidar_pose": {
+          "crc32c": "BJi3ng==",
+          "generation": 1709078610359632,
+          "name": "validation/lidar_pose/3915587593663172342_10_000_30_000.parquet",
+          "size": 28725036
+        },
+        "vehicle_pose": {
+          "crc32c": "jrpiQw==",
+          "generation": 1709078422457308,
+          "name": "validation/vehicle_pose/3915587593663172342_10_000_30_000.parquet",
+          "size": 36509
+        }
+      }
+    },
+    "4490196167747784364_616_569_636_569": {
+      "context": {
+        "location": [
+          "location_phx"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "YagNHw==",
+          "generation": 1709078412448666,
+          "name": "validation/lidar_calibration/4490196167747784364_616_569_636_569.parquet",
+          "size": 4758
+        },
+        "labels": {
+          "crc32c": "cRawWw==",
+          "generation": 1709075768661180,
+          "name": "validation/lidar_segmentation/4490196167747784364_616_569_636_569.parquet",
+          "size": 1374817
+        },
+        "lidar": {
+          "crc32c": "1je67A==",
+          "generation": 1709078564688213,
+          "name": "validation/lidar/4490196167747784364_616_569_636_569.parquet",
+          "size": 162839483
+        },
+        "lidar_pose": {
+          "crc32c": "5ZG5Cg==",
+          "generation": 1709078610227996,
+          "name": "validation/lidar_pose/4490196167747784364_616_569_636_569.parquet",
+          "size": 28019036
+        },
+        "vehicle_pose": {
+          "crc32c": "ZosMHQ==",
+          "generation": 1709078422492612,
+          "name": "validation/vehicle_pose/4490196167747784364_616_569_636_569.parquet",
+          "size": 36255
+        }
+      }
+    },
+    "4612525129938501780_340_000_360_000": {
+      "context": {
+        "location": [
+          "location_sf"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "KF2etQ==",
+          "generation": 1709078412443477,
+          "name": "validation/lidar_calibration/4612525129938501780_340_000_360_000.parquet",
+          "size": 4763
+        },
+        "labels": {
+          "crc32c": "wL8GWg==",
+          "generation": 1709075768617273,
+          "name": "validation/lidar_segmentation/4612525129938501780_340_000_360_000.parquet",
+          "size": 1240310
+        },
+        "lidar": {
+          "crc32c": "oOtOHQ==",
+          "generation": 1709078573024408,
+          "name": "validation/lidar/4612525129938501780_340_000_360_000.parquet",
+          "size": 181892724
+        },
+        "lidar_pose": {
+          "crc32c": "nqAGDg==",
+          "generation": 1709078610288279,
+          "name": "validation/lidar_pose/4612525129938501780_340_000_360_000.parquet",
+          "size": 23308324
+        },
+        "vehicle_pose": {
+          "crc32c": "EPVkkQ==",
+          "generation": 1709078422553238,
+          "name": "validation/vehicle_pose/4612525129938501780_340_000_360_000.parquet",
+          "size": 27947
+        }
+      }
+    },
+    "5183174891274719570_3464_030_3484_030": {
+      "context": {
+        "location": [
+          "location_phx"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "rQ1iOQ==",
+          "generation": 1709078412511749,
+          "name": "validation/lidar_calibration/5183174891274719570_3464_030_3484_030.parquet",
+          "size": 4769
+        },
+        "labels": {
+          "crc32c": "eJQlsw==",
+          "generation": 1709075768592664,
+          "name": "validation/lidar_segmentation/5183174891274719570_3464_030_3484_030.parquet",
+          "size": 990036
+        },
+        "lidar": {
+          "crc32c": "IBZvjg==",
+          "generation": 1709078579266247,
+          "name": "validation/lidar/5183174891274719570_3464_030_3484_030.parquet",
+          "size": 178055469
+        },
+        "lidar_pose": {
+          "crc32c": "82Fpaw==",
+          "generation": 1709078610269305,
+          "name": "validation/lidar_pose/5183174891274719570_3464_030_3484_030.parquet",
+          "size": 26721732
+        },
+        "vehicle_pose": {
+          "crc32c": "OMExSA==",
+          "generation": 1709078422597925,
+          "name": "validation/vehicle_pose/5183174891274719570_3464_030_3484_030.parquet",
+          "size": 37394
+        }
+      }
+    },
+    "5372281728627437618_2005_000_2025_000": {
+      "context": {
+        "location": [
+          "location_phx"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "k3eZaQ==",
+          "generation": 1709078412765161,
+          "name": "validation/lidar_calibration/5372281728627437618_2005_000_2025_000.parquet",
+          "size": 4784
+        },
+        "labels": {
+          "crc32c": "64qe/g==",
+          "generation": 1709075768773189,
+          "name": "validation/lidar_segmentation/5372281728627437618_2005_000_2025_000.parquet",
+          "size": 617795
+        },
+        "lidar": {
+          "crc32c": "HgbUAw==",
+          "generation": 1709078559923267,
+          "name": "validation/lidar/5372281728627437618_2005_000_2025_000.parquet",
+          "size": 150485932
+        },
+        "lidar_pose": {
+          "crc32c": "N9PV6A==",
+          "generation": 1709078611008925,
+          "name": "validation/lidar_pose/5372281728627437618_2005_000_2025_000.parquet",
+          "size": 24888049
+        },
+        "vehicle_pose": {
+          "crc32c": "XeKz/w==",
+          "generation": 1709078422613859,
+          "name": "validation/vehicle_pose/5372281728627437618_2005_000_2025_000.parquet",
+          "size": 37020
+        }
+      }
+    },
+    "6183008573786657189_5414_000_5434_000": {
+      "context": {
+        "location": [
+          "location_phx"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "df/aRQ==",
+          "generation": 1709078412710295,
+          "name": "validation/lidar_calibration/6183008573786657189_5414_000_5434_000.parquet",
+          "size": 4775
+        },
+        "labels": {
+          "crc32c": "ZDbJ8g==",
+          "generation": 1709075768873349,
+          "name": "validation/lidar_segmentation/6183008573786657189_5414_000_5434_000.parquet",
+          "size": 835377
+        },
+        "lidar": {
+          "crc32c": "QyxXow==",
+          "generation": 1709078559937818,
+          "name": "validation/lidar/6183008573786657189_5414_000_5434_000.parquet",
+          "size": 141190230
+        },
+        "lidar_pose": {
+          "crc32c": "/8VusQ==",
+          "generation": 1709078612093145,
+          "name": "validation/lidar_pose/6183008573786657189_5414_000_5434_000.parquet",
+          "size": 24990539
+        },
+        "vehicle_pose": {
+          "crc32c": "8Ad2Og==",
+          "generation": 1709078422647549,
+          "name": "validation/vehicle_pose/6183008573786657189_5414_000_5434_000.parquet",
+          "size": 35127
+        }
+      }
+    },
+    "7988627150403732100_1487_540_1507_540": {
+      "context": {
+        "location": [
+          "location_other"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "BdYU7Q==",
+          "generation": 1709078412757511,
+          "name": "validation/lidar_calibration/7988627150403732100_1487_540_1507_540.parquet",
+          "size": 4778
+        },
+        "labels": {
+          "crc32c": "gGDnRw==",
+          "generation": 1709075769311034,
+          "name": "validation/lidar_segmentation/7988627150403732100_1487_540_1507_540.parquet",
+          "size": 1441596
+        },
+        "lidar": {
+          "crc32c": "pJgfSA==",
+          "generation": 1709078576503361,
+          "name": "validation/lidar/7988627150403732100_1487_540_1507_540.parquet",
+          "size": 191049203
+        },
+        "lidar_pose": {
+          "crc32c": "lOUreQ==",
+          "generation": 1709078610405050,
+          "name": "validation/lidar_pose/7988627150403732100_1487_540_1507_540.parquet",
+          "size": 19443718
+        },
+        "vehicle_pose": {
+          "crc32c": "irBXUA==",
+          "generation": 1709078422778255,
+          "name": "validation/vehicle_pose/7988627150403732100_1487_540_1507_540.parquet",
+          "size": 32398
+        }
+      }
+    },
+    "8331804655557290264_4351_740_4371_740": {
+      "context": {
+        "location": [
+          "location_phx"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "xoOm1Q==",
+          "generation": 1709078412799623,
+          "name": "validation/lidar_calibration/8331804655557290264_4351_740_4371_740.parquet",
+          "size": 4773
+        },
+        "labels": {
+          "crc32c": "7trcBg==",
+          "generation": 1709075769641643,
+          "name": "validation/lidar_segmentation/8331804655557290264_4351_740_4371_740.parquet",
+          "size": 986097
+        },
+        "lidar": {
+          "crc32c": "m0LBzQ==",
+          "generation": 1709078576276128,
+          "name": "validation/lidar/8331804655557290264_4351_740_4371_740.parquet",
+          "size": 168207425
+        },
+        "lidar_pose": {
+          "crc32c": "L2qTbA==",
+          "generation": 1709078611897801,
+          "name": "validation/lidar_pose/8331804655557290264_4351_740_4371_740.parquet",
+          "size": 23347294
+        },
+        "vehicle_pose": {
+          "crc32c": "y54hLQ==",
+          "generation": 1709078422955814,
+          "name": "validation/vehicle_pose/8331804655557290264_4351_740_4371_740.parquet",
+          "size": 36926
+        }
+      }
+    },
+    "9243656068381062947_1297_428_1317_428": {
+      "context": {
+        "location": [
+          "location_phx"
+        ],
+        "time_of_day": [
+          "Day"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "objects": {
+        "calibration": {
+          "crc32c": "7mRpVA==",
+          "generation": 1709078412919390,
+          "name": "validation/lidar_calibration/9243656068381062947_1297_428_1317_428.parquet",
+          "size": 4772
+        },
+        "labels": {
+          "crc32c": "q3yoPg==",
+          "generation": 1709075769787283,
+          "name": "validation/lidar_segmentation/9243656068381062947_1297_428_1317_428.parquet",
+          "size": 1613658
+        },
+        "lidar": {
+          "crc32c": "/ODlxw==",
+          "generation": 1709078577753893,
+          "name": "validation/lidar/9243656068381062947_1297_428_1317_428.parquet",
+          "size": 174393583
+        },
+        "lidar_pose": {
+          "crc32c": "EqOjSA==",
+          "generation": 1709078615890763,
+          "name": "validation/lidar_pose/9243656068381062947_1297_428_1317_428.parquet",
+          "size": 21997499
+        },
+        "vehicle_pose": {
+          "crc32c": "ba+Ziw==",
+          "generation": 1709078422934033,
+          "name": "validation/vehicle_pose/9243656068381062947_1297_428_1317_428.parquet",
+          "size": 36156
+        }
+      }
+    }
+  }
+}

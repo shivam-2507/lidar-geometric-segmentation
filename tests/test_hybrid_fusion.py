@@ -3,7 +3,7 @@ import json
 import numpy as np
 import pytest
 
-from src.hybrid.fusion import (FEATURE_NAMES, LogisticFusion, decisions, design_matrix,
+from hybrid.fusion import (FEATURE_NAMES, LogisticFusion, decisions, design_matrix,
                                fit_logistic, fused_logits, retained_mask, rule_evidence, sigmoid)
 
 

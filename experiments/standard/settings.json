@@ -1,0 +1,25 @@
+{
+  "checkpoint": "eb248a0989b76c89570ebb80a9ce1beb0a7b5161d568716f4621c32bced028bd",
+  "graph": "b7374a0aba9c94cf57b040222c41f5c47c0f789b5d6f91651a18ce3f2169eb69",
+  "geometry": {
+    "voxel_size": 0.5,
+    "iterations": 32,
+    "distance_threshold": 0.1,
+    "angle_threshold": 10,
+    "seed": 42
+  },
+  "weight": 4,
+  "logit_cutoff": 0,
+  "workspace_mib": 512,
+  "minimum_seconds": 120,
+  "warmup": 50,
+  "repetitions": 5,
+  "performance_per_scene": 3,
+  "limits": {
+    "mask_fraction": 0.002,
+    "iou_pp": 0.1,
+    "mean_probability_error": 0.001,
+    "geometry_fraction": 0.0001
+  },
+  "bootstrap_draws": 10000
+}

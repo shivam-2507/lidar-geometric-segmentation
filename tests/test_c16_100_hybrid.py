@@ -3,13 +3,13 @@ import unittest
 
 import numpy as np
 
-from src.hybrid.c16_100_frozen import MethodMetrics, frozen_predictions, transfer_specs
-from src.hybrid.fusion import decisions, rule_evidence
-from src.hybrid.geometry import geometry_features
-from src.hybrid.paired_return import context_logits, predict_pair
-from src.hybrid.predict import point_logits, predict
-from src.ml.config import ModelConfig
-from src.ml.targets import build_road_targets
+from hybrid.c16_100_frozen import MethodMetrics, frozen_predictions, transfer_specs, historical_operating_points
+from hybrid.fusion import decisions, rule_evidence
+from hybrid.geometry import geometry_features
+from hybrid.paired_return import context_logits, predict_pair
+from hybrid.predict import point_logits, predict
+from learned.config import ModelConfig
+from learned.targets import build_road_targets
 
 
 class GridRunner:
@@ -37,8 +37,12 @@ def scans():
 
 
 class FrozenHybridTests(unittest.TestCase):
+    def test_relocated_source_does_not_claim_frozen_replay(self):
+        with self.assertRaisesRegex(ValueError, 'Historical inference source changed'):
+            transfer_specs()
+
     def test_replay_agrees_with_original_public_entry_points(self):
-        methods, params = transfer_specs()
+        methods, params = historical_operating_points()
         first, second = scans()
         runner = GridRunner()
         context = context_logits(runner, first, second)
@@ -83,7 +87,7 @@ class FrozenHybridTests(unittest.TestCase):
                 self.assertEqual(sum(s[key] for s in report[group].values()), pooled[key])
 
     def test_frozen_operating_points_and_inclusive_zero_logit(self):
-        methods, _ = transfer_specs()
+        methods, _ = historical_operating_points()
         score = np.array([0., -1e-10, -1e4, 1e4], dtype=np.float32)
         result = frozen_predictions(methods, 2, score, -score, np.zeros_like(score))
         np.testing.assert_array_equal(result['ml'], [1, 0, 0, 1])
@@ -94,7 +98,7 @@ class FrozenHybridTests(unittest.TestCase):
 
 class TileCandidateTests(unittest.TestCase):
     def test_same_beam_distinct_xyz_and_no_support_fallback(self):
-        from src.hybrid.c16_100_diagnostics import TILE_CONFIG, candidate_scores, tile_penalties
+        from hybrid.c16_100_diagnostics import TILE_CONFIG, candidate_scores, tile_penalties
         # Three fully supported neighbors of tile (0, 0); the target tile never
         # contributes its own elevation. R2 queries use their actual positions.
         neighbors = np.repeat(np.array([[-1., 0., 0.], [2., 0., 0.], [0., 2., 0.]], np.float32), 3, axis=0)
@@ -115,7 +119,7 @@ class TileCandidateTests(unittest.TestCase):
         self.assertTrue(np.all(np.isfinite(scores[0])))
 
     def test_tile_query_order_and_invalid_xyz(self):
-        from src.hybrid.c16_100_diagnostics import TILE_CONFIG, tile_penalties
+        from hybrid.c16_100_diagnostics import TILE_CONFIG, tile_penalties
         p = np.array([[0., 0., 0.], [3., 1., .1], [1., 3., .2]], dtype=np.float32)
         p = np.repeat(p, 3, axis=0)
         q = np.array([[2.5, 2.5, 0.], [3., 3., 1.], [0., -130., 2.]], np.float32)
@@ -127,20 +131,21 @@ class TileCandidateTests(unittest.TestCase):
             tile_penalties(p, np.array([[0., np.nan, 0.]]), TILE_CONFIG)
 
 
+@unittest.skip('Exact historical integration replay uses the b24218c checkout; see experiments/README.md')
 class HistoricalReplayTests(unittest.TestCase):
     def test_local_archive_reproduces_published_eight_segment_counts(self):
         """Regression integration check when the historical checkpoint and scans are installed."""
         from pathlib import Path
         import torch
-        from src.ml.compare_100 import ARCHIVES, BASELINE, BASELINE_SHA, DATA, cohort_rows, read
-        from src.ml.metrics import BinaryMetrics
-        from src.hybrid.paired_study import load_row
-        from src.hybrid.predict import TorchRunner, digest
+        from learned.compare_100 import ARCHIVES, BASELINE, BASELINE_SHA, DATA, cohort_rows, read
+        from learned.metrics import BinaryMetrics
+        from hybrid.paired_study import load_row
+        from hybrid.predict import TorchRunner, digest
 
         manifest = DATA / 'prepared/manifest.json'
         if not (BASELINE.is_file() and manifest.is_file()):
             self.skipTest('Historical checkpoint and prepared validation cohort required')
-        ref = read(Path('docs/project/release/paired-validation.json'))
+        ref = read(Path('experiments/docs/project/release/paired-validation.json'))
         self.assertEqual(digest(BASELINE), BASELINE_SHA)
         self.assertEqual(ref['checkpoint_sha256'], BASELINE_SHA)
         rows = cohort_rows(manifest, 'benchmark', sorted({r[0] for r in read(ARCHIVES)['val']}))
@@ -170,11 +175,11 @@ class HistoricalReplayTests(unittest.TestCase):
     def test_live_pair_matches_cached_c16_100_validation_decisions(self):
         from pathlib import Path
         import torch
-        from src.hybrid.c16_100_diagnostics import candidate_predictions, predict_candidate_pair
-        from src.hybrid.paired_study import load_row
-        from src.hybrid.predict import TorchRunner, digest
-        from src.hybrid.c16_100_frozen import cohort
-        from src.ml.compare_100 import CANDIDATE, read
+        from hybrid.c16_100_diagnostics import candidate_predictions, predict_candidate_pair
+        from hybrid.paired_study import load_row
+        from hybrid.predict import TorchRunner, digest
+        from hybrid.c16_100_frozen import cohort
+        from learned.compare_100 import CANDIDATE, read
 
         cache = Path('runs/c16-100-hybrid/frozen')
         diagnostics = cache.parent / 'diagnostics'

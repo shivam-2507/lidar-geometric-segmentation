@@ -7,14 +7,14 @@ from unittest.mock import patch
 
 import numpy as np
 
-from src.hybrid.c16_100_context import predict_candidate_reuse
-from src.hybrid.c16_100_diagnostics import predict_candidate_pair
-from src.hybrid.c16_100_geometry import unique_grid_rows
-from src.hybrid.paired_return import read_spec
-from src.ml.config import ModelConfig
+from hybrid.c16_100_context import predict_candidate_reuse
+from hybrid.c16_100_diagnostics import predict_candidate_pair
+from hybrid.c16_100_geometry import unique_grid_rows
+from hybrid.paired_return import read_spec
+from learned.config import ModelConfig
 
 
-SPECS = Path(__file__).resolve().parents[1] / 'configs/hybrid/c16-100'
+SPECS = Path(__file__).resolve().parents[1] / 'experiments/configs/hybrid/c16-100'
 
 
 class PackedRowTests(unittest.TestCase):
@@ -110,7 +110,7 @@ class ContextReuseTests(unittest.TestCase):
     def test_historical_spec_loader_rejects_tile_method(self):
         path = SPECS / 'tile_suppression.json'
         spec = json.loads(path.read_text())
-        with patch('src.hybrid.paired_return.digest', return_value=spec['checkpoint_sha256']):
+        with patch('hybrid.paired_return.digest', return_value=spec['checkpoint_sha256']):
             with self.assertRaises(ValueError):
                 read_spec(path, 'checkpoint')
             path = SPECS / 'context_calibrated.json'

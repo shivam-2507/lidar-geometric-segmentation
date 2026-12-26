@@ -3,8 +3,8 @@ import unittest
 
 import numpy as np
 
-from src.region_growing import VoxelUF
-from src.optimized_regions import indexed_regions
+from geometric.region_growing import VoxelUF
+from geometric.optimized_regions import indexed_regions
 
 
 class RegionOptimizations(unittest.TestCase):
@@ -34,10 +34,10 @@ class ReplayCohort(unittest.TestCase):
         import json
         from pathlib import Path
         from tempfile import TemporaryDirectory
-        from src.hybrid.performance import validation_rows
+        from hybrid.performance import validation_rows
 
-        cohort = Path('configs/hybrid/retrained-evaluation-cohort.json')
-        ledger = Path('configs/hybrid/release-archives.json')
+        cohort = Path('experiments/configs/hybrid/retrained-evaluation-cohort.json')
+        ledger = Path('experiments/configs/hybrid/release-archives.json')
         self.assertEqual(len(validation_rows(cohort, 'other', ledger)), 96)
         with self.assertRaises(ValueError):
             validation_rows(cohort, 'other')
@@ -52,7 +52,7 @@ class ReplayCohort(unittest.TestCase):
 
 class ReplayWindows(unittest.TestCase):
     def test_first_and_last_windows_use_completion_time(self):
-        from src.hybrid.performance import window_summary
+        from hybrid.performance import window_summary
 
         result = window_summary([10, 20, 50, 90, 100], [1, 30, 60, 90, 120], 120)
         self.assertEqual(result['first']['frames'], 2)

@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from src.ml import evaluate_798 as ev
+from learned import evaluate_798 as ev
 
 
 def test_best_is_first_maximum_and_run_is_complete():

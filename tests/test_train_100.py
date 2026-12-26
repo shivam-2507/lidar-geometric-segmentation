@@ -5,9 +5,9 @@ import json
 import pytest
 import torch
 
-from src.ml import train, train_100
-from src.ml.config import ModelConfig
-from src.ml.model import RangeNet
+from learned import train, train_100
+from learned.config import ModelConfig
+from learned.model import RangeNet
 
 
 @pytest.fixture

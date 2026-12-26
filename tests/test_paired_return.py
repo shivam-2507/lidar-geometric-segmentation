@@ -3,8 +3,8 @@ from unittest.mock import patch
 
 import numpy as np
 
-from src.hybrid.paired_return import close_echo_logits, context_logits, predict_pair
-from src.ml.config import ModelConfig
+from hybrid.paired_return import close_echo_logits, context_logits, predict_pair
+from learned.config import ModelConfig
 
 
 class OccupancyRunner:
@@ -33,7 +33,7 @@ class PairedReturnTests(unittest.TestCase):
 
     def test_second_owns_duplicate_pixels_and_output_order(self):
         spec = dict(second_input='context', weights=[0, 0], geometry={})
-        with patch('src.hybrid.paired_return.geometry_features', side_effect=AssertionError):
+        with patch('hybrid.paired_return.geometry_features', side_effect=AssertionError):
             a, b = predict_pair(self.runner, self.first, self.second, spec)
         np.testing.assert_array_equal(a, [6, 9, 13])
         np.testing.assert_array_equal(b, [8, 12, 21])

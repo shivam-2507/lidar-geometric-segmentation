@@ -1,4 +1,4 @@
-# Legacy desktop geometry demo. For the calibrated SDK use requirements-waymo-py310.txt.
+# Legacy desktop geometry demo. For the calibrated SDK use scripts/requirements/waymo-py310.txt.
 # Open3D 0.18 requires NumPy 1.x.
 numpy<2
 pandas
