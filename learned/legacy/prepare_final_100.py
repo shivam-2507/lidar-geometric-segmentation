@@ -18,9 +18,9 @@ def main():
     args = p.parse_args()
     frozen, plan = [json.loads(path.read_text()) for path in (args.freeze, args.plan)]
     final = frozen['final']
-    prior = json.loads(Path('experiments/configs/hybrid/release-scenes.json').read_text())
+    prior = json.loads(Path('experiments/rtx5090/configs/hybrid/release-scenes.json').read_text())
     exposed = set(plan['segments']).union(prior['previous_exposures'], prior['final'])
-    baseline = json.loads(Path('experiments/configs/hybrid/retrained-c16-rule.json').read_text())['checkpoint_sha256']
+    baseline = json.loads(Path('experiments/rtx5090/configs/hybrid/retrained-c16-rule.json').read_text())['checkpoint_sha256']
     if (frozen['baseline_sha256'] != baseline or frozen['policy'] != 'road-v1'
             or frozen['thresholds'] != [0.5, 0.5] or frozen['second_input'] != 'independent'
             or frozen['plan_sha256'] != file_sha256(args.plan)

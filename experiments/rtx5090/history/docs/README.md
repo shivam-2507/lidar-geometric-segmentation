@@ -1,4 +1,4 @@
-> **Historical documentation:** these setup commands refer to the pinned pre-reorganization checkout. Notebook/Colab tooling is no longer part of the active repository. See [current setup](../../README.md) and [exact replay instructions](../README.md).
+> **Historical documentation:** these setup commands refer to the pinned pre-reorganization checkout. Notebook/Colab tooling is no longer part of the active repository. See [current setup](../../../../README.md) and [exact replay instructions](../../../README.md).
 
 # LiDAR segmentation documentation
 

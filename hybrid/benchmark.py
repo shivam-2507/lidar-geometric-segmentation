@@ -135,7 +135,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--checkpoint', required=True, type=Path)
     p.add_argument('--manifest', required=True, type=Path)
-    p.add_argument('--ledger', type=Path, default=Path('experiments/configs/hybrid/road-c16-cohort.json'))
+    p.add_argument('--ledger', type=Path, default=Path('experiments/rtx5090/configs/hybrid/road-c16-cohort.json'))
     p.add_argument('--frozen', required=True, type=Path)
     p.add_argument('--output', required=True, type=Path)
     p.add_argument('--frames-per-segment', type=int, default=3, help='0 replays all validation frames')

@@ -146,7 +146,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--frozen', type=Path, default=Path('runs/c16-100-hybrid/frozen'))
     parser.add_argument('--candidates', type=Path, default=Path('runs/c16-100-hybrid/diagnostics/candidates.json'))
-    parser.add_argument('--out', type=Path, default=Path('experiments/docs/project/c16-100-hybrid/figures'))
+    parser.add_argument('--out', type=Path, default=Path('experiments/rtx5090/history/docs/project/c16-100-hybrid/figures'))
     args = parser.parse_args()
     evaluated = read(args.frozen / 'metrics.json')
     cfg = read(args.frozen / 'config.json')

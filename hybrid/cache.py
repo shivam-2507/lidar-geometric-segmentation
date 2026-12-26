@@ -74,7 +74,7 @@ def read_record(folder, row):
 def common_args(p):
     p.add_argument('--checkpoint', type=Path, required=True)
     p.add_argument('--manifest', type=Path, required=True)
-    p.add_argument('--ledger', type=Path, default=Path('experiments/configs/hybrid/road-c16-cohort.json'))
+    p.add_argument('--ledger', type=Path, default=Path('experiments/rtx5090/configs/hybrid/road-c16-cohort.json'))
     p.add_argument('--cache', type=Path, required=True)
 
 

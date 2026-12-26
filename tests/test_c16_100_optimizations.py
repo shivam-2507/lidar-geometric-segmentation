@@ -14,7 +14,7 @@ from hybrid.paired_return import read_spec
 from learned.config import ModelConfig
 
 
-SPECS = Path(__file__).resolve().parents[1] / 'experiments/configs/hybrid/c16-100'
+SPECS = Path(__file__).resolve().parents[1] / 'experiments/rtx5090/configs/hybrid/c16-100'
 
 
 class PackedRowTests(unittest.TestCase):

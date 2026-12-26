@@ -1,16 +1,20 @@
-# Experiments and reproducibility
+# Hardware experiments
 
-- [Standard hardware study](standard/README.md): CPU geometry and TensorRT FP16 baseline.
-- [CUDA study](cuda_study/README.md): matched CPU/CUDA geometry, learned and hybrid comparisons.
-- [Final CUDA results](cuda_study/results/report.html), [CSV](cuda_study/results/tables/primary.csv), [raw records](cuda_study/results/records.tar.gz), [verification](cuda_study/results/verification.txt).
-- [Previous research](docs/README.md) and [immutable configuration records](configs/).
+| Platform | Environment | Results |
+|---|---|---|
+| [RTX 5090](rtx5090/README.md) | [requirements](rtx5090/requirements.txt) | [result tables](rtx5090/results/) |
+| [Jetson Orin Nano 8 GB](jetson/README.md) | [requirements](jetson/requirements.txt) | [result tables](jetson/results/) |
 
-The two benchmark directories, historical scripts, JSON records and raw archives are retained as experiment snapshots. Their original README commands, paths and source digests describe the exact as-run checkout, not the refactored working tree. For a bit-for-bit historical replay, use the pinned pre-reorganization commit in a separate worktree:
+Both platforms used the same frozen model, scenes and replay protocol. The [matched study](rtx5090/matched_study/cuda_study/README.md) and [baseline](rtx5090/matched_study/standard/README.md) are maintained once under the RTX folder, including the original combined [report](rtx5090/matched_study/cuda_study/results/report.html), [raw records](rtx5090/matched_study/cuda_study/results/records.tar.gz), and [verification](rtx5090/matched_study/cuda_study/results/verification.txt). Per-platform CSVs are filtered views, not new measurements. Training [configs](rtx5090/configs/) and [historical notes](rtx5090/history/docs/README.md) also reside under the workstation folder and are shared where necessary.
+
+## Exact historical replay
+
+The archived commands and source digests describe the original as-run checkout. Use the pinned commit in a separate worktree instead of editing historical hashes:
 
 ```bash
 git worktree add --detach ../lidar-as-run b24218c5e282a489ba633ec04e97e8c06109a30e
 cd ../lidar-as-run
-# Follow benchmarks/standard/README.md or benchmarks/cuda_study/README.md.
+# Follow benchmarks/standard/README.md and benchmarks/cuda_study/README.md.
 ```
 
-Restore the existing authorized inputs and compatible environment as documented. Do not regenerate or edit historical hashes to make a new source layout pass an old freeze; new runs need new evidence. The refactored reusable CUDA source is under `geometric/cuda/`, `learned/cuda_runtime.py` and `hybrid/cuda/`.
+Restore existing authorized artifacts and compatible hardware environments. Do not start training or download data to replay existing measurements.

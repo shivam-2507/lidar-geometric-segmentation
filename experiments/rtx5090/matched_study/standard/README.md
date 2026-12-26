@@ -1,4 +1,4 @@
-> **Historical experiment snapshot:** these commands refer to the original as-run checkout at `b24218c`. Use the [reproduction instructions](../README.md) before executing them.
+> **Historical experiment snapshot:** these commands refer to the original as-run checkout at `b24218c`. Use the [reproduction instructions](../../../README.md) before executing them.
 
 # Matched Waymo road replay
 

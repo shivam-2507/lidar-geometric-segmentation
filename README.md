@@ -9,8 +9,10 @@ geometric/    # CPU geometry, calibrated parser and shared native CUDA kernels
 learned/      # C16 CNN, preprocessing, training, ONNX and TensorRT runtime
   legacy/     # C16-100 entry points and shared historical helpers
 hybrid/       # Geometric–neural fusion, including CUDA inference
-experiments/  # Frozen configurations, protocols, results and archived benchmark code
-scripts/      # Reproduction helpers and platform-specific requirements
+experiments/  # Hardware-specific results and dependencies
+  rtx5090/    # RTX, training configs and shared matched-study archive
+  jetson/     # Jetson results and deployment environment
+scripts/      # Reproduction helpers
 tests/        # Unit and regression tests
 ```
 
@@ -26,21 +28,21 @@ tests/        # Unit and regression tests
 
 50 timed runs; no CUDA mask disagreements over 104,630,778 valid points. The Jetson CUDA hybrid met the 100 ms deadline in all 10,899 replayed pairs. The accuracy gain is not statistically conclusive. These are archived scan replay results, not a live sensor deployment.
 
-[Portfolio write-up](https://www.shivamwalia.com/lidar-segmentation) · [Full experiment and reproduction guide](experiments/README.md) · [Final report](experiments/cuda_study/results/report.html) · [Results CSV](experiments/cuda_study/results/tables/primary.csv)
+[Portfolio write-up](https://www.shivamwalia.com/lidar-segmentation) · [Full experiment and reproduction guide](experiments/README.md) · [Final report](experiments/rtx5090/matched_study/cuda_study/results/report.html) · [Results CSV](experiments/rtx5090/matched_study/cuda_study/results/tables/primary.csv)
 
 ## Running the code
 
-Create a virtual environment and install the appropriate requirements. The base requirements are for the legacy desktop geometry demo. For SDK, model training and Jetson, use the separate files in `scripts/requirements/`; do not combine incompatible environments. Dataset and model directories stay local and are ignored by Git.
+Create a virtual environment and install the appropriate requirements. Each algorithm has its own requirements: `geometric/requirements.txt`, `learned/requirements.txt` and `hybrid/requirements.txt`. Use the hardware-specific files in `experiments/rtx5090/` or `experiments/jetson/` for benchmarks. Keep the Waymo SDK environment separate. Dataset and model directories stay local and are ignored by Git.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r geometric/requirements.txt
 export LIDAR_PARQUET_PATH=/absolute/path/to/lidar.parquet
 DISABLE_VISUALIZATION=1 python -m geometric.main
 ```
 
-The calibrated Waymo parser is `geometric.data_parser.convert_waymo_frame`. The legacy demo uses approximate sensor angles. For learned inference, see `learned/predict.py` and `learned/tensorrt_runtime.py`; download checkpoints from the [model guide](experiments/docs/MODEL_DOWNLOAD.md).
+The calibrated Waymo parser is `geometric.data_parser.convert_waymo_frame`. The legacy demo uses approximate sensor angles. For learned inference, see `learned/predict.py` and `learned/tensorrt_runtime.py`; download checkpoints from the [model guide](experiments/rtx5090/history/docs/MODEL_DOWNLOAD.md).
 
 On a compatible CUDA Linux host, build the shared native kernel using `bash geometric/cuda/build.sh` (use `NVCC` and `CUDA_ARCH` if needed). `geometric.cuda.runtime.CudaGeometry` runs geometry alone, and `hybrid.cuda.runtime.CudaHybrid` combines the same kernel with a compatible, locally compiled TensorRT FP16 engine. The exact original NVIDIA build and replay commands remain in [the pinned study](experiments/README.md). No new hardware performance is implied by restructuring the repository.
 

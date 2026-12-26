@@ -145,7 +145,7 @@ class HistoricalReplayTests(unittest.TestCase):
         manifest = DATA / 'prepared/manifest.json'
         if not (BASELINE.is_file() and manifest.is_file()):
             self.skipTest('Historical checkpoint and prepared validation cohort required')
-        ref = read(Path('experiments/docs/project/release/paired-validation.json'))
+        ref = read(Path('experiments/rtx5090/history/docs/project/release/paired-validation.json'))
         self.assertEqual(digest(BASELINE), BASELINE_SHA)
         self.assertEqual(ref['checkpoint_sha256'], BASELINE_SHA)
         rows = cohort_rows(manifest, 'benchmark', sorted({r[0] for r in read(ARCHIVES)['val']}))

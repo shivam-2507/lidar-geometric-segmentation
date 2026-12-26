@@ -15,8 +15,8 @@ from ..targets import ROAD_IDS, build_road_targets
 
 BUCKET = 'waymo_open_dataset_v_2_0_1'
 SEED = 42
-PRIOR = Path('experiments/configs/hybrid/release-scenes.json')
-LEDGER = Path('experiments/configs/experiments/road-100-cohort.json')
+PRIOR = Path('experiments/rtx5090/configs/hybrid/release-scenes.json')
+LEDGER = Path('experiments/rtx5090/configs/experiments/road-100-cohort.json')
 CACHE = Path('.cache/road-100')
 ROOTS = [Path('data/waymo_v2_0_1'), Path('.cache/worktrees/road-generalization/.cache/raw')]
 

@@ -20,7 +20,7 @@ from .paired_study import load_row, write_json
 from .predict import TorchRunner, digest, point_logits
 
 
-RULE_DIR = Path('experiments/configs/hybrid')
+RULE_DIR = Path('experiments/rtx5090/configs/hybrid')
 PINS = {
     'original': ('road-c16-rule.json', '8fbc96c4385c941e199533eca61b470331559434ab1542b57540a5321968f244'),
     'independent': ('independent-c16.json', '834c0463a8a6691c56c6a55086ff2bee9ad710993c85da8e7cd42a9a9572635b'),
