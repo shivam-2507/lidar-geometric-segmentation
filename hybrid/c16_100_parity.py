@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from learned.compare_100 import CANDIDATE, RUN, read
+from learned.legacy.compare_100 import CANDIDATE, RUN, read
 from .c16_100_frozen import cohort
 from .fusion import decisions
 from .paired_return import context_logits

@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from learned.discover_100 import LEDGER, PRIOR, diverse, validate
+from learned.legacy.discover_100 import LEDGER, PRIOR, diverse, validate
 
 
 @pytest.fixture

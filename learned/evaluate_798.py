@@ -10,12 +10,12 @@ import torch
 
 from hybrid.evaluation import save_json
 from hybrid.predict import digest
-from . import compare_100
+from .legacy import compare_100
 from .config import ModelConfig
 from .discover_798 import CACHE, LEDGER
 from .export import export_bundle
 from .train import load_checkpoint
-from .train_100 import check_dataset
+from .legacy.train_100 import check_dataset
 
 RUN = Path('runs/road-c16-798')
 PUBLISHED = Path('experiments/docs/project/c16-100')

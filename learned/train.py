@@ -1,4 +1,4 @@
-"""Local PyTorch training; no Waymo SDK or Colab dependency."""
+"""Local PyTorch training; no Waymo SDK dependency."""
 import argparse
 from dataclasses import asdict
 import json

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from .discover_100 import BUCKET, CACHE, ROOTS, resolve, save, selected_times
-from .prepare_cohort import file_sha256, prepare_jobs
+from ..prepare_cohort import file_sha256, prepare_jobs
 
 
 def main():

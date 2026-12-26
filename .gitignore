@@ -14,8 +14,8 @@ __pycache__/
 htmlcov/
 
 # Local data, training products and workstation worktrees
-/data/*.csv
-/data/waymo_v2_0_1/
+/data/
+/models/
 .cache/
 wandb/
 runs/

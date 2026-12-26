@@ -8,7 +8,7 @@ from time import perf_counter
 import numpy as np
 import torch
 
-from learned.compare_100 import CANDIDATE, DATA, HISTORICAL, RUN, cohort_rows, read
+from learned.legacy.compare_100 import CANDIDATE, DATA, HISTORICAL, RUN, cohort_rows, read
 from learned.config import ModelConfig
 from learned.metrics import BinaryMetrics
 from learned.targets import build_road_targets

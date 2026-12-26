@@ -137,7 +137,7 @@ class HistoricalReplayTests(unittest.TestCase):
         """Regression integration check when the historical checkpoint and scans are installed."""
         from pathlib import Path
         import torch
-        from learned.compare_100 import ARCHIVES, BASELINE, BASELINE_SHA, DATA, cohort_rows, read
+        from learned.legacy.compare_100 import ARCHIVES, BASELINE, BASELINE_SHA, DATA, cohort_rows, read
         from learned.metrics import BinaryMetrics
         from hybrid.paired_study import load_row
         from hybrid.predict import TorchRunner, digest
@@ -179,7 +179,7 @@ class HistoricalReplayTests(unittest.TestCase):
         from hybrid.paired_study import load_row
         from hybrid.predict import TorchRunner, digest
         from hybrid.c16_100_frozen import cohort
-        from learned.compare_100 import CANDIDATE, read
+        from learned.legacy.compare_100 import CANDIDATE, read
 
         cache = Path('runs/c16-100-hybrid/frozen')
         diagnostics = cache.parent / 'diagnostics'
