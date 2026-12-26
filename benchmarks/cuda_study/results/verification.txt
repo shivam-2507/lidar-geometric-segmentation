@@ -1,0 +1,3 @@
+rtx passed 1344 scored returns, 1344 standalone masks, 64 regression returns, 7 focused cases, 25 sustained runs, 5 profiles
+jetson passed 1344 scored returns, 1344 standalone masks, 64 regression returns, 7 focused cases, 25 sustained runs, 5 profiles
+Cross-platform labels, exposure manifest cardinalities, paired replay indices, sensor coverage, energy scope and summary counts passed.
