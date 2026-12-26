@@ -27,7 +27,7 @@ from .predict import IDENTITY, TorchRunner, digest, load_inputs
 
 
 MODEL = Path('runs/road-c16-100')
-FROZEN = Path('experiments/configs/hybrid')
+FROZEN = Path('experiments/rtx5090/configs/hybrid')
 DEFAULT_ROOT = Path('runs/c16-100-hybrid')
 ORIGINAL = FROZEN / 'road-c16-rule.json'
 

@@ -16,7 +16,7 @@ from .paired_return import predict_pair
 
 DEFAULT_CACHE = Path('runs/c16-100-hybrid/frozen')
 DEFAULT_OUTPUT = Path('runs/c16-100-hybrid/diagnostics')
-PUBLIC_INDEX = Path('experiments/configs/hybrid/release-archives.json')
+PUBLIC_INDEX = Path('experiments/rtx5090/configs/hybrid/release-archives.json')
 FREEZE = Path('runs/road-c16-100/freeze.json')
 CHECKPOINT = '533e0f18eeeff700efd1933d2aabc38f59d824d71b44edf0c67cc76f28bffa7d'
 CONFIG = ModelConfig(height=64, width=2650)

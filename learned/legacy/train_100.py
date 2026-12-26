@@ -14,8 +14,8 @@ from ..splits import load_manifest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-EXPERIMENT = ROOT / 'experiments/configs/experiments/road-c16-100.json'
-MODEL = ROOT / 'experiments/configs/waymo-road-small.json'
+EXPERIMENT = ROOT / 'experiments/rtx5090/configs/experiments/road-c16-100.json'
+MODEL = ROOT / 'experiments/rtx5090/configs/waymo-road-small.json'
 OUTPUT = ROOT / 'runs/road-c16-100'
 PLAN = ROOT / '.cache/road-100/plan.json'
 PREPARED = ROOT / '.cache/road-100/prepared'
@@ -44,7 +44,7 @@ def check_dataset(plan: Path, prepared: Path, *, train_count=100):
     expected = set()
     for segment, entry in cohort['segments'].items():
         expected.update((entry['split'], segment, t, ret) for t in entry['timestamps'] for ret in (1, 2))
-    historical_val = json.loads((ROOT / 'experiments/configs/hybrid/release-archives.json').read_text())['val']
+    historical_val = json.loads((ROOT / 'experiments/rtx5090/configs/hybrid/release-archives.json').read_text())['val']
     if {('val', s, t, r) for s, t, r, _ in historical_val} != {key for key in expected if key[0] == 'val'}:
         raise ValueError('Fixed validation timestamps differ from the baseline')
     rows = load_manifest(manifest)

@@ -1,0 +1,3 @@
+# RTX Linux workstation. Install compatible CUDA-enabled PyTorch and TensorRT separately.
+-r ../../hybrid/requirements.txt
+pytest

@@ -144,11 +144,11 @@ def main():
     parser.add_argument('figure', choices=('tradeoff', 'point-cloud'))
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--example', type=Path, default=Path('runs/release-export/validation-example.npz'))
-    parser.add_argument('--validation', type=Path, default=Path('experiments/docs/project/release/paired-validation.json'))
+    parser.add_argument('--validation', type=Path, default=Path('experiments/rtx5090/history/docs/project/release/paired-validation.json'))
     parser.add_argument('--timings', type=Path, nargs='+', default=[
-        Path('experiments/docs/project/hybrid/performance-rtx-baselines.json'),
-        Path('experiments/docs/project/hybrid/performance-rtx-independent-tuned.json'),
-        Path('experiments/docs/project/hybrid/performance-rtx-paired.json')])
+        Path('experiments/rtx5090/history/docs/project/hybrid/performance-rtx-baselines.json'),
+        Path('experiments/rtx5090/history/docs/project/hybrid/performance-rtx-independent-tuned.json'),
+        Path('experiments/rtx5090/history/docs/project/hybrid/performance-rtx-paired.json')])
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     if args.figure == 'point-cloud':

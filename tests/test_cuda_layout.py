@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_native_kernel_is_identical_to_measured_snapshot():
     assert (ROOT / "geometric/cuda/voxel.cu").read_bytes() == (
-        ROOT / "experiments/cuda_study/voxel.cu"
+        ROOT / "experiments/rtx5090/matched_study/cuda_study/voxel.cu"
     ).read_bytes()
 
 

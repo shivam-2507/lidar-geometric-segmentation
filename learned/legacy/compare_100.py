@@ -25,8 +25,8 @@ HISTORICAL = Path('.cache/worktrees/road-generalization')
 BASELINE = HISTORICAL / 'runs/expanded/base/best.pt'
 BASELINE_SHA = 'b585e9ad7772d22b393772285052bd873ddbe43369024d93c8bd5d85a07c7c73'
 CANDIDATE = RUN / 'best.pt'
-EXPOSURES = Path('experiments/configs/hybrid/release-scenes.json')
-ARCHIVES = Path('experiments/configs/hybrid/release-archives.json')
+EXPOSURES = Path('experiments/rtx5090/configs/hybrid/release-scenes.json')
+ARCHIVES = Path('experiments/rtx5090/configs/hybrid/release-archives.json')
 
 
 def read(path):

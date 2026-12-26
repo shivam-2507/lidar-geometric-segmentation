@@ -18,7 +18,7 @@ from .train import load_checkpoint
 from .legacy.train_100 import check_dataset
 
 RUN = Path('runs/road-c16-798')
-PUBLISHED = Path('experiments/docs/project/c16-100')
+PUBLISHED = Path('experiments/rtx5090/history/docs/project/c16-100')
 CONFIG = ModelConfig(64, 2650)
 
 
@@ -42,7 +42,7 @@ def freeze(run, saved):
     if saved['manifest_sha256'] != checks['manifest_sha256']:
         raise ValueError('Checkpoint does not belong to the validated 798-segment dataset')
     history = run / 'history.jsonl'
-    settings = compare_100.read('experiments/configs/experiments/road-c16-798.json')
+    settings = compare_100.read('experiments/rtx5090/configs/experiments/road-c16-798.json')
     check_selection(saved, [json.loads(line) for line in history.read_text().splitlines()], settings)
     return dict(schema=1, policy='road-v1', model_config=asdict(CONFIG), parameters=72225,
                 second_input='independent', thresholds=[0.5, 0.5],

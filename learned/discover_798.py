@@ -9,7 +9,7 @@ import shutil
 from .legacy import discover_100 as base
 
 CACHE = Path('.cache/road-798')
-LEDGER = Path('experiments/configs/experiments/road-798-cohort.json')
+LEDGER = Path('experiments/rtx5090/configs/experiments/road-798-cohort.json')
 
 
 def expand(catalog, original):

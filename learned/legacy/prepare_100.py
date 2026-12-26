@@ -24,8 +24,8 @@ from ..targets import build_road_targets
 CONFIG = ModelConfig(height=64, width=2650)
 DISTANCES = ('0-20', '20-40', '40-60', '60+')
 ROOT = Path(__file__).resolve().parents[2]
-LEDGER = ROOT / 'experiments/configs/hybrid/release-scenes.json'
-FROZEN = ROOT / 'experiments/configs/experiments/road-100-cohort.json'
+LEDGER = ROOT / 'experiments/rtx5090/configs/hybrid/release-scenes.json'
+FROZEN = ROOT / 'experiments/rtx5090/configs/experiments/road-100-cohort.json'
 
 
 def validate_plan(plan, ledger, *, train_count=100):
@@ -214,7 +214,7 @@ def _identity(plan):
 
 def cohort_path(train_count):
     if train_count == 798:
-        return ROOT / 'experiments/configs/experiments/road-798-cohort.json'
+        return ROOT / 'experiments/rtx5090/configs/experiments/road-798-cohort.json'
     if train_count != 100:
         raise ValueError('Unsupported cohort')
     return FROZEN

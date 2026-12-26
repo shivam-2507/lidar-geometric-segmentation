@@ -36,8 +36,8 @@ class ReplayCohort(unittest.TestCase):
         from tempfile import TemporaryDirectory
         from hybrid.performance import validation_rows
 
-        cohort = Path('experiments/configs/hybrid/retrained-evaluation-cohort.json')
-        ledger = Path('experiments/configs/hybrid/release-archives.json')
+        cohort = Path('experiments/rtx5090/configs/hybrid/retrained-evaluation-cohort.json')
+        ledger = Path('experiments/rtx5090/configs/hybrid/release-archives.json')
         self.assertEqual(len(validation_rows(cohort, 'other', ledger)), 96)
         with self.assertRaises(ValueError):
             validation_rows(cohort, 'other')

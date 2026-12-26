@@ -1,0 +1,3 @@
+# CPU geometry and learned model inference. For Jetson use its platform requirements.
+-r ../geometric/requirements.txt
+-r ../learned/requirements.txt
