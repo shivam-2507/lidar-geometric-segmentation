@@ -9,7 +9,7 @@ from hybrid.cohort import check_archive
 from hybrid.fusion import decisions
 from hybrid.performance import percentiles, process_gpu_mib
 from hybrid.predict import load_inputs, point_logits
-from .predict import TorchRunner
+from ..predict import TorchRunner
 
 
 def measure(checkpoint, rows, seconds):

@@ -14,10 +14,10 @@ from hybrid.evaluation import DISTANCE_BINS, save_json
 from hybrid.fusion import decisions, sigmoid
 from hybrid.paired_study import frames, load_row
 from hybrid.predict import digest, point_logits
-from .config import ModelConfig
-from .metrics import BinaryMetrics
-from .predict import TorchRunner
-from .targets import build_road_targets
+from ..config import ModelConfig
+from ..metrics import BinaryMetrics
+from ..predict import TorchRunner
+from ..targets import build_road_targets
 
 RUN = Path('runs/road-c16-100')
 DATA = Path('.cache/road-100')
@@ -34,7 +34,7 @@ def read(path):
 
 
 def freeze(args):
-    from .train import load_checkpoint
+    from ..train import load_checkpoint
     from .train_100 import check_dataset
     checks = check_dataset(args.plan, args.prepared)
     plan, prior = read(args.plan), read(EXPOSURES)

@@ -5,15 +5,15 @@ import fcntl
 import json
 from pathlib import Path
 
-from . import train
-from .config import ModelConfig
-from .model import RangeNet
+from .. import train
+from ..config import ModelConfig
+from ..model import RangeNet
 from .prepare_100 import FROZEN, LEDGER, cohort_path, validate_plan, verify_frozen_plan
-from .prepare_cohort import file_sha256
-from .splits import load_manifest
+from ..prepare_cohort import file_sha256
+from ..splits import load_manifest
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 EXPERIMENT = ROOT / 'experiments/configs/experiments/road-c16-100.json'
 MODEL = ROOT / 'experiments/configs/waymo-road-small.json'
 OUTPUT = ROOT / 'runs/road-c16-100'

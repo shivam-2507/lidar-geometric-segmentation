@@ -2,7 +2,8 @@ import json
 
 import pytest
 
-from learned import discover_100 as base, discover_798 as full, prepare_100 as prep
+from learned import discover_798 as full
+from learned.legacy import discover_100 as base, prepare_100 as prep
 
 
 def test_full_training_partition():
@@ -34,7 +35,8 @@ def test_full_training_partition():
 
 def test_transfer_chunks_preserve_order_and_partial_batch(tmp_path):
     import torch
-    from learned import train, train_100
+    from learned import train
+    from learned.legacy import train_100
     args = train.parse_args(train_100.training_args('launch', tmp_path, tmp_path, train_count=798))
     assert args.batch_size == 729 and args.transfer_size == 27
     x = torch.arange(1511)

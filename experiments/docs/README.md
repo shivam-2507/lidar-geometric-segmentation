@@ -1,3 +1,5 @@
+> **Historical documentation:** these setup commands refer to the pinned pre-reorganization checkout. Notebook/Colab tooling is no longer part of the active repository. See [current setup](../../README.md) and [exact replay instructions](../README.md).
+
 # LiDAR segmentation documentation
 
 **C16-100 is the preferred low-latency road model.** It evaluates each Waymo TOP return independently. The paired tile-height rule is a research alternative that reduced false-road predictions on validation and development-test. Its second-return IoU gain on validation reversed on development-test. Jetson Orin Nano performance remains unmeasured. [C16-100 results and limitations](project/C16_100_HYBRID_RESULTS.md)

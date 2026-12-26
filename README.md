@@ -7,12 +7,11 @@ A comparison of classical geometry, a compact learned road classifier, and geome
 ```text
 geometric/    # CPU geometry, calibrated parser and shared native CUDA kernels
 learned/      # C16 CNN, preprocessing, training, ONNX and TensorRT runtime
+  legacy/     # C16-100 entry points and shared historical helpers
 hybrid/       # Geometric–neural fusion, including CUDA inference
 experiments/  # Frozen configurations, protocols, results and archived benchmark code
 scripts/      # Reproduction helpers and platform-specific requirements
 tests/        # Unit and regression tests
-data/         # Local datasets (not tracked)
-models/       # Local weights (not tracked)
 ```
 
 ## Final matched hardware benchmark
@@ -31,7 +30,7 @@ models/       # Local weights (not tracked)
 
 ## Running the code
 
-Create a virtual environment and install the appropriate requirements. The base requirements are for the legacy desktop geometry demo. For SDK, model training and Jetson, use the separate files in `scripts/requirements/`; do not combine incompatible environments.
+Create a virtual environment and install the appropriate requirements. The base requirements are for the legacy desktop geometry demo. For SDK, model training and Jetson, use the separate files in `scripts/requirements/`; do not combine incompatible environments. Dataset and model directories stay local and are ignored by Git.
 
 ```bash
 python -m venv .venv

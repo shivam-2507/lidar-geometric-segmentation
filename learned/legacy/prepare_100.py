@@ -14,16 +14,16 @@ import shutil
 
 import numpy as np
 
-from .config import ModelConfig
-from .predict import load_sample
-from .prepare_cohort import KEYS, _key_rows, _prepare_segment, _relative_archive, file_sha256, write_json
-from .prepare_plan import COMPONENTS, rank
-from .preprocessing import prepare_input, prepare_target
-from .targets import build_road_targets
+from ..config import ModelConfig
+from ..predict import load_sample
+from ..prepare_cohort import KEYS, _key_rows, _prepare_segment, _relative_archive, file_sha256, write_json
+from ..prepare_plan import COMPONENTS, rank
+from ..preprocessing import prepare_input, prepare_target
+from ..targets import build_road_targets
 
 CONFIG = ModelConfig(height=64, width=2650)
 DISTANCES = ('0-20', '20-40', '40-60', '60+')
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / 'experiments/configs/hybrid/release-scenes.json'
 FROZEN = ROOT / 'experiments/configs/experiments/road-100-cohort.json'
 
@@ -205,7 +205,7 @@ def batches(output, jobs, workers):
 
 def _identity(plan):
     from geometric import data_parser
-    from . import prepare_cohort, preprocessing, targets
+    from .. import prepare_cohort, preprocessing, targets
     return dict(schema=1, seed=plan['seed'],
                 software={p: version(p) for p in ('numpy', 'pyarrow', 'tensorflow', 'waymo-open-dataset-tf-2-12-0')},
                 source_sha256={Path(m.__file__).name: file_sha256(m.__file__)

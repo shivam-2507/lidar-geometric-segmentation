@@ -5,7 +5,8 @@ import json
 import pytest
 import torch
 
-from learned import train, train_100
+from learned import train
+from learned.legacy import train_100
 from learned.config import ModelConfig
 from learned.model import RangeNet
 

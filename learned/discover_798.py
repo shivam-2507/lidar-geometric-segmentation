@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import shutil
 
-from . import discover_100 as base
+from .legacy import discover_100 as base
 
 CACHE = Path('.cache/road-798')
 LEDGER = Path('experiments/configs/experiments/road-798-cohort.json')

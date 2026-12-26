@@ -9,9 +9,9 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from .prepare_cohort import KEYS, _key_rows, file_sha256
-from .prepare_plan import COMPONENTS, rank
-from .targets import ROAD_IDS, build_road_targets
+from ..prepare_cohort import KEYS, _key_rows, file_sha256
+from ..prepare_plan import COMPONENTS, rank
+from ..targets import ROAD_IDS, build_road_targets
 
 BUCKET = 'waymo_open_dataset_v_2_0_1'
 SEED = 42

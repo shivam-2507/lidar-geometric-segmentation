@@ -6,7 +6,7 @@ import types
 import numpy as np
 import pytest
 
-from learned import prepare_100 as prep
+from learned.legacy import prepare_100 as prep
 from learned import prepare_cohort as cohort
 
 
