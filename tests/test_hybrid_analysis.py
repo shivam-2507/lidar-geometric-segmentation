@@ -3,7 +3,7 @@ import json
 import numpy as np
 import pytest
 
-from src.hybrid.analysis import EvidenceAnalysis, MethodAnalysis
+from hybrid.analysis import EvidenceAnalysis, MethodAnalysis
 
 
 def test_streaming_counts_calibration_and_selective_risk():

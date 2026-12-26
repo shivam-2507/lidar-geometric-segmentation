@@ -3,10 +3,10 @@ import unittest
 
 import numpy as np
 
-from src.hybrid.evaluation import THRESHOLDS, sweep_counts
-from src.hybrid.experiment import grid_cutoffs
-from src.hybrid.fusion import decisions
-from src.ml.metrics import BinaryMetrics
+from hybrid.evaluation import THRESHOLDS, sweep_counts
+from hybrid.experiment import grid_cutoffs
+from hybrid.fusion import decisions
+from learned.metrics import BinaryMetrics
 
 
 class EvaluationTests(unittest.TestCase):
@@ -22,7 +22,7 @@ class EvaluationTests(unittest.TestCase):
             np.testing.assert_array_equal(count, direct.counts.ravel())
 
     def test_cohort_hash_is_path_independent_and_detects_return_substitution(self):
-        from src.hybrid.evaluation import cohort_digest
+        from hybrid.evaluation import cohort_digest
         row = dict(segment='A', timestamp=1, laser=1, return_index=2, sha256='x',
                    split='val', valid_points=7, path='before/scan.npz')
         self.assertEqual(cohort_digest([row]), cohort_digest([dict(row, path='after/scan.npz')]))

@@ -1,0 +1,2 @@
+# Canonical Waymo SDK pins.
+-r ../colab_setup/requirements.txt

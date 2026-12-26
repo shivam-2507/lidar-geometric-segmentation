@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from src.hybrid.geometry import geometry_features
+from hybrid.geometry import geometry_features
 
 
 def patch(x, y, z, slope=0.0):

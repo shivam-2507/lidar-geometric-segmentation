@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from src.hybrid import c16_100_geometry, geometry
+from hybrid import c16_100_geometry, geometry
 
 
 class ExactIndexTests(unittest.TestCase):

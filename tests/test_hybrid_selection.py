@@ -1,8 +1,8 @@
 """The validation threshold sweep must count exactly the deployed decisions."""
 import numpy as np
 
-from src.hybrid.experiment import grid_cutoffs
-from src.hybrid.fusion import decisions
+from hybrid.experiment import grid_cutoffs
+from hybrid.fusion import decisions
 
 
 def test_threshold_sweep_at_float32_boundaries():

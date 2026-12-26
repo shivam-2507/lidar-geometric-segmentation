@@ -7,11 +7,11 @@ from unittest.mock import patch
 
 import numpy as np
 
-from src.hybrid.cache import read_record
-from src.hybrid.cohort import check_archive, read_cohort
-from src.hybrid.predict import IDENTITY, digest, load_inputs, predict
-from src.ml.config import ModelConfig
-from src.ml.preprocessing import point_predictions
+from hybrid.cache import read_record
+from hybrid.cohort import check_archive, read_cohort
+from hybrid.predict import IDENTITY, digest, load_inputs, predict
+from learned.config import ModelConfig
+from learned.preprocessing import point_predictions
 
 
 class FixedRunner:
@@ -41,7 +41,7 @@ class PredictorContract(unittest.TestCase):
     def test_disabled_skips_geometry_and_exactly_preserves_ml(self):
         runner, sample = FixedRunner(), scan()
         existing = point_predictions(runner.dense, sample, runner.config)
-        with patch('src.hybrid.predict.geometry_features', side_effect=AssertionError):
+        with patch('hybrid.predict.geometry_features', side_effect=AssertionError):
             for kwargs in ({}, {'method': 'rule', 'weight': 0}):
                 result = predict(runner, sample, **kwargs)
                 self.assertFalse(result['geometry_executed'])

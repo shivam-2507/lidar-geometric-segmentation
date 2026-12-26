@@ -3,8 +3,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from src.hybrid.paired_study import frames
-from src.ml.prepare_plan import COMPONENTS, local_jobs
+from hybrid.paired_study import frames
+from learned.prepare_plan import COMPONENTS, local_jobs
 
 
 class CohortReplayTests(unittest.TestCase):

@@ -6,8 +6,8 @@ import types
 import numpy as np
 import pytest
 
-from src.ml import prepare_100 as prep
-from src.ml import prepare_cohort as cohort
+from learned import prepare_100 as prep
+from learned import prepare_cohort as cohort
 
 
 def make_plan(segment='example'):
@@ -73,9 +73,9 @@ def test_atomic_resume_uses_verified_archive_and_rejects_tampering(tmp_path, mon
     valid = raw[..., 0] > 0
     frame = dict(valid_mask=valid, pixel_indices=np.argwhere(valid), motion_compensated=True,
                  points=np.array([[8, 0, 0], [70, 0, 0]], np.float32), semantic_labels=np.array([18, 20]))
-    api = types.ModuleType('src.data_parser')
+    api = types.ModuleType('geometric.data_parser')
     api.matching_component_row = lambda *a, **kw: {}
-    monkeypatch.setitem(sys.modules, 'src.data_parser', api)
+    monkeypatch.setitem(sys.modules, 'geometric.data_parser', api)
     monkeypatch.setattr(cohort, '_payloads', lambda *a, **kw: (source for _ in [1]))
     calls = []
 
@@ -111,6 +111,8 @@ def test_additive_state_and_existing_outputs(tmp_path, monkeypatch):
     monkeypatch.setattr(prep, 'FROZEN', frozen)
     monkeypatch.setattr(prep, 'verify_frozen_plan', lambda *args, **kwargs: None)
     monkeypatch.setattr(prep, 'verify_sources', lambda *a: None)
+    # This unit test exercises state transitions, not Linux /proc RAM discovery.
+    monkeypatch.setattr(prep, 'available_ram', lambda: 8 * 2**30)
     monkeypatch.setattr(prep, '_identity', lambda *a: {'schema': 1})
     monkeypatch.setattr(prep, 'batches', lambda *a: (_ for _ in ()).throw(RuntimeError('pilot interrupted')))
     with pytest.raises(RuntimeError, match='interrupted'):

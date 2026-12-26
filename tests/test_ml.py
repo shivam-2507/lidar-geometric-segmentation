@@ -2,14 +2,14 @@ import json
 import numpy as np
 import pytest
 import torch
-from src.ml.config import ModelConfig
-from src.ml.preprocessing import prepare_input, prepare_target, point_predictions
-from src.ml.targets import build_road_targets
-from src.ml.metrics import BinaryMetrics
-from src.ml.splits import load_manifest
-from src.ml.model import RangeNet
-from src.ml.train import masked_loss, load_checkpoint
-from src.ml.predict import TorchRunner, predict_sample
+from learned.config import ModelConfig
+from learned.preprocessing import prepare_input, prepare_target, point_predictions
+from learned.targets import build_road_targets
+from learned.metrics import BinaryMetrics
+from learned.splits import load_manifest
+from learned.model import RangeNet
+from learned.train import masked_loss, load_checkpoint
+from learned.predict import TorchRunner, predict_sample
 
 
 def sample():
@@ -79,7 +79,7 @@ def test_split_leakage(tmp_path):
 
 
 def test_archive_validation_selected_split(tmp_path):
-    from src.ml.validate_data import validate
+    from learned.validate_data import validate
     config = ModelConfig(4, 7)
     s = dict(sample(), segment='dev', timestamp=1, laser=1,
              return_index=1, motion_compensated=True)
@@ -128,14 +128,14 @@ def test_onnx_export_parity(tmp_path):
     import sys
     config = tmp_path/'config.json'
     ModelConfig(8, 14, channels=4).save(config)
-    subprocess.run([sys.executable, '-m', 'src.ml.export', '--config', str(config),
+    subprocess.run([sys.executable, '-m', 'learned.export', '--config', str(config),
                     '--output', str(tmp_path/'model.onnx')], check=True)
     metadata = json.loads((tmp_path/'model.onnx.json').read_text())
     assert metadata['trained'] is False and metadata['max_abs_error'] < 1e-5
 
 
 def test_export_probe_roundoff_and_invalid_outputs():
-    from src.ml.export import check_probe
+    from learned.export import check_probe
     ref = np.array([0.0100], dtype=np.float32)
     stats = check_probe(ref + np.float32(3e-5), ref, 0.5)
     assert stats['changed_decisions'] == 0
@@ -148,7 +148,7 @@ def test_export_probe_roundoff_and_invalid_outputs():
 
 
 def test_failed_export_preserves_existing_bundle(tmp_path, monkeypatch):
-    from src.ml import export
+    from learned import export
 
     out = tmp_path / 'model.onnx'
     files = [out, tmp_path / 'model.onnx.validation.npz', tmp_path / 'model.onnx.json']
@@ -168,7 +168,7 @@ def test_archive_validation_and_cli_replay(tmp_path):
     from dataclasses import asdict
     import subprocess
     import sys
-    from src.ml.validate_data import validate
+    from learned.validate_data import validate
     config = ModelConfig(4, 7, channels=4)
     s = sample()
     s.update(segment=np.array('held-out'), timestamp=np.array(1), laser=np.array(1),
@@ -181,7 +181,7 @@ def test_archive_validation_and_cli_replay(tmp_path):
     checkpoint = tmp_path/'untrained.pt'
     torch.save(dict(config=asdict(config), model=model.state_dict()), checkpoint)
     def run(module, *args):
-        subprocess.run([sys.executable, '-m', 'src.ml.' + module, *map(str, args)],
+        subprocess.run([sys.executable, '-m', 'learned.' + module, *map(str, args)],
                        check=True, capture_output=True, text=True)
     run('predict', '--checkpoint', checkpoint, '--sample', tmp_path/'sample.npz',
         '--output', tmp_path/'prediction.npz')

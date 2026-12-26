@@ -1,2 +1,0 @@
-# Canonical pins travel with src when uploaded to Colab.
--r src/colab_setup/requirements.txt
